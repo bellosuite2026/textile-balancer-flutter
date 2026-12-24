@@ -65,6 +65,38 @@ const kCoreStrings = <String, Map<String, String>>{
   'unit.s': {'fr': 's', 'ar': 'ثانية', 'en': 's'},
   'unit.per_day': {'fr': 'par jour', 'ar': 'في اليوم', 'en': 'per day'},
   'unit.hours': {'fr': 'h', 'ar': 'ساعة', 'en': 'h'},
+  // Unité produite (textile : pièce ; chaussure : paire, défini dans le pack)
+  'output_unit': {'fr': 'pièce', 'ar': 'قطعة', 'en': 'piece'},
+  'output_unit_plural': {'fr': 'pièces', 'ar': 'قطع', 'en': 'pieces'},
+  'output_unit_short': {'fr': 'pcs', 'ar': 'قطعة', 'en': 'pcs'},
+  // Écran de résultat
+  'result.title': {'fr': 'Résultat', 'ar': 'النتيجة', 'en': 'Result'},
+  'result.stations': {'fr': 'Stations', 'ar': 'المحطات', 'en': 'Stations'},
+  'result.min_theoretical': {'fr': 'minimum théorique {n}', 'ar': 'الحد الأدنى النظري {n}', 'en': 'theoretical minimum {n}'},
+  'result.operators': {'fr': 'Opérateurs', 'ar': 'العمال', 'en': 'Operators'},
+  'result.actual_cycle': {'fr': 'Cycle réel', 'ar': 'الدورة الفعلية', 'en': 'Actual cycle'},
+  'result.target': {'fr': 'cible {v}', 'ar': 'الهدف {v}', 'en': 'target {v}'},
+  'result.line_efficiency': {'fr': 'Rendement ligne', 'ar': 'مردودية الخط', 'en': 'Line efficiency'},
+  'result.production': {'fr': 'Production', 'ar': 'الإنتاج', 'en': 'Output'},
+  'result.balance_loss': {'fr': 'Perte d\'équilibrage', 'ar': 'خسارة التوازن', 'en': 'Balance delay'},
+  'result.smoothness': {'fr': 'lissage {v}', 'ar': 'مؤشر السلاسة {v}', 'en': 'smoothness {v}'},
+  'result.yamazumi': {'fr': 'Yamazumi — charge par station', 'ar': 'يامازومي — الحمل لكل محطة', 'en': 'Yamazumi — load per station'},
+  'result.bottleneck': {'fr': 'Goulot : station {s} ({t})', 'ar': 'عنق الزجاجة: المحطة {s} ({t})', 'en': 'Bottleneck: station {s} ({t})'},
+  'result.distribution': {'fr': 'Répartition', 'ar': 'التوزيع', 'en': 'Assignment'},
+  'result.col_station': {'fr': 'Station', 'ar': 'المحطة', 'en': 'Station'},
+  'result.col_time': {'fr': 'Temps ({u})', 'ar': 'الوقت ({u})', 'en': 'Time ({u})'},
+  'result.col_load': {'fr': 'Charge', 'ar': 'الحمل', 'en': 'Load'},
+  'result.attention': {'fr': 'Points d\'attention', 'ar': 'نقاط الانتباه', 'en': 'Points to check'},
+  'result.solver_notes': {'fr': 'Notes du solveur', 'ar': 'ملاحظات الحل', 'en': 'Solver notes'},
+  'result.actions': {'fr': 'Actions', 'ar': 'الإجراءات', 'en': 'Actions'},
+  'result.track': {'fr': 'Suivre en production', 'ar': 'المتابعة في الإنتاج', 'en': 'Track in production'},
+  'result.quick_sim': {'fr': 'Simulation rapide', 'ar': 'محاكاة سريعة', 'en': 'Quick simulation'},
+  'result.find_min_cycle': {'fr': 'Chercher la cadence minimale', 'ar': 'البحث عن أدنى زمن دورة', 'en': 'Find the minimum cycle'},
+  'result.min_cycle_found': {
+    'fr': 'Cadence minimale atteignable : {c} min/{u} ({r} {p}/h).',
+    'ar': 'أدنى زمن دورة ممكن: {c} دقيقة/{u} ({r} {p}/ساعة).',
+    'en': 'Minimum achievable cycle: {c} min/{u} ({r} {p}/h).',
+  },
   'bundle_of': {'fr': 'Paquets de {n}', 'ar': 'رزم من {n}', 'en': 'Bundles of {n}'},
 };
 
@@ -100,6 +132,13 @@ String tf(BuildContext context, String key, Map<String, Object> args) {
   }
   return s;
 }
+
+/// « Poste(s) », « Ouvrier(s) » (fr/en) ; pluriel du pack en arabe.
+String tPlural(BuildContext context, String key) =>
+    PackScope.of(context).language == 'ar' ? t(context, '${key}_plural') : '${t(context, key)}(s)';
+
+/// Tailles de paquets proposées dans les listes (valeurs usuelles + valeur courante, ex. 12 paires).
+List<int> bundleChoices(int current) => ({5, 10, 15, 20, 30, current}.toList()..sort());
 
 /// Unité de temps affichée du pack actif (`defaults.time_unit`) : « min » ou « s ».
 String timeUnitLabel(BuildContext context) =>

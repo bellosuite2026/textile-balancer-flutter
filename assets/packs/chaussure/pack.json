@@ -204,6 +204,21 @@
       "fr": "Paquets de {n} paires",
       "ar": "رزم من {n} أزواج",
       "en": "Bundles of {n} pairs"
+    },
+    "output_unit": {
+      "fr": "paire",
+      "ar": "زوج",
+      "en": "pair"
+    },
+    "output_unit_plural": {
+      "fr": "paires",
+      "ar": "أزواج",
+      "en": "pairs"
+    },
+    "output_unit_short": {
+      "fr": "paires",
+      "ar": "زوج",
+      "en": "pairs"
     }
   },
   "machines": [

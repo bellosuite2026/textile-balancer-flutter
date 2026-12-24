@@ -16,6 +16,7 @@ import '../../core/format.dart';
 import '../../data/api_client.dart';
 import '../../data/records.dart';
 import '../../engine/engine.dart';
+import '../../packs/vocabulary.dart';
 import '../../state/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -69,7 +70,7 @@ class _TwinScreenState extends State<TwinScreen> with SingleTickerProviderStateM
     final s = context.read<AppState>();
     _run = s.repo.run(widget.runId);
     final b = _run?.balance;
-    _scenarios = [twinScenario(name: 'Référence')];
+    _scenarios = [twinScenario(name: 'Référence', bundleSize: s.bundleSize)];
     if (_run == null || b == null || b.stationDetails.isEmpty) return;
     _plan = twinPlan(b, _run!.problem);
     final saved = s.repo.runLayout(_run!.id);
@@ -531,7 +532,7 @@ class _TwinScreenState extends State<TwinScreen> with SingleTickerProviderStateM
         trailing: _scenarios.length < 3
             ? TextButton.icon(
                 key: const Key('twin-add-scenario'),
-                onPressed: () => setState(() => _scenarios.add(twinScenario(name: 'Scénario ${_scenarios.length + 1}'))),
+                onPressed: () => setState(() => _scenarios.add(twinScenario(name: 'Scénario ${_scenarios.length + 1}', bundleSize: context.read<AppState>().bundleSize))),
                 icon: const Icon(Icons.add),
                 label: const Text('Ajouter'),
               )
@@ -723,7 +724,7 @@ class _ScenarioTile extends StatelessWidget {
         title: Text('${scenario['name']}', style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(
           'Efficience ${fmtNum(scenario['efficiency_pct'] as num?, 0)} % · variabilité ${fmtNum(scenario['variability_pct'] as num?, 0)} % · '
-          'paquets de ${scenario['bundle_size']}${absent.isEmpty ? '' : ' · ${absent.length} absente(s)'}${bds.isEmpty ? '' : ' · ${bds.length} panne(s)'}',
+          '${tf(context, 'bundle_of', {'n': scenario['bundle_size']}).toLowerCase()}${absent.isEmpty ? '' : ' · ${absent.length} absente(s)'}${bds.isEmpty ? '' : ' · ${bds.length} panne(s)'}',
           style: const TextStyle(fontSize: 12),
         ),
         trailing: canDelete ? IconButton(onPressed: onDelete, icon: const Icon(Icons.delete_outline), tooltip: 'Supprimer') : null,
@@ -742,7 +743,10 @@ class _ScenarioTile extends StatelessWidget {
             _slider('Variabilité', (scenario['variability_pct'] as num).toDouble(), 0, 40, (v) => _set('variability_pct', v.roundToDouble()), '%'),
             DropdownButton<int>(
               value: (scenario['bundle_size'] as num).toInt(),
-              items: [for (final b in const [5, 10, 15, 20, 30]) DropdownMenuItem(value: b, child: Text('Paquets de $b'))],
+              items: [
+                for (final b in bundleChoices((scenario['bundle_size'] as num).toInt()))
+                  DropdownMenuItem(value: b, child: Text(tf(context, 'bundle_of', {'n': b}))),
+              ],
               onChanged: (v) => _set('bundle_size', v ?? 10),
             ),
             DropdownButton<double>(

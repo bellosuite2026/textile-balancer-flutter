@@ -12,6 +12,7 @@ import '../../data/exporters.dart';
 import '../../data/file_io.dart';
 import '../../data/records.dart';
 import '../../engine/engine.dart';
+import '../../packs/vocabulary.dart';
 import '../../state/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -145,7 +146,7 @@ class _ResultScreenState extends State<ResultScreen> {
         ],
       ),
       body: PageScaffold(
-        title: 'Résultat',
+        title: t(context, 'result.title'),
         subtitle: [
           fmtDate(r.createdAt),
           r.source == 'local' ? 'calculé sur cet appareil' : 'calculé sur le serveur',
@@ -164,8 +165,12 @@ class _ResultScreenState extends State<ResultScreen> {
           if (r.kind == 'min_cycle' && r.isDone)
             Notice(
               r.minCycle?.found == true
-                  ? 'Cadence minimale atteignable : ${fmtNum(r.minCycle!.minCycleTime, 3)} min/pièce '
-                      '(${fmtNum(60 / r.minCycle!.minCycleTime!, 1)} pièces/h).'
+                  ? tf(context, 'result.min_cycle_found', {
+                      'c': fmtNum(r.minCycle!.minCycleTime, 3),
+                      'u': t(context, 'output_unit'),
+                      'r': fmtNum(60 / r.minCycle!.minCycleTime!, 1),
+                      'p': t(context, 'output_unit_plural'),
+                    })
                   : 'Aucune cadence réalisable trouvée avec ces données (postes ou compétences insuffisants ?).',
               kind: r.minCycle?.found == true ? 'ok' : 'warn',
             ),
@@ -185,39 +190,45 @@ class _ResultScreenState extends State<ResultScreen> {
         Notice('Solution trouvée, mais ${errors == 0 ? b.violations.length : errors} point(s) à corriger avant de l\'appliquer en atelier.',
             kind: 'warn'),
       KpiGrid(children: [
-        KpiCard(label: 'Stations', value: '${b.stationsUsed}', sub: 'minimum théorique $nmin'),
-        KpiCard(label: 'Opérateurs', value: '${b.operators}'),
-        KpiCard(label: 'Cycle réel', value: fmtMin(b.actualCycleTime, 3), sub: 'cible ${fmtNum(b.targetCycleTime, 3)}'),
+        KpiCard(label: t(context, 'result.stations'), value: '${b.stationsUsed}', sub: tf(context, 'result.min_theoretical', {'n': nmin})),
+        KpiCard(label: t(context, 'result.operators'), value: '${b.operators}'),
         KpiCard(
-          label: 'Rendement ligne',
+            label: t(context, 'result.actual_cycle'),
+            value: fmtMin(b.actualCycleTime, 3),
+            sub: tf(context, 'result.target', {'v': fmtNum(b.targetCycleTime, 3)})),
+        KpiCard(
+          label: t(context, 'result.line_efficiency'),
           value: fmtPct(b.efficiency),
           color: b.efficiency >= 85 ? Brand.ok : (b.efficiency >= 70 ? null : Brand.warn),
         ),
         KpiCard(
-            label: 'Production',
-            value: '${fmtNum(b.outputPerHour, 0)} pcs/h',
-            sub: '${fmtNum(b.outputPerHour * 8, 0)} pcs / 8 h'),
-        KpiCard(label: 'Perte d\'équilibrage', value: fmtPct(b.balanceDelay), sub: 'lissage ${fmtNum(b.smoothnessIndex, 2)}'),
+            label: t(context, 'result.production'),
+            value: '${fmtNum(b.outputPerHour, 0)} ${t(context, 'output_unit_short')}/${t(context, 'unit.hours')}',
+            sub: '${fmtNum(b.outputPerHour * 8, 0)} ${t(context, 'output_unit_short')} / 8 ${t(context, 'unit.hours')}'),
+        KpiCard(
+            label: t(context, 'result.balance_loss'),
+            value: fmtPct(b.balanceDelay),
+            sub: tf(context, 'result.smoothness', {'v': fmtNum(b.smoothnessIndex, 2)})),
       ]),
       SectionCard(
-        title: 'Yamazumi — charge par station',
+        title: t(context, 'result.yamazumi'),
         trailing: bn == null
             ? null
-            : Text('Goulot : station ${bn.station} (${fmtNum(bn.totalTime, 3)} min)',
+            : Text(tf(context, 'result.bottleneck', {'s': bn.station, 't': '${fmtNum(bn.totalTime, 3)} ${timeUnitLabel(context)}'}),
                 style: const TextStyle(color: Brand.danger, fontWeight: FontWeight.w600)),
         child: YamazumiChart(result: b, problem: r.problem),
       ),
       SectionCard(
-        title: 'Répartition',
+        title: t(context, 'result.distribution'),
         padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
         child: ScrollTable(
-          columns: const [
-            DataColumn(label: Text('Station')),
-            DataColumn(label: Text('Opérations')),
-            DataColumn(label: Text('Temps (min)'), numeric: true),
-            DataColumn(label: Text('Charge')),
-            DataColumn(label: Text('Poste(s)')),
-            DataColumn(label: Text('Ouvrier(s)')),
+          columns: [
+            DataColumn(label: Text(t(context, 'result.col_station'))),
+            DataColumn(label: Text(t(context, 'operation_plural'))),
+            DataColumn(label: Text(tf(context, 'result.col_time', {'u': timeUnitLabel(context)})), numeric: true),
+            DataColumn(label: Text(t(context, 'result.col_load'))),
+            DataColumn(label: Text(tPlural(context, 'station'))),
+            DataColumn(label: Text(tPlural(context, 'operator'))),
           ],
           rows: [
             for (final st in b.stationDetails)
@@ -262,7 +273,7 @@ class _ResultScreenState extends State<ResultScreen> {
       ),
       if (b.violations.isNotEmpty || b.warnings.any((w) => w.startsWith('[')))
         SectionCard(
-          title: 'Points d\'attention',
+          title: t(context, 'result.attention'),
           child: IssueList(issues: [
             ...b.violations,
             ...precedenceViolations(r.problem, b.stationDetails),
@@ -272,7 +283,7 @@ class _ResultScreenState extends State<ResultScreen> {
         ),
       if (b.warnings.any((w) => !w.startsWith('[')))
         SectionCard(
-          title: 'Notes du solveur',
+          title: t(context, 'result.solver_notes'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final w in b.warnings.where((w) => !w.startsWith('[')))
               Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text(w, style: const TextStyle(color: Brand.muted))),
@@ -281,24 +292,24 @@ class _ResultScreenState extends State<ResultScreen> {
           ]),
         ),
       SectionCard(
-        title: 'Actions',
+        title: t(context, 'result.actions'),
         child: Wrap(spacing: 8, runSpacing: 8, children: [
           FilledButton.icon(
             onPressed: () => showSessionForm(context, r),
             icon: const Icon(Icons.precision_manufacturing),
-            label: const Text('Suivre en production'),
+            label: Text(t(context, 'result.track')),
           ),
           OutlinedButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SimulationScreen(runId: r.id))),
             icon: const Icon(Icons.play_circle_outline),
-            label: const Text('Simulation rapide'),
+            label: Text(t(context, 'result.quick_sim')),
           ),
           ...analysisButtons(context, r),
           if (r.kind == 'balance')
             OutlinedButton.icon(
               onPressed: _busy ? null : () => _rerun(kind: 'min_cycle'),
               icon: const Icon(Icons.speed),
-              label: const Text('Chercher la cadence minimale'),
+              label: Text(t(context, 'result.find_min_cycle')),
             ),
           OutlinedButton.icon(
             onPressed: _busy || !s.cloudAvailable ? null : () => _rerun(solver: 'cp_sat'),

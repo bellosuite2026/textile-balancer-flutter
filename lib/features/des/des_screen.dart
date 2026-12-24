@@ -13,6 +13,7 @@ import '../../core/format.dart';
 import '../../data/analysis_models.dart';
 import '../../data/api_client.dart';
 import '../../data/records.dart';
+import '../../packs/vocabulary.dart';
 import '../../state/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -45,7 +46,7 @@ class _DesScreenState extends State<DesScreen> {
   bool _running = false;
   int _pct = 0;
   int _reps = 5;
-  final _scenarios = <_DesForm>[_DesForm('Référence', reference: true)];
+  late final _scenarios = <_DesForm>[_DesForm('Référence', reference: true, bundle: context.read<AppState>().bundleSize)];
   Map<String, dynamic>? _sim;
 
   @override
@@ -161,7 +162,7 @@ class _DesScreenState extends State<DesScreen> {
         title: 'Scénarios (${_scenarios.length}/3)',
         trailing: _scenarios.length < 3
             ? TextButton.icon(
-                onPressed: () => setState(() => _scenarios.add(_DesForm('Scénario ${_scenarios.length + 1}'))),
+                onPressed: () => setState(() => _scenarios.add(_DesForm('Scénario ${_scenarios.length + 1}', bundle: context.read<AppState>().bundleSize))),
                 icon: const Icon(Icons.add),
                 label: const Text('Ajouter'),
               )
@@ -195,11 +196,11 @@ class _DesScreenState extends State<DesScreen> {
 }
 
 class _DesForm {
-  _DesForm(this.name, {this.reference = false});
+  _DesForm(this.name, {this.reference = false, this.bundle = 10});
   String name;
   final bool reference;
   double eff = 100, cv = 10, mtbf = 0, mttr = 0, shift = 480;
-  int bundle = 10;
+  int bundle;
   final absent = <String>{};
 
   Map<String, dynamic> body() => desScenarioBody(
@@ -275,9 +276,9 @@ class _DesFormTile extends StatelessWidget {
                 ),
                 DropdownButton<int>(
                   value: form.bundle,
-                  items: [for (final b in const [5, 10, 15, 20, 30]) DropdownMenuItem(value: b, child: Text('Paquets de $b'))],
+                  items: [for (final b in bundleChoices(form.bundle)) DropdownMenuItem(value: b, child: Text(tf(context, 'bundle_of', {'n': b})))],
                   onChanged: (v) {
-                    form.bundle = v ?? 10;
+                    form.bundle = v ?? form.bundle;
                     onChanged();
                   },
                 ),

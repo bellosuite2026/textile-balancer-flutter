@@ -4,7 +4,15 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:textile_balancer_flutter/data/api_client.dart';
+import 'package:textile_balancer_flutter/data/local_store.dart';
+import 'package:textile_balancer_flutter/data/records.dart';
+import 'package:textile_balancer_flutter/data/repository.dart';
+import 'package:textile_balancer_flutter/features/results/result_screen.dart';
+import 'package:textile_balancer_flutter/state/app_state.dart';
 import 'package:textile_balancer_flutter/core/format.dart';
 import 'package:textile_balancer_flutter/engine/engine.dart';
 import 'package:textile_balancer_flutter/features/gamme/sample.dart';
@@ -13,6 +21,7 @@ import 'package:textile_balancer_flutter/packs/pack_registry.dart';
 import 'package:textile_balancer_flutter/packs/vocabulary.dart';
 
 import 'flutter_test_config.dart';
+import 'support/fx.dart';
 import 'support/json_schema.dart';
 
 Map<String, dynamic> _read(String path) => (jsonDecode(File(path).readAsStringSync()) as Map).cast<String, dynamic>();
@@ -26,6 +35,7 @@ const _knownShapes = {
 
 void main() {
   final schema = _read('docs/pack.schema.json');
+  setUpAll(() => initializeDateFormatting('fr_FR'));
 
   group('pack chaussure', () {
     test('stable, 34 machines de poste + 4 équipements logistiques, 6 zones, défauts paire / paquets', () {
@@ -125,5 +135,60 @@ void main() {
     expect(full.actualCycleTime, lessThanOrEqualTo(1.2 + 1e-9));
     expect(full.operationAssignments.length, 35);
     expect(full.stationDetails.every((d) => (d.workerIds ?? const []).isNotEmpty || d.workers.isNotEmpty), isTrue);
+  });
+
+  testWidgets('écran de résultat du derby en arabe : libellés du pack, 31 محطة, 70,3 %, 400 زوج / 8 ساعة', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final global = PackController.instance;
+    addTearDown(() {
+      global.setLanguage('fr');
+      global.activate(kDefaultPackId);
+    });
+    late RunRecord run;
+    late AppState s;
+    await tester.runAsync(() async {
+      s = AppState(repo: Repository(MemoryLocalStore()), api: ApiClient(), enableNetwork: false);
+      await s.init();
+      await s.startLocalMode();
+      await s.setIndustryPack('chaussure');
+      await s.setLanguage('ar');
+      final sample = PackSample.of(s.packs.active).single;
+      final p = sample.toProblem(
+        sam: File(sample.sam).readAsStringSync(),
+        stations: File(sample.stations!).readAsStringSync(),
+        workers: File(sample.workers!).readAsStringSync(),
+        lang: 'ar',
+      );
+      final g = await s.saveGamme(s.newGamme(p));
+      run = RunRecord(
+        id: 'd1',
+        workshopId: s.workshop!.id,
+        gammeId: g.id,
+        problem: p,
+        kind: 'balance',
+        solver: 'rpw',
+        source: 'local',
+        status: 'done',
+        result: solveRpw(p),
+      );
+      await s.repo.saveRun(run);
+    });
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.rtl,
+      child: wrap(s, ResultScreen(runId: run.id)),
+    ));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.text('النتيجة'), findsOneWidget); // « Résultat »
+    expect(find.text('المحطات'), findsOneWidget); // « Stations »
+    expect(find.text('31'), findsWidgets);
+    expect(find.text('مردودية الخط'), findsOneWidget); // « Rendement ligne »
+    expect(find.text('70,3 %'), findsOneWidget);
+    expect(find.text('400 زوج / 8 ساعة'), findsOneWidget);
+    expect(find.text('التوزيع'), findsOneWidget); // « Répartition »
+    expect(find.text('مراكز العمل'), findsOneWidget); // colonne des postes
+    expect(find.text('الوقت (دقيقة)'), findsOneWidget);
   });
 }
