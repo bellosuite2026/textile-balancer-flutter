@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../state/app_state.dart';
 import '../../ui/shell.dart';
 import '../../ui/theme.dart';
+import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 import '../gamme/gamme_editor_screen.dart';
 import '../gamme/sample.dart';
@@ -34,10 +35,10 @@ class HomeScreen extends StatelessWidget {
     final last = done.isEmpty ? null : done.first;
     final open = s.sessions.where((x) => x.isOpen).length;
     return PageScaffold(
-      title: 'Tableau de bord',
+      title: t(context, 'nav.dashboard'),
       subtitle: s.workshop?.name,
       actions: [
-        OutlinedButton.icon(onPressed: () => _example(context), icon: const Icon(Icons.checkroom), label: const Text('Exemple chemise')),
+        OutlinedButton.icon(onPressed: () => _example(context), icon: const Icon(Icons.checkroom), label: Text(t(context, 'sample_product'))),
         FilledButton.icon(onPressed: () => nav.go(2), icon: const Icon(Icons.calculate), label: const Text('Nouveau calcul')),
       ],
       children: [
@@ -57,7 +58,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ]),
         SectionCard(
-          title: 'Derniers calculs',
+          title: t(context, 'home.recent_runs'),
           trailing: TextButton(onPressed: () => nav.go(3), child: const Text('Tout l\'historique')),
           child: runs.isEmpty
               ? EmptyState(
@@ -82,7 +83,7 @@ class HomeScreen extends StatelessWidget {
                 ]),
         ),
         SectionCard(
-          title: 'Démarrer',
+          title: t(context, 'home.get_started'),
           child: Wrap(spacing: 10, runSpacing: 10, children: [
             _Action(Icons.edit_note, 'Saisir une gamme', 'Opérations, SAM, précédences, machines', () => nav.go(1)),
             _Action(Icons.calculate, 'Équilibrer', 'RPW hors ligne ou CP-SAT en ligne', () => nav.go(2)),

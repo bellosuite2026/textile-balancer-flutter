@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/config.dart';
 import '../../core/format.dart';
+import '../../packs/industry_pack.dart';
+import '../../packs/vocabulary.dart';
 import '../../state/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -55,6 +57,7 @@ class SettingsScreen extends StatelessWidget {
             ),
           ]),
         ),
+        const IndustryPackCard(),
         SectionCard(
           title: s.isCloud ? 'Compte et synchronisation' : 'Mode local',
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -131,4 +134,63 @@ class SettingsScreen extends StatelessWidget {
         'patch_session' => 'statut de session',
         _ => t,
       };
+}
+
+/// « Secteur d'activité » : pack métier de l'atelier (vocabulaire, équipements, KPI)
+/// et langue d'affichage (fr, ar en RTL, en).
+class IndustryPackCard extends StatelessWidget {
+  const IndustryPackCard({super.key});
+
+  static const _icons = <String, IconData>{
+    'checkroom': Icons.checkroom,
+    'hiking': Icons.hiking,
+    'factory': Icons.factory_outlined,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.watch<AppState>();
+    final packs = PackScope.of(context);
+    final lang = packs.language;
+    final active = packs.active;
+    final choices = packs.selectable;
+    return SectionCard(
+      title: t(context, 'settings.industry'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final p in choices)
+            ChoiceChip(
+              key: ValueKey('pack-${p.id}'),
+              avatar: Icon(_icons[p.icon] ?? Icons.factory_outlined, size: 18),
+              label: Text(p.isDraft ? '${p.names.resolve(lang)} · ${t(context, 'settings.pack_draft')}' : p.names.resolve(lang)),
+              selected: p.id == active.id,
+              onSelected: (_) => s.setIndustryPack(p.id),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        Text(active.description.resolve(lang), style: const TextStyle(color: Brand.muted)),
+        const SizedBox(height: 4),
+        Text(_info(context, active), style: const TextStyle(color: Brand.muted, fontSize: 12)),
+        const SizedBox(height: 12),
+        Text(t(context, 'settings.language'), style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 6),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SegmentedButton<String>(
+            segments: [
+              for (final e in kLanguageNames.entries) ButtonSegment(value: e.key, label: Text(e.value)),
+            ],
+            selected: {lang},
+            onSelectionChanged: (v) => s.setLanguage(v.first),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  String _info(BuildContext context, IndustryPack p) => [
+        '${t(context, 'settings.pack_version')} ${p.version}',
+        '${p.machines.length} ${t(context, 'settings.pack_machines').toLowerCase()}',
+        '${t(context, 'station')} · ${t(context, 'operator')} · ${t(context, 'unit_of_work')}',
+      ].join('  ·  ');
 }

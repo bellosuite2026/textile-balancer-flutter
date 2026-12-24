@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../core/format.dart';
 import '../../engine/engine.dart';
 import '../../ui/theme.dart';
+import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 
 List<String> _list(String s) =>
@@ -671,9 +672,9 @@ class _WorkersEditorState extends State<WorkersEditor> {
         child: Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (!ro) FilledButton.tonalIcon(onPressed: _add, icon: const Icon(Icons.person_add_alt), label: const Text('Ajouter un ouvrier')),
           SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('Liste'), icon: Icon(Icons.list)),
-              ButtonSegment(value: true, label: Text('Matrice de polyvalence'), icon: Icon(Icons.grid_on)),
+            segments: [
+              const ButtonSegment(value: false, label: Text('Liste'), icon: Icon(Icons.list)),
+              ButtonSegment(value: true, label: Text(t(context, 'skill_matrix')), icon: const Icon(Icons.grid_on)),
             ],
             selected: {_matrix},
             onSelectionChanged: (s) => setState(() => _matrix = s.first),
@@ -761,7 +762,7 @@ class _WorkersEditorState extends State<WorkersEditor> {
       child: ScrollTable(
         columnSpacing: 10,
         columns: [
-          const DataColumn(label: Text('Ouvrier')),
+          DataColumn(label: Text(t(context, 'operator'))),
           for (final s in skills)
             DataColumn(
               label: RotatedBox(

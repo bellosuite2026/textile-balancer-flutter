@@ -13,6 +13,7 @@ import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/production/production_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../packs/vocabulary.dart';
 import '../state/app_state.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -30,6 +31,7 @@ class ShellNav extends ChangeNotifier {
 }
 
 class _Dest {
+  /// Clé de vocabulaire (pack actif ou libellé générique), résolue par [t].
   final String label;
   final IconData icon;
   final IconData selected;
@@ -37,13 +39,13 @@ class _Dest {
 }
 
 const _dests = [
-  _Dest('Tableau de bord', Icons.dashboard_outlined, Icons.dashboard),
-  _Dest('Gammes', Icons.list_alt_outlined, Icons.list_alt),
-  _Dest('Nouveau calcul', Icons.calculate_outlined, Icons.calculate),
-  _Dest('Historique', Icons.history_outlined, Icons.history),
-  _Dest('Production', Icons.precision_manufacturing_outlined, Icons.precision_manufacturing),
-  _Dest('Analyse', Icons.insights_outlined, Icons.insights),
-  _Dest('Atelier & compte', Icons.settings_outlined, Icons.settings),
+  _Dest('nav.dashboard', Icons.dashboard_outlined, Icons.dashboard),
+  _Dest('routing_plural', Icons.list_alt_outlined, Icons.list_alt),
+  _Dest('nav.new_run', Icons.calculate_outlined, Icons.calculate),
+  _Dest('nav.history', Icons.history_outlined, Icons.history),
+  _Dest('nav.production', Icons.precision_manufacturing_outlined, Icons.precision_manufacturing),
+  _Dest('nav.analysis', Icons.insights_outlined, Icons.insights),
+  _Dest('nav.settings', Icons.settings_outlined, Icons.settings),
 ];
 
 class AppShell extends StatelessWidget {
@@ -91,7 +93,7 @@ class AppShell extends StatelessWidget {
               NavigationDestination(
                 icon: Icon(_dests[i].icon),
                 selectedIcon: Icon(_dests[i].selected),
-                label: i == 2 ? 'Calcul' : (i == 0 ? 'Accueil' : _dests[i].label),
+                label: t(context, i == 2 ? 'nav.run_short' : (i == 0 ? 'nav.home_short' : _dests[i].label)),
               ),
           ],
         ),
@@ -149,7 +151,7 @@ class AppShell extends StatelessWidget {
           ),
           destinations: [
             for (final d in _dests)
-              NavigationRailDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: Text(d.label)),
+              NavigationRailDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: Text(t(context, d.label))),
           ],
         ),
         const VerticalDivider(width: 1),
@@ -182,7 +184,7 @@ class _Drawer extends StatelessWidget {
             ]),
           ),
           for (final d in _dests)
-            NavigationDrawerDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: Text(d.label)),
+            NavigationDrawerDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: Text(t(context, d.label))),
         ],
       );
 }

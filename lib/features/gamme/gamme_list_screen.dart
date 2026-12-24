@@ -12,6 +12,7 @@ import '../../engine/engine.dart';
 import '../../state/app_state.dart';
 import '../../ui/shell.dart';
 import '../../ui/theme.dart';
+import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 import 'gamme_editor_screen.dart';
 import 'sample.dart';
@@ -81,15 +82,15 @@ class _GammeListScreenState extends State<GammeListScreen> {
     final cloud = s.cloudGammes.where((g) => (g['name'] ?? '').toString().toLowerCase().contains(q)).toList();
     final canWrite = s.workshop?.canWrite ?? true;
     return PageScaffold(
-      title: 'Gammes',
-      subtitle: 'Opérations, temps SAM, précédences, postes et ouvriers',
+      title: t(context, 'routing_plural'),
+      subtitle: t(context, 'routing_list_subtitle'),
       actions: [
         if (canWrite) ...[
           OutlinedButton.icon(onPressed: _import, icon: const Icon(Icons.upload_file), label: const Text('Importer')),
           OutlinedButton.icon(
             onPressed: () async => _new(await loadChemiseExample()),
             icon: const Icon(Icons.checkroom),
-            label: const Text('Exemple chemise'),
+            label: Text(t(context, 'sample_product')),
           ),
           FilledButton.icon(onPressed: () => _new(), icon: const Icon(Icons.add), label: const Text('Nouvelle gamme')),
         ],
@@ -101,7 +102,7 @@ class _GammeListScreenState extends State<GammeListScreen> {
         ),
         if (_busy) const LinearProgressIndicator(),
         SectionCard(
-          title: 'Sur cet appareil',
+          title: t(context, 'gamme.on_device'),
           child: local.isEmpty
               ? const EmptyState(icon: Icons.list_alt, text: 'Aucune gamme enregistrée sur cet appareil.')
               : Column(children: [
@@ -135,7 +136,7 @@ class _GammeListScreenState extends State<GammeListScreen> {
         ),
         if (s.isCloud)
           SectionCard(
-            title: 'Sur le serveur',
+            title: t(context, 'gamme.on_server'),
             trailing: IconButton(
               tooltip: 'Actualiser',
               onPressed: s.cloudAvailable ? () => s.pullCloud() : null,

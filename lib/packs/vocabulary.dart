@@ -1,8 +1,8 @@
 /// Couche de vocabulaire : `t(context, 'station')` → « Poste » (textile, fr),
 /// « مركز عمل » (ar), « Workstation » (en).
 ///
-/// Résolution : terme du pack actif dans la langue active → même terme en français →
-/// libellé d'interface générique ([kCoreStrings]) → la clé elle-même (repérable à l'écran).
+/// Résolution : terme du pack actif dans la langue active (repli : français) → terme du
+/// pack par défaut (textile) → libellé d'interface générique ([kCoreStrings]) → la clé elle-même (repérable à l'écran).
 ///
 /// Choix technique : les termes métier sont des données chargées à l'exécution (packs
 /// JSON), ce qu'un générateur de code (ARB/gen-l10n, slang) ne couvre pas ; on garde donc
@@ -44,7 +44,7 @@ String tr(String key, {PackController? packs}) {
   final c = packs ?? PackController.instance;
   final lang = c.language;
   if (c.loaded) {
-    final v = c.active.term(key, lang);
+    final v = c.active.term(key, lang) ?? c.registry[kDefaultPackId]?.term(key, lang);
     if (v != null) return v;
   }
   final core = kCoreStrings[key];

@@ -17,6 +17,7 @@ import '../../engine/engine.dart';
 import '../../state/app_state.dart';
 import '../../ui/shell.dart';
 import '../../ui/theme.dart';
+import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 import 'editors.dart';
 
@@ -193,10 +194,10 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
             controller: _tabs,
             isScrollable: phone,
             tabs: [
-              Tab(text: 'Opérations (${_p.operations.length})'),
-              Tab(text: 'Postes (${_p.workstations.length})'),
-              Tab(text: 'Ouvriers (${_p.workers.length})'),
-              const Tab(text: 'Diagnostic'),
+              Tab(text: '${t(context, 'operation_plural')} (${_p.operations.length})'),
+              Tab(text: '${t(context, 'station_plural')} (${_p.workstations.length})'),
+              Tab(text: '${t(context, 'operator_plural')} (${_p.workers.length})'),
+              Tab(text: t(context, 'gamme.diagnostic')),
             ],
           ),
         ),
