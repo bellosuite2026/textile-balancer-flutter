@@ -92,10 +92,21 @@ format des packs : [PACKS.md](PACKS.md).
   - « Secteur d'activité » et langue dans Atelier & compte ; pack mémorisé par atelier (côté
     client, y compris pour les ateliers cloud pour l'instant), pack chaussure en ébauche derrière
     `--dart-define=TLB_EXPERIMENTAL_PACKS=true`.
-- [ ] **Lot P1-b — pack chaussure + assistant de démarrage** : bibliothèque d'équipements et
-  catalogues chaussure/maroquinerie, unité de flux « paire », assistant en 5 écrans (industrie →
-  produits → import ou catalogue → ressources → demande et horaires), choix du pack enregistré
-  côté organisation (cloud).
+- [x] **Lot P1-b — pack chaussure + assistant de démarrage (décembre 2026)**
+  - Pack **chaussure – maroquinerie** 1.0.0 stable (sélectionnable sans drapeau) : vocabulaire
+    fr/ar/en (paire, tige, coupe, parage, piqûre, montage, finissage…), 34 machines + 4 équipements
+    logistiques dessinés avec les formes 2D/3D existantes, 6 zones, familles, KPI, défauts (minutes,
+    paquets de 12 paires).
+  - Exemple **derby** (35 opérations, 26,14 min/paire, temps estimés et sourcés dans PACKS.md) avec
+    postes et opérateurs : RPW à 1,2 min → 31 stations, rendement 70,3 %, ligne complète conforme ;
+    équilibrée de bout en bout **en arabe** (critère d'acceptation P1, `test/chaussure_test.dart`).
+  - **Assistant de démarrage** (secteur → langue → unités et cadence → exemple ou départ à zéro →
+    résumé), ouvert sur un nouvel atelier et depuis Atelier & compte ; choix enregistrés.
+  - Taille des paquets du pack appliquée (DES, jumeau) ; unité de temps affichée ; écran de résultat
+    traduit ; schéma JSON des exemples ; validation par le schéma dans les tests.
+  - Reste (reporté) : choix du pack et réglages de l'assistant **côté organisation (cloud)** — API et
+    migration Supabase ; conversion des temps en secondes ; flux pièce à pièce ; temps de séchage
+    sans opérateur ; relecture métier et arabe du pack chaussure.
 - [ ] **Lot P1-c — éditeur de graphe de précédences** (glisser-déposer, niveaux automatiques,
   cycles signalés, zones de couleur).
 - [ ] **Lot P1-d — multi-variantes (mixed-model)** : variantes, taux de prise, RPW pondéré +
