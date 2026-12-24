@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pack.schema.json",
+  "title": "Pack métier (schema_version 1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "names",
+    "vocabulary",
+    "machines"
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": [
+        "fr"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,31}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "draft"
+      ],
+      "default": "stable"
+    },
+    "names": {
+      "$ref": "#/$defs/text"
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "icon": {
+      "type": "string",
+      "description": "checkroom | hiking | factory"
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": [
+        "routing",
+        "routing_plural",
+        "operation",
+        "operation_plural",
+        "station",
+        "station_plural",
+        "operator",
+        "operator_plural",
+        "unit_of_work",
+        "unit_of_work_plural"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "label",
+          "w",
+          "d",
+          "machine_type",
+          "category",
+          "shape"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "w": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "largeur (m), le long de la table"
+          },
+          "d": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "profondeur (m)"
+          },
+          "machine_type": {
+            "type": "string",
+            "description": "type demandé par les opérations ; vide = équipement hors poste (rack, chariot…)"
+          },
+          "category": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "string",
+            "description": "forme dessinée dans le plan 2D/3D"
+          }
+        }
+      }
+    },
+    "machine_families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "operation_catalogue": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "api",
+            "embedded",
+            "none"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "articles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "samples": {
+          "type": "object"
+        },
+        "skills_taxonomy": {
+          "type": "string"
+        }
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "time_unit": {
+          "enum": [
+            "min",
+            "s"
+          ]
+        },
+        "flow_mode": {
+          "enum": [
+            "packets",
+            "unit"
+          ]
+        },
+        "bundle_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expected_efficiency": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  }
+}

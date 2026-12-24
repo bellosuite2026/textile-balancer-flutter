@@ -72,3 +72,35 @@ Section **Analyse** de l'application (et boutons depuis un résultat de calcul) 
 ### Technique
 - **Migration vers `material_ui`** (remplacement de `package:flutter/material.dart`, déprécié
   depuis Flutter 3.47) et des localisations Cupertino correspondantes.
+
+## P1 — Noyau générique + packs métier (plan multi-industries)
+
+Référence : plan multi-industries, phase P1 (« noyau générique + packs »). Détails techniques et
+format des packs : [PACKS.md](PACKS.md).
+
+- [x] **Lot P1-a — mécanisme de packs (décembre 2026)**
+  - Modèle `IndustryPack` (id, version sémantique, noms fr/ar/en, vocabulaire, bibliothèque
+    d'équipements, familles, zones, référence des catalogues d'opérations, KPI, réglages par
+    défaut, drapeaux de fonctions), chargeur JSON validé (toutes les erreurs listées), schéma
+    `docs/pack.schema.json`, registre et versions.
+  - Pack **textile** extrait dans `assets/packs/textile/` (38 machines, 8 zones, 11 familles,
+    catalogues, KPI, réglages) sans changement de comportement : tous les tests existants verts,
+    exemple chemise RPW inchangé (13 postes, cycle 1,500, rendement 84,60 %).
+  - Couche de vocabulaire `t(context, clé)` (pack actif + langue fr / ar en RTL / en) branchée
+    sur la navigation, le tableau de bord, les gammes et l'éditeur de gamme ; liste des écrans
+    restants dans PACKS.md.
+  - « Secteur d'activité » et langue dans Atelier & compte ; pack mémorisé par atelier (côté
+    client, y compris pour les ateliers cloud pour l'instant), pack chaussure en ébauche derrière
+    `--dart-define=TLB_EXPERIMENTAL_PACKS=true`.
+- [ ] **Lot P1-b — pack chaussure + assistant de démarrage** : bibliothèque d'équipements et
+  catalogues chaussure/maroquinerie, unité de flux « paire », assistant en 5 écrans (industrie →
+  produits → import ou catalogue → ressources → demande et horaires), choix du pack enregistré
+  côté organisation (cloud).
+- [ ] **Lot P1-c — éditeur de graphe de précédences** (glisser-déposer, niveaux automatiques,
+  cycles signalés, zones de couleur).
+- [ ] **Lot P1-d — multi-variantes (mixed-model)** : variantes, taux de prise, RPW pondéré +
+  contrôle par variante (préparation de P2).
+- [ ] **Migration `material_ui` et `fl_chart` 1.x** (à faire pendant P1 pour ne toucher les
+  écrans qu'une fois).
+- [ ] **Export PDF sur l'appareil** (fiches de poste, rapport d'équilibrage), commun à tous les packs.
+- [ ] Brancher le vocabulaire sur les écrans restants et embarquer une police arabe (voir PACKS.md).
