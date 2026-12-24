@@ -19,4 +19,8 @@ class AppConfig {
 
   /// Rendement de ligne attendu par défaut pour passer du takt à la cadence (manuel §3.2).
   static const defaultExpectedEfficiency = 0.85;
+
+  /// Affiche les packs métier en ébauche (ex. chaussure) dans « Secteur d'activité ».
+  /// `--dart-define=TLB_EXPERIMENTAL_PACKS=true`.
+  static const experimentalPacks = bool.fromEnvironment('TLB_EXPERIMENTAL_PACKS');
 }

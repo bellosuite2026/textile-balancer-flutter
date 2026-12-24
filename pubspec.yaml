@@ -43,3 +43,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/samples/
+    - assets/packs/
+    - assets/packs/textile/
+    - assets/packs/chaussure/

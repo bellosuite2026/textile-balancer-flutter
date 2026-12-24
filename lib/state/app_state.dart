@@ -15,6 +15,7 @@ import '../data/api_client.dart';
 import '../data/records.dart';
 import '../data/repository.dart';
 import '../engine/engine.dart';
+import '../packs/pack_registry.dart';
 
 enum AppMode { none, local, cloud }
 
@@ -30,7 +31,11 @@ Map<String, dynamic> _runEngine(Map<String, dynamic> args) {
 }
 
 class AppState extends ChangeNotifier {
-  AppState({required this.repo, required this.api, this.enableNetwork = true});
+  AppState({required this.repo, required this.api, this.enableNetwork = true, PackController? packs})
+      : packs = packs ?? PackController.instance;
+
+  /// Pack métier actif et langue d'affichage.
+  final PackController packs;
 
   final Repository repo;
   final ApiClient api;
@@ -74,6 +79,7 @@ class AppState extends ChangeNotifier {
     }
     final wid = repo.setting('workshop');
     if (wid != null) workshop = repo.workshop(wid);
+    _applyPackSettings();
     _authSub = api.authEvents.listen(_onAuthEvent);
     _ready = true;
     notifyListeners();
@@ -235,6 +241,31 @@ class AppState extends ChangeNotifier {
     return w;
   }
 
+  // ================================================================ pack métier et langue
+  // Pack : choisi par atelier (réglage local `pack:<atelier>`), y compris pour les
+  // ateliers cloud (stockage côté client en attendant une colonne côté serveur).
+  // Langue : par appareil (réglage `language`).
+  void _applyPackSettings() {
+    if (!packs.loaded) return;
+    packs.setLanguage(repo.setting('language') ?? 'fr');
+    packs.activate(workshop == null ? null : repo.setting('pack:${workshop!.id}'));
+  }
+
+  String get industryPackId => packs.loaded ? packs.active.id : kDefaultPackId;
+
+  Future<void> setIndustryPack(String id) async {
+    if (workshop == null) return;
+    await repo.setSetting('pack:${workshop!.id}', id);
+    packs.activate(id);
+    notifyListeners();
+  }
+
+  Future<void> setLanguage(String lang) async {
+    await repo.setSetting('language', lang);
+    packs.setLanguage(lang);
+    notifyListeners();
+  }
+
   Future<void> renameLocalWorkshop(WorkshopRecord w, String name) async {
     w.name = name;
     await repo.saveWorkshop(w);
@@ -244,6 +275,7 @@ class AppState extends ChangeNotifier {
   Future<void> selectWorkshop(WorkshopRecord? w) async {
     workshop = w;
     await repo.setSetting('workshop', w?.id);
+    _applyPackSettings();
     notifyListeners();
     if (w != null && w.isCloud && online) unawaited(pullCloud());
   }

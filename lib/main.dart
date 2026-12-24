@@ -9,12 +9,15 @@ import 'app.dart';
 import 'data/api_client.dart';
 import 'data/local_store.dart';
 import 'data/repository.dart';
+import 'packs/pack_registry.dart';
 import 'state/app_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Intl.defaultLocale = 'fr_FR';
   await initializeDateFormatting('fr_FR');
+  // Packs métier embarqués (vocabulaire, bibliothèque d'équipements) avant tout écran.
+  PackController.instance.attach(await PackRegistry.loadFromAssets());
   final store = HiveLocalStore();
   await store.open();
   final api = ApiClient();

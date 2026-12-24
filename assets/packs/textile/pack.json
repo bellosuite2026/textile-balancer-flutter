@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "id": "textile",
+  "version": "1.0.0",
+  "status": "stable",
+  "names": {
+    "fr": "Textile – habillement",
+    "ar": "النسيج والملابس",
+    "en": "Textile – apparel"
+  },
+  "description": {
+    "fr": "Confection : gammes opératoires, temps SAM, paquets, piqueuses et surjeteuses.",
+    "ar": "الخياطة الصناعية: مسارات التصنيع، الوقت القياسي SAM، الرزم، آلات الخياطة.",
+    "en": "Garment making: routings, SAM times, bundles, sewing machines."
+  },
+  "icon": "checkroom",
+  "vocabulary": {
+    "routing": {
+      "fr": "Gamme",
+      "ar": "مسار التصنيع",
+      "en": "Routing"
+    },
+    "routing_plural": {
+      "fr": "Gammes",
+      "ar": "مسارات التصنيع",
+      "en": "Routings"
+    },
+    "routing_list_subtitle": {
+      "fr": "Opérations, temps SAM, précédences, postes et ouvriers",
+      "ar": "العمليات، الوقت القياسي SAM، الأسبقيات، مراكز العمل والعمال",
+      "en": "Operations, SAM times, precedences, workstations and operators"
+    },
+    "operation": {
+      "fr": "Opération",
+      "ar": "عملية",
+      "en": "Operation"
+    },
+    "operation_plural": {
+      "fr": "Opérations",
+      "ar": "العمليات",
+      "en": "Operations"
+    },
+    "station": {
+      "fr": "Poste",
+      "ar": "مركز عمل",
+      "en": "Workstation"
+    },
+    "station_plural": {
+      "fr": "Postes",
+      "ar": "مراكز العمل",
+      "en": "Workstations"
+    },
+    "operator": {
+      "fr": "Ouvrier",
+      "ar": "عامل",
+      "en": "Operator"
+    },
+    "operator_plural": {
+      "fr": "Ouvriers",
+      "ar": "العمال",
+      "en": "Operators"
+    },
+    "machine": {
+      "fr": "Machine",
+      "ar": "آلة",
+      "en": "Machine"
+    },
+    "machine_plural": {
+      "fr": "Machines",
+      "ar": "الآلات",
+      "en": "Machines"
+    },
+    "unit_of_work": {
+      "fr": "Paquet",
+      "ar": "رزمة",
+      "en": "Bundle"
+    },
+    "unit_of_work_plural": {
+      "fr": "Paquets",
+      "ar": "الرزم",
+      "en": "Bundles"
+    },
+    "standard_time": {
+      "fr": "SAM",
+      "ar": "SAM",
+      "en": "SAM"
+    },
+    "standard_time_long": {
+      "fr": "Temps SAM (minutes standard)",
+      "ar": "الوقت القياسي SAM (دقائق قياسية)",
+      "en": "SAM (standard allowed minutes)"
+    },
+    "takt": {
+      "fr": "Takt",
+      "ar": "وقت الإيقاع (تاكت)",
+      "en": "Takt time"
+    },
+    "cycle_time": {
+      "fr": "Temps de cycle",
+      "ar": "زمن الدورة",
+      "en": "Cycle time"
+    },
+    "skill": {
+      "fr": "Compétence",
+      "ar": "مهارة",
+      "en": "Skill"
+    },
+    "skill_matrix": {
+      "fr": "Matrice de polyvalence",
+      "ar": "مصفوفة تعدد المهارات",
+      "en": "Skill matrix"
+    },
+    "section": {
+      "fr": "Section",
+      "ar": "قسم",
+      "en": "Section"
+    },
+    "product": {
+      "fr": "Article",
+      "ar": "منتج",
+      "en": "Garment"
+    },
+    "efficiency": {
+      "fr": "Rendement",
+      "ar": "المردودية",
+      "en": "Efficiency"
+    },
+    "sample_product": {
+      "fr": "Exemple chemise",
+      "ar": "مثال القميص",
+      "en": "Shirt example"
+    }
+  },
+  "machines": [
+    {
+      "type": "piqueuse_plate",
+      "label": {
+        "fr": "Piqueuse plate 1 aiguille"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "piqueuse_plate",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "piqueuse_2_aiguilles",
+      "label": {
+        "fr": "Piqueuse 2 aiguilles"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "piqueuse_2_aiguilles",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "piqueuse_triple_entrainement",
+      "label": {
+        "fr": "Piqueuse à triple entraînement"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "piqueuse_triple_entrainement",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "piqueuse_colonne",
+      "label": {
+        "fr": "Piqueuse à colonne"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "piqueuse_colonne",
+      "category": "piqure",
+      "shape": "sew_post"
+    },
+    {
+      "type": "piqueuse_bras",
+      "label": {
+        "fr": "Piqueuse à bras (canon)"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "piqueuse_bras",
+      "category": "piqure",
+      "shape": "sew_arm"
+    },
+    {
+      "type": "zigzag",
+      "label": {
+        "fr": "Zigzag"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "zigzag",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "surjeteuse_3_fils",
+      "label": {
+        "fr": "Surjeteuse 3 fils"
+      },
+      "w": 1.05,
+      "d": 0.55,
+      "machine_type": "surjeteuse_3_fils",
+      "category": "surjet",
+      "shape": "sew_overlock"
+    },
+    {
+      "type": "surjeteuse_4_fils",
+      "label": {
+        "fr": "Surjeteuse 4 fils"
+      },
+      "w": 1.05,
+      "d": 0.55,
+      "machine_type": "surjeteuse_4_fils",
+      "category": "surjet",
+      "shape": "sew_overlock"
+    },
+    {
+      "type": "surjeteuse_5_fils",
+      "label": {
+        "fr": "Surjeteuse 5 fils (point de sécurité)"
+      },
+      "w": 1.1,
+      "d": 0.55,
+      "machine_type": "surjeteuse_5_fils",
+      "category": "surjet",
+      "shape": "sew_overlock"
+    },
+    {
+      "type": "recouvreuse",
+      "label": {
+        "fr": "Recouvreuse plateau"
+      },
+      "w": 1.2,
+      "d": 0.54,
+      "machine_type": "recouvreuse",
+      "category": "surjet",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "recouvreuse_bras",
+      "label": {
+        "fr": "Recouvreuse à bras"
+      },
+      "w": 1.2,
+      "d": 0.54,
+      "machine_type": "recouvreuse_bras",
+      "category": "surjet",
+      "shape": "sew_arm"
+    },
+    {
+      "type": "chainette",
+      "label": {
+        "fr": "Chaînette multi-aiguilles"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "chainette",
+      "category": "surjet",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "point_invisible",
+      "label": {
+        "fr": "Point invisible / ourleuse"
+      },
+      "w": 1.05,
+      "d": 0.55,
+      "machine_type": "point_invisible",
+      "category": "surjet",
+      "shape": "sew_overlock"
+    },
+    {
+      "type": "feed_off_arm",
+      "label": {
+        "fr": "Feed-off-the-arm (jean)"
+      },
+      "w": 1.05,
+      "d": 0.55,
+      "machine_type": "feed_off_arm",
+      "category": "surjet",
+      "shape": "sew_arm"
+    },
+    {
+      "type": "pose_elastique",
+      "label": {
+        "fr": "Pose élastique / ceinture (multi-aiguilles)"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "pose_elastique",
+      "category": "surjet",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "piqueuse_boutonniere",
+      "label": {
+        "fr": "Boutonnière droite"
+      },
+      "w": 1.2,
+      "d": 0.66,
+      "machine_type": "piqueuse_boutonniere",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "boutonniere_oeillet",
+      "label": {
+        "fr": "Boutonnière à œillet"
+      },
+      "w": 1.2,
+      "d": 0.8,
+      "machine_type": "boutonniere_oeillet",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "piqueuse_bouton",
+      "label": {
+        "fr": "Pose-boutons"
+      },
+      "w": 1.2,
+      "d": 0.66,
+      "machine_type": "piqueuse_bouton",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "bride",
+      "label": {
+        "fr": "Bartack / brides"
+      },
+      "w": 1.2,
+      "d": 0.66,
+      "machine_type": "bride",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "pose_passants",
+      "label": {
+        "fr": "Pose-passants"
+      },
+      "w": 1.2,
+      "d": 0.8,
+      "machine_type": "pose_passants",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "machine_poches_auto",
+      "label": {
+        "fr": "Machine à poches automatique"
+      },
+      "w": 1.4,
+      "d": 1.75,
+      "machine_type": "machine_poches_auto",
+      "category": "auto",
+      "shape": "sew_station"
+    },
+    {
+      "type": "machine_pinces",
+      "label": {
+        "fr": "Machine à pinces"
+      },
+      "w": 1.2,
+      "d": 1.0,
+      "machine_type": "machine_pinces",
+      "category": "auto",
+      "shape": "sew_station"
+    },
+    {
+      "type": "table_coupe",
+      "label": {
+        "fr": "Table de coupe / matelassage"
+      },
+      "w": 6.0,
+      "d": 1.8,
+      "machine_type": "table_coupe",
+      "category": "coupe",
+      "shape": "cutting_table"
+    },
+    {
+      "type": "chariot_matelasseur",
+      "label": {
+        "fr": "Chariot matelasseur"
+      },
+      "w": 2.4,
+      "d": 0.9,
+      "machine_type": "chariot_matelasseur",
+      "category": "coupe",
+      "shape": "spreader"
+    },
+    {
+      "type": "coupe_automatique",
+      "label": {
+        "fr": "Coupe automatique (CAO)"
+      },
+      "w": 3.82,
+      "d": 2.62,
+      "machine_type": "coupe_automatique",
+      "category": "coupe",
+      "shape": "cutter_cad"
+    },
+    {
+      "type": "scie_ruban",
+      "label": {
+        "fr": "Scie à ruban"
+      },
+      "w": 1.32,
+      "d": 1.2,
+      "machine_type": "scie_ruban",
+      "category": "coupe",
+      "shape": "bandknife"
+    },
+    {
+      "type": "table_travail",
+      "label": {
+        "fr": "Table de préparation / paquetage"
+      },
+      "w": 1.6,
+      "d": 0.8,
+      "machine_type": "table_travail",
+      "category": "coupe",
+      "shape": "table"
+    },
+    {
+      "type": "presse_thermocollage",
+      "label": {
+        "fr": "Presse / thermocolleuse en continu"
+      },
+      "w": 1.7,
+      "d": 1.1,
+      "machine_type": "presse_thermocollage",
+      "category": "repassage",
+      "shape": "fusing"
+    },
+    {
+      "type": "table_repassage",
+      "label": {
+        "fr": "Table à repasser aspirante"
+      },
+      "w": 1.55,
+      "d": 0.58,
+      "machine_type": "table_repassage",
+      "category": "repassage",
+      "shape": "ironing"
+    },
+    {
+      "type": "mannequin_vapeur",
+      "label": {
+        "fr": "Mannequin vapeur (form finisher)"
+      },
+      "w": 1.2,
+      "d": 1.0,
+      "machine_type": "mannequin_vapeur",
+      "category": "repassage",
+      "shape": "mannequin"
+    },
+    {
+      "type": "presse_finition",
+      "label": {
+        "fr": "Presse de finition"
+      },
+      "w": 1.4,
+      "d": 0.9,
+      "machine_type": "presse_finition",
+      "category": "repassage",
+      "shape": "press"
+    },
+    {
+      "type": "table_controle",
+      "label": {
+        "fr": "Contrôle qualité / table d'inspection"
+      },
+      "w": 1.5,
+      "d": 0.8,
+      "machine_type": "table_controle",
+      "category": "controle",
+      "shape": "inspection"
+    },
+    {
+      "type": "detecteur_aiguilles",
+      "label": {
+        "fr": "Détecteur de métaux / aiguilles (convoyeur)"
+      },
+      "w": 1.8,
+      "d": 0.9,
+      "machine_type": "detecteur_aiguilles",
+      "category": "controle",
+      "shape": "detector"
+    },
+    {
+      "type": "etiqueteuse_emballage",
+      "label": {
+        "fr": "Étiquetage / emballage"
+      },
+      "w": 1.8,
+      "d": 0.9,
+      "machine_type": "etiqueteuse_emballage",
+      "category": "controle",
+      "shape": "packing"
+    },
+    {
+      "type": "rack_encours",
+      "label": {
+        "fr": "Rack d'encours"
+      },
+      "w": 1.2,
+      "d": 0.5,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "rack"
+    },
+    {
+      "type": "chariot",
+      "label": {
+        "fr": "Chariot de paquets"
+      },
+      "w": 1.0,
+      "d": 0.6,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "cart"
+    },
+    {
+      "type": "convoyeur_suspendu",
+      "label": {
+        "fr": "Convoyeur suspendu (UPS type Eton), poste"
+      },
+      "w": 1.5,
+      "d": 1.0,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "conveyor"
+    },
+    {
+      "type": "palette_carton",
+      "label": {
+        "fr": "Palette / cartons"
+      },
+      "w": 1.2,
+      "d": 0.8,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "pallet"
+    }
+  ],
+  "machine_families": {
+    "surjeteuse": [
+      "surjeteuse",
+      "surjeteuse_3_fils",
+      "surjeteuse_4_fils",
+      "surjeteuse_5_fils"
+    ],
+    "repassage": [
+      "fer_repassage",
+      "mannequin_vapeur",
+      "presse_finition",
+      "presse_vapeur",
+      "repassage",
+      "table_repassage"
+    ],
+    "table": [
+      "etiqueteuse_emballage",
+      "manuel",
+      "table",
+      "table_controle",
+      "table_preparation",
+      "table_travail"
+    ],
+    "piqueuse": [
+      "piqueuse",
+      "piqueuse_1_aiguille",
+      "piqueuse_bras",
+      "piqueuse_colonne",
+      "piqueuse_plate",
+      "piqueuse_triple_entrainement",
+      "plate"
+    ],
+    "thermo": [
+      "presse_thermocollage",
+      "thermocollage",
+      "thermocolleuse"
+    ],
+    "bouton": [
+      "boutons",
+      "piqueuse_bouton",
+      "pose_bouton",
+      "pose_boutons"
+    ],
+    "boutonniere": [
+      "boutonniere",
+      "boutonniere_oeillet",
+      "piqueuse_boutonniere"
+    ],
+    "bride": [
+      "bartack",
+      "bride",
+      "brides",
+      "pose_passants"
+    ],
+    "double": [
+      "2_aiguilles",
+      "double_aiguille",
+      "piqueuse_2_aiguilles"
+    ],
+    "recouvreuse": [
+      "recouvreuse",
+      "recouvreuse_bras"
+    ],
+    "chainette": [
+      "chainette",
+      "feed_off_arm",
+      "pose_elastique"
+    ]
+  },
+  "zones": [
+    {
+      "id": "coupe",
+      "label": {
+        "fr": "Coupe"
+      }
+    },
+    {
+      "id": "preparation",
+      "label": {
+        "fr": "Préparation"
+      }
+    },
+    {
+      "id": "montage",
+      "label": {
+        "fr": "Montage"
+      }
+    },
+    {
+      "id": "finition",
+      "label": {
+        "fr": "Finition"
+      }
+    },
+    {
+      "id": "repassage",
+      "label": {
+        "fr": "Repassage"
+      }
+    },
+    {
+      "id": "controle",
+      "label": {
+        "fr": "Contrôle"
+      }
+    },
+    {
+      "id": "stock",
+      "label": {
+        "fr": "Stock / magasin"
+      }
+    },
+    {
+      "id": "expedition",
+      "label": {
+        "fr": "Expédition"
+      }
+    }
+  ],
+  "operation_catalogue": {
+    "source": "api",
+    "path": "data/catalogue",
+    "articles": [
+      "chemise",
+      "pantalon",
+      "robe",
+      "robe_tissee",
+      "veste",
+      "veste_tailleur",
+      "maille",
+      "travail"
+    ],
+    "samples": {
+      "chemise": {
+        "sam": "assets/samples/exemple_chemise_SAM.csv",
+        "stations": "assets/samples/exemple_chemise_postes.csv",
+        "workers": "assets/samples/exemple_chemise_ouvriers.csv"
+      }
+    },
+    "skills_taxonomy": "data/skills/skills_taxonomy.yaml"
+  },
+  "kpis": [
+    "pieces_per_day",
+    "cycle_time",
+    "takt",
+    "efficiency",
+    "balance_delay",
+    "stations",
+    "workers"
+  ],
+  "defaults": {
+    "time_unit": "min",
+    "flow_mode": "packets",
+    "bundle_size": 10,
+    "expected_efficiency": 0.85
+  },
+  "features": {
+    "skill_matrix": true,
+    "multi_machine_stations": true,
+    "overhead_conveyor": true,
+    "mixed_model": false
+  }
+}

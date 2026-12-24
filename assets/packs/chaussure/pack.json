@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "chaussure",
+  "version": "0.1.0",
+  "status": "draft",
+  "names": {
+    "fr": "Chaussure – maroquinerie (aperçu)",
+    "ar": "الأحذية والجلود (معاينة)",
+    "en": "Footwear – leather goods (preview)"
+  },
+  "description": {
+    "fr": "Ébauche : vocabulaire seulement. Bibliothèque de machines et catalogues prévus au lot P1-b.",
+    "ar": "مسودة: المفردات فقط.",
+    "en": "Draft: vocabulary only. Machine library and catalogues planned in lot P1-b."
+  },
+  "icon": "hiking",
+  "vocabulary": {
+    "routing": {
+      "fr": "Gamme",
+      "ar": "مسار التصنيع",
+      "en": "Routing"
+    },
+    "routing_plural": {
+      "fr": "Gammes",
+      "ar": "مسارات التصنيع",
+      "en": "Routings"
+    },
+    "operation": {
+      "fr": "Opération",
+      "ar": "عملية",
+      "en": "Operation"
+    },
+    "operation_plural": {
+      "fr": "Opérations",
+      "ar": "العمليات",
+      "en": "Operations"
+    },
+    "station": {
+      "fr": "Poste",
+      "ar": "مركز عمل",
+      "en": "Workstation"
+    },
+    "station_plural": {
+      "fr": "Postes",
+      "ar": "مراكز العمل",
+      "en": "Workstations"
+    },
+    "operator": {
+      "fr": "Opérateur",
+      "ar": "عامل",
+      "en": "Operator"
+    },
+    "operator_plural": {
+      "fr": "Opérateurs",
+      "ar": "العمال",
+      "en": "Operators"
+    },
+    "unit_of_work": {
+      "fr": "Paire",
+      "ar": "زوج",
+      "en": "Pair"
+    },
+    "unit_of_work_plural": {
+      "fr": "Paires",
+      "ar": "أزواج",
+      "en": "Pairs"
+    },
+    "product": {
+      "fr": "Modèle",
+      "ar": "موديل",
+      "en": "Style"
+    }
+  },
+  "machines": [],
+  "machine_families": {},
+  "zones": [
+    {
+      "id": "coupe",
+      "label": {
+        "fr": "Coupe",
+        "ar": "القص",
+        "en": "Cutting"
+      }
+    },
+    {
+      "id": "piqure",
+      "label": {
+        "fr": "Piqûre",
+        "ar": "الخياطة",
+        "en": "Stitching"
+      }
+    },
+    {
+      "id": "montage",
+      "label": {
+        "fr": "Montage",
+        "ar": "التركيب",
+        "en": "Lasting"
+      }
+    },
+    {
+      "id": "finition",
+      "label": {
+        "fr": "Finition",
+        "ar": "التشطيب",
+        "en": "Finishing"
+      }
+    }
+  ],
+  "operation_catalogue": {
+    "source": "none",
+    "articles": []
+  },
+  "kpis": [
+    "pairs_per_day",
+    "cycle_time",
+    "takt",
+    "efficiency"
+  ],
+  "defaults": {
+    "time_unit": "min",
+    "flow_mode": "unit",
+    "bundle_size": 1,
+    "expected_efficiency": 0.85
+  },
+  "features": {
+    "skill_matrix": true,
+    "multi_machine_stations": true,
+    "overhead_conveyor": false,
+    "mixed_model": false
+  }
+}
