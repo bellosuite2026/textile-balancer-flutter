@@ -34,7 +34,40 @@ const kCoreStrings = <String, Map<String, String>>{
   'settings.pack_version': {'fr': 'Version du pack', 'ar': 'إصدار الحزمة', 'en': 'Pack version'},
   'settings.pack_machines': {'fr': 'Équipements', 'ar': 'التجهيزات', 'en': 'Equipment'},
   'settings.pack_draft': {'fr': 'ébauche', 'ar': 'مسودة', 'en': 'draft'},
+  // Assistant de démarrage (P1-b)
+  'wizard.title': {'fr': 'Assistant de démarrage', 'ar': 'مساعد البدء', 'en': 'Setup assistant'},
+  'wizard.intro': {
+    'fr': 'Quelques choix pour adapter l\'application à votre atelier. Tout reste modifiable dans Atelier & compte.',
+    'ar': 'بعض الاختيارات لملاءمة التطبيق مع ورشتك. يمكن تعديل كل شيء لاحقًا في الورشة والحساب.',
+    'en': 'A few choices to fit the app to your workshop. Everything can be changed later in Workshop & account.',
+  },
+  'wizard.step_industry': {'fr': 'Secteur', 'ar': 'القطاع', 'en': 'Industry'},
+  'wizard.step_language': {'fr': 'Langue', 'ar': 'اللغة', 'en': 'Language'},
+  'wizard.step_units': {'fr': 'Unités et cadence', 'ar': 'الوحدات والإيقاع', 'en': 'Units and pace'},
+  'wizard.step_start': {'fr': 'Démarrage', 'ar': 'الانطلاق', 'en': 'Start'},
+  'wizard.step_summary': {'fr': 'Résumé', 'ar': 'الملخص', 'en': 'Summary'},
+  'wizard.hours_per_day': {'fr': 'Heures de travail par jour', 'ar': 'ساعات العمل في اليوم', 'en': 'Working hours per day'},
+  'wizard.daily_target': {'fr': 'Objectif par jour', 'ar': 'الهدف اليومي', 'en': 'Daily target'},
+  'wizard.bundle_size': {'fr': 'Taille des paquets', 'ar': 'حجم الرزمة', 'en': 'Bundle size'},
+  'wizard.time_unit': {'fr': 'Unité de temps', 'ar': 'وحدة الوقت', 'en': 'Time unit'},
+  'wizard.import_sample': {'fr': 'Importer l\'exemple du pack', 'ar': 'استيراد مثال الحزمة', 'en': 'Import the pack example'},
+  'wizard.from_scratch': {'fr': 'Partir de zéro', 'ar': 'البدء من الصفر', 'en': 'Start from scratch'},
+  'wizard.from_scratch_hint': {
+    'fr': 'Aucune gamme créée : vous saisirez ou importerez la vôtre.',
+    'ar': 'لن يتم إنشاء أي مسار: ستقوم بإدخال أو استيراد مسارك.',
+    'en': 'No routing created: you will enter or import your own.',
+  },
+  'wizard.next': {'fr': 'Suivant', 'ar': 'التالي', 'en': 'Next'},
+  'wizard.back': {'fr': 'Retour', 'ar': 'رجوع', 'en': 'Back'},
+  'wizard.finish': {'fr': 'Terminer', 'ar': 'إنهاء', 'en': 'Finish'},
+  'wizard.later': {'fr': 'Plus tard', 'ar': 'لاحقًا', 'en': 'Later'},
+  'unit.min': {'fr': 'min', 'ar': 'دقيقة', 'en': 'min'},
+  'unit.s': {'fr': 's', 'ar': 'ثانية', 'en': 's'},
+  'unit.per_day': {'fr': 'par jour', 'ar': 'في اليوم', 'en': 'per day'},
+  'unit.hours': {'fr': 'h', 'ar': 'ساعة', 'en': 'h'},
+  'bundle_of': {'fr': 'Paquets de {n}', 'ar': 'رزم من {n}', 'en': 'Bundles of {n}'},
 };
+
 
 /// Noms des langues dans leur propre écriture.
 const kLanguageNames = {'fr': 'Français', 'ar': 'العربية', 'en': 'English'};
@@ -58,6 +91,19 @@ String t(BuildContext context, String key) {
   final scope = context.dependOnInheritedWidgetOfExactType<PackScope>();
   return tr(key, packs: scope?.notifier);
 }
+
+/// Libellé avec paramètres : `{n}` → valeur (ex. `bundle_of` → « Paquets de 12 paires »).
+String tf(BuildContext context, String key, Map<String, Object> args) {
+  var s = t(context, key);
+  for (final e in args.entries) {
+    s = s.replaceAll('{${e.key}}', '${e.value}');
+  }
+  return s;
+}
+
+/// Unité de temps affichée du pack actif (`defaults.time_unit`) : « min » ou « s ».
+String timeUnitLabel(BuildContext context) =>
+    t(context, 'unit.${PackScope.of(context).loaded ? PackScope.of(context).active.defaults.timeUnit : 'min'}');
 
 /// Diffuse le [PackController] dans l'arbre et reconstruit les écrans à chaque changement.
 class PackScope extends InheritedNotifier<PackController> {

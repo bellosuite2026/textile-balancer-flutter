@@ -199,6 +199,11 @@
       "fr": "Pointure",
       "ar": "المقاس",
       "en": "Size"
+    },
+    "bundle_of": {
+      "fr": "Paquets de {n} paires",
+      "ar": "رزم من {n} أزواج",
+      "en": "Bundles of {n} pairs"
     }
   },
   "machines": [

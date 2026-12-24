@@ -26,7 +26,7 @@ Future<void> main() async {
   } catch (_) {
     // Hors ligne au démarrage : le mode local reste disponible.
   }
-  final state = AppState(repo: Repository(store), api: api);
+  final state = AppState(repo: Repository(store), api: api, setupWizard: true);
   await state.init();
   runApp(TextileBalancerApp(state: state));
 }

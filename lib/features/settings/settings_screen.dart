@@ -8,6 +8,7 @@ import '../../core/config.dart';
 import '../../core/format.dart';
 import '../../packs/industry_pack.dart';
 import '../../packs/vocabulary.dart';
+import '../setup/setup_wizard_screen.dart';
 import '../../state/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -182,6 +183,18 @@ class IndustryPackCard extends StatelessWidget {
             ],
             selected: {lang},
             onSelectionChanged: (v) => s.setLanguage(v.first),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            key: const ValueKey('open-setup-wizard'),
+            onPressed: s.workshop == null
+                ? null
+                : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SetupWizardScreen())),
+            icon: const Icon(Icons.auto_fix_high_outlined),
+            label: Text(t(context, 'wizard.title')),
           ),
         ),
       ]),

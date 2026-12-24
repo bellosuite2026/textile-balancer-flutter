@@ -31,8 +31,12 @@ Map<String, dynamic> _runEngine(Map<String, dynamic> args) {
 }
 
 class AppState extends ChangeNotifier {
-  AppState({required this.repo, required this.api, this.enableNetwork = true, PackController? packs})
+  AppState({required this.repo, required this.api, this.enableNetwork = true, this.setupWizard = false, PackController? packs})
       : packs = packs ?? PackController.instance;
+
+  /// Ouvre automatiquement l'assistant de démarrage sur un nouvel atelier (activé par
+  /// `main` ; désactivé par défaut pour que les tests d'écrans arrivent sur l'application).
+  final bool setupWizard;
 
   /// Pack métier actif et langue d'affichage.
   final PackController packs;
@@ -168,7 +172,9 @@ class AppState extends ChangeNotifier {
     mode = AppMode.local;
     await repo.setSetting('mode', 'local');
     if (repo.workshops(kind: 'local').isEmpty) {
-      await repo.saveWorkshop(WorkshopRecord(id: uuid4(), name: 'Mon atelier', kind: 'local'));
+      final w = WorkshopRecord(id: uuid4(), name: 'Mon atelier', kind: 'local');
+      await repo.saveWorkshop(w);
+      await repo.setSetting('setup:${w.id}', 'pending');
     }
     final ws = repo.workshops(kind: 'local');
     if (ws.length == 1) await selectWorkshop(ws.first);
@@ -237,6 +243,8 @@ class AppState extends ChangeNotifier {
       w = WorkshopRecord(id: uuid4(), name: name, kind: 'local');
     }
     await repo.saveWorkshop(w);
+    // Nouvel atelier : l'assistant de démarrage s'ouvrira à sa première sélection.
+    await repo.setSetting('setup:${w.id}', 'pending');
     notifyListeners();
     return w;
   }
@@ -263,6 +271,58 @@ class AppState extends ChangeNotifier {
   Future<void> setLanguage(String lang) async {
     await repo.setSetting('language', lang);
     packs.setLanguage(lang);
+    notifyListeners();
+  }
+
+  // ================================================================ assistant de démarrage
+  // Réglages par atelier (côté client) : `setup:<id>` (pending | done),
+  // `hours_per_day:<id>`, `daily_target:<id>`, `bundle_size:<id>`.
+  String? _wsSetting(String key) => workshop == null ? null : repo.setting('$key:${workshop!.id}');
+
+  /// Vrai quand l'atelier courant vient d'être créé et que l'assistant doit s'ouvrir.
+  bool get needsSetup => setupWizard && workshop != null && _wsSetting('setup') == 'pending';
+
+  /// Heures de travail par jour (défaut 8).
+  double get hoursPerDay => double.tryParse(_wsSetting('hours_per_day') ?? '') ?? 8;
+
+  /// Objectif de production journalier, en unités du pack (paires, pièces…), ou null.
+  int? get dailyTarget => int.tryParse(_wsSetting('daily_target') ?? '');
+
+  /// Taille des paquets : choix de l'atelier, sinon défaut du pack actif.
+  int get bundleSize =>
+      int.tryParse(_wsSetting('bundle_size') ?? '') ?? (packs.loaded ? packs.active.defaults.bundleSize : 10);
+
+  /// Takt (min / unité) déduit des heures et de l'objectif, ou null sans objectif.
+  double? get taktFromDemand {
+    final d = dailyTarget;
+    return d == null || d <= 0 ? null : hoursPerDay * 60 / d;
+  }
+
+  /// Enregistre les choix de l'assistant. Le pack et la langue sont appliqués tout de suite.
+  Future<void> completeSetup({
+    required String packId,
+    required String language,
+    required double hoursPerDay,
+    int? dailyTarget,
+    int? bundleSize,
+  }) async {
+    if (workshop == null) return;
+    final id = workshop!.id;
+    await repo.setSetting('pack:$id', packId);
+    await repo.setSetting('language', language);
+    await repo.setSetting('hours_per_day:$id', hoursPerDay.toString());
+    await repo.setSetting('daily_target:$id', dailyTarget?.toString());
+    await repo.setSetting('bundle_size:$id', bundleSize?.toString());
+    await repo.setSetting('setup:$id', 'done');
+    packs.setLanguage(language);
+    packs.activate(packId);
+    notifyListeners();
+  }
+
+  /// Ferme l'assistant sans rien changer (« Plus tard »).
+  Future<void> skipSetup() async {
+    if (workshop == null) return;
+    await repo.setSetting('setup:${workshop!.id}', 'done');
     notifyListeners();
   }
 

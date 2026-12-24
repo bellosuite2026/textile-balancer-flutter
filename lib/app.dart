@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'features/auth/login_screen.dart';
+import 'features/setup/setup_wizard_screen.dart';
 import 'features/workshops/workshop_select_screen.dart';
 import 'packs/pack_registry.dart';
 import 'packs/vocabulary.dart';
@@ -56,6 +57,7 @@ class RootGate extends StatelessWidget {
     if (s.passwordRecovery) return const PasswordRecoveryScreen();
     if (s.mode == AppMode.none) return const LoginScreen();
     if (s.workshop == null) return const WorkshopSelectScreen();
+    if (s.needsSetup) return const SetupWizardScreen();
     return const AppShell();
   }
 }
