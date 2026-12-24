@@ -81,6 +81,10 @@ class GammeRecord {
   DateTime createdAt;
   DateTime updatedAt;
 
+  /// Positions des nœuds dans l'éditeur de graphe (id d'opération → [x, y]), sur cet appareil
+  /// seulement : la gamme envoyée au moteur et à l'API n'en dépend pas.
+  Map<String, List<double>> graphPositions;
+
   GammeRecord({
     required this.id,
     required this.workshopId,
@@ -90,8 +94,10 @@ class GammeRecord {
     this.dirty = true,
     DateTime? createdAt,
     DateTime? updatedAt,
+    Map<String, List<double>>? graphPositions,
   })  : createdAt = createdAt ?? DateTime.now(),
-        updatedAt = updatedAt ?? DateTime.now();
+        updatedAt = updatedAt ?? DateTime.now(),
+        graphPositions = graphPositions ?? {};
 
   String get name => problem.name;
 
@@ -104,12 +110,26 @@ class GammeRecord {
         dirty: j['dirty'] == true,
         createdAt: _date(j['created_at']),
         updatedAt: _date(j['updated_at']),
+        graphPositions: _positions(j['graph_positions']),
       );
+
+  static Map<String, List<double>> _positions(Object? v) {
+    if (v is! Map) return {};
+    final out = <String, List<double>>{};
+    for (final e in v.entries) {
+      final xy = e.value;
+      if (xy is List && xy.length == 2 && xy[0] is num && xy[1] is num) {
+        out[e.key.toString()] = [(xy[0] as num).toDouble(), (xy[1] as num).toDouble()];
+      }
+    }
+    return out;
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'workshop_id': workshopId,
         'problem': problem.toJson(),
+        if (graphPositions.isNotEmpty) 'graph_positions': graphPositions,
         'cloud_id': cloudId,
         'line_id': lineId,
         'dirty': dirty,
