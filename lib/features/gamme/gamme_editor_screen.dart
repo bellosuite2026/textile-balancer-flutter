@@ -20,6 +20,7 @@ import '../../ui/theme.dart';
 import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 import 'editors.dart';
+import 'precedence_graph_editor.dart';
 
 class GammeEditorScreen extends StatefulWidget {
   const GammeEditorScreen({super.key, required this.gammeId});
@@ -38,13 +39,23 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
   bool _dirty = false;
   PrecheckResult? _check;
 
+  /// Positions des nœuds du graphe (enregistrées avec la gamme, sur l'appareil).
+  late Map<String, List<double>> _pos;
+
+  /// Affectation opération → poste du dernier calcul de cette gamme (couleurs du graphe).
+  Map<String, int> _stations = const {};
+
   @override
   void initState() {
     super.initState();
     final rec = context.read<AppState>().repo.gamme(widget.gammeId)!;
     _g = rec;
     _p = rec.problem.deepCopy();
-    _tabs = TabController(length: 4, vsync: this);
+    _pos = {for (final e in rec.graphPositions.entries) e.key: [...e.value]};
+    final runs = context.read<AppState>().runs.where((r) => r.gammeId == rec.id && r.balance != null).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    if (runs.isNotEmpty) _stations = runs.first.balance!.operationAssignments;
+    _tabs = TabController(length: 5, vsync: this)..addListener(() => setState(() {}));
     _name = TextEditingController(text: _p.name);
     _cycle = TextEditingController(text: fmtNum(_p.targetCycleTime, 3));
   }
@@ -84,6 +95,11 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
     }
     _p.targetCycleTime = c;
     _g.problem = _p.deepCopy();
+    final opIds = {for (final o in _p.operations) o.id};
+    _g.graphPositions = {
+      for (final e in _pos.entries)
+        if (opIds.contains(e.key)) e.key: [...e.value],
+    };
     await context.read<AppState>().saveGamme(_g);
     if (!mounted) return true;
     setState(() => _dirty = false);
@@ -95,7 +111,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
     final c = parseNum(_cycle.text);
     if (c != null && c > 0) _p.targetCycleTime = c;
     setState(() => _check = runPrecheck(_p));
-    _tabs.animateTo(3);
+    _tabs.animateTo(4);
   }
 
   Future<void> _export(String kind) async {
@@ -195,6 +211,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
             isScrollable: phone,
             tabs: [
               Tab(text: '${t(context, 'operation_plural')} (${_p.operations.length})'),
+              Tab(text: t(context, 'graph.tab')),
               Tab(text: '${t(context, 'station_plural')} (${_p.workstations.length})'),
               Tab(text: '${t(context, 'operator_plural')} (${_p.workers.length})'),
               Tab(text: t(context, 'gamme.diagnostic')),
@@ -230,8 +247,14 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
             ]),
           ),
           Expanded(
-            child: TabBarView(controller: _tabs, children: [
+            child: TabBarView(
+                controller: _tabs,
+                // le graphe se déplace au doigt : pas de balayage entre onglets sur cet onglet
+                physics: _tabs.index == 1 ? const NeverScrollableScrollPhysics() : null,
+                children: [
               OperationsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
+              PrecedenceGraphEditor(
+                  problem: _p, positions: _pos, onChanged: _changed, readOnly: _readOnly, stations: _stations),
               WorkstationsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
               WorkersEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
               _DiagnosticTab(problem: _p, check: _check, onVerify: _verify),
