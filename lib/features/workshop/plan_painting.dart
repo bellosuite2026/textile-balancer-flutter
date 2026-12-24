@@ -39,6 +39,10 @@ const zoneColors = <String, Color>{
   'controle': Color(0xFFFED7AA),
   'stock': Color(0xFFE5E7EB),
   'expedition': Color(0xFFCCFBF1),
+  // pack chaussure
+  'piqure': Color(0xFFBFDBFE),
+  'finissage': Color(0xFFDDD6FE),
+  'emballage': Color(0xFFCCFBF1),
 };
 
 Color machineColor(String category) => switch (category) {
@@ -48,6 +52,8 @@ Color machineColor(String category) => switch (category) {
       'coupe' => const Color(0xFFB45309),
       'repassage' => const Color(0xFFDB2777),
       'controle' => const Color(0xFFEA580C),
+      'montage' => const Color(0xFF15803D),
+      'finissage' => const Color(0xFFDB2777),
       _ => const Color(0xFF64748B),
     };
 

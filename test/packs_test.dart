@@ -113,12 +113,16 @@ void main() {
   });
 
   group('registre', () {
-    test('index embarqué : textile (stable) + chaussure (ébauche masquée par défaut)', () {
+    test('index embarqué : textile et chaussure stables ; une ébauche reste masquée par défaut', () {
       final r = loadPacksFromDisk();
       expect(r.all.map((p) => p.id), containsAll(['textile', 'chaussure']));
       expect(r.loadErrors, isEmpty);
-      expect(r.selectable(showDrafts: false).map((p) => p.id), ['textile']);
-      expect(r.selectable(showDrafts: true).map((p) => p.id), ['textile', 'chaussure']);
+      expect(r.selectable(showDrafts: false).map((p) => p.id), ['textile', 'chaussure']);
+      r.register(IndustryPack.fromJson(_json('chaussure')
+        ..['id'] = 'essai'
+        ..['status'] = 'draft'));
+      expect(r.selectable(showDrafts: false).map((p) => p.id), ['textile', 'chaussure']);
+      expect(r.selectable(showDrafts: true).map((p) => p.id), ['textile', 'chaussure', 'essai']);
     });
 
     test('pack invalide ignoré (erreur notée), pack par défaut obligatoire', () {
@@ -143,7 +147,13 @@ void main() {
       expect(c.active.id, 'textile');
       c.activate('chaussure');
       expect(c.active.id, 'chaussure');
+      expect(machineCatalog.containsKey('monteuse_pointe'), isTrue);
+      c.registry.register(IndustryPack.fromJson(_json('chaussure')
+        ..['id'] = 'vide'
+        ..['machines'] = []));
+      c.activate('vide');
       expect(machineCatalog.length, 38);
+      expect(machineCatalog.containsKey('piqueuse_plate'), isTrue);
       c.activate('textile');
     });
   });
@@ -228,7 +238,7 @@ void main() {
     c.activate('textile');
   });
 
-  testWidgets('« Secteur d\'activité » : textile seul sans le drapeau, chaussure avec', (tester) async {
+  testWidgets('« Secteur d\'activité » : textile et chaussure proposés (chaussure n\'est plus une ébauche)', (tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -238,14 +248,9 @@ void main() {
     await tester.pump();
     expect(find.text('Secteur d\'activité'), findsOneWidget);
     expect(find.byKey(const ValueKey('pack-textile')), findsOneWidget);
-    expect(find.byKey(const ValueKey('pack-chaussure')), findsNothing);
+    expect(find.byKey(const ValueKey('pack-chaussure')), findsOneWidget);
     expect(find.textContaining('Version du pack 1.0.0'), findsOneWidget);
     expect(find.textContaining('38 équipements'), findsOneWidget);
-
-    PackController.instance.showDrafts = true;
-    addTearDown(() => PackController.instance.showDrafts = false);
-    await tester.pumpWidget(wrap(fx.state, const SettingsScreen(key: ValueKey('again'))));
-    await tester.pump();
     await tapVisible(tester, find.byKey(const ValueKey('pack-chaussure')));
     await tester.pump();
     expect(fx.state.industryPackId, 'chaussure');

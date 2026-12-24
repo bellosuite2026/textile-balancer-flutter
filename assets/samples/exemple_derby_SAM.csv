@@ -1,0 +1,36 @@
+Op_ID;Description;SAM_min;Predecesseurs;Type_Machine;Competences;Section;Optionnel
+OP010;Coupe tige cuir (claque, quartiers, languette) à l'emporte-pièce;1.10;;presse_coupe;coupe_cuir;Coupe;FALSE
+OP020;Coupe doublure (cuir ou textile);0.55;;presse_coupe;coupe_cuir;Coupe;FALSE
+OP030;Coupe renforts, contreforts et bouts durs;0.40;;presse_coupe;coupe_cuir;Coupe;FALSE
+OP040;Refente / égalisation d'épaisseur des pièces de tige;0.45;OP010;refendeuse;refente;Coupe;FALSE
+OP050;Parage des bords de tige;1.15;OP040;pareuse;parage;Coupe;FALSE
+OP060;Parage doublure et renforts;0.60;OP020,OP030;pareuse;parage;Coupe;FALSE
+OP070;Marquage repères et numérotation pointure;0.35;OP050;marqueuse;marquage;Coupe;FALSE
+OP080;Encollage et rembordage des bords de tige;0.95;OP070;rembordeuse;rembordage;Piqure;FALSE
+OP090;Thermocollage renforts (claque, quartiers);0.62;OP080,OP060;presse_thermocollage;thermocollage;Piqure;FALSE
+OP100;Piqûre décorative de la claque;0.85;OP090;piqueuse_plate;piqure_plate;Piqure;FALSE
+OP110;Couture arrière des quartiers (talon);0.90;OP090;piqueuse_colonne;piqure_colonne;Piqure;FALSE
+OP120;Piqûre renfort de talon;0.80;OP110;piqueuse_colonne;piqure_colonne;Piqure;FALSE
+OP130;Assemblage doublure (claque + quartiers);0.91;OP060;piqueuse_colonne;piqure_colonne;Piqure;FALSE
+OP140;Pose doublure sur tige (piqûre haut de tige);1.15;OP120,OP130;piqueuse_colonne;piqure_colonne;Piqure;FALSE
+OP150;Égalisation doublure (rafraîchir au ras);0.70;OP140;;finition_tige;Piqure;FALSE
+OP160;Piqûre languette et doublure de languette;0.61;OP090;piqueuse_plate;piqure_plate;Piqure;FALSE
+OP170;Assemblage claque sur quartiers (derby);1.10;OP100,OP150,OP160;piqueuse_colonne_2_aiguilles;piqure_colonne;Piqure;FALSE
+OP180;Pose des œillets;0.80;OP170;oeilleteuse;oeillets;Piqure;FALSE
+OP190;Contrôle tige et pré-laçage;0.70;OP180;table_controle;controle;Piqure;FALSE
+OP200;Pose première de montage sur forme;0.55;;table_montage;montage;Montage;FALSE
+OP210;Cambrage / moulage de l'arrière (contrefort);0.60;OP190;machine_cambrer;montage;Montage;FALSE
+OP220;Montage pointe;0.95;OP200,OP210;monteuse_pointe;montage_pointe;Montage;FALSE
+OP230;Montage flancs et talon;1.10;OP220;monteuse_flancs_talon;montage_talon;Montage;FALSE
+OP240;Conformage au four (stabilisation de la tige);0.50;OP230;four_conformage;montage;Montage;FALSE
+OP250;Cardage de la tige (ripage du bord de montage);0.85;OP240;cardeuse;cardage;Montage;FALSE
+OP260;Encollage semelle et tige (pistolet);1.05;OP250;cabine_encollage;encollage;Montage;FALSE
+OP270;Réactivation de la colle au four;0.40;OP260;four_activation;encollage;Montage;FALSE
+OP280;Pose et pressage de la semelle;0.90;OP270;presse_semelle;semelage;Montage;FALSE
+OP290;Refroidissement et déformage;0.65;OP280;deformeuse;montage;Montage;FALSE
+OP300;Nettoyage et brossage;0.75;OP290;brosseuse;finissage;Finissage;FALSE
+OP310;Crème, cirage et lustrage;1.10;OP300;brosseuse;finissage;Finissage;FALSE
+OP320;Pose semelle de propreté;0.45;OP290;;finissage;Finissage;FALSE
+OP330;Laçage;0.60;OP310,OP320;;finissage;Finissage;FALSE
+OP340;Contrôle final de la paire;0.50;OP330;table_controle;controle;Finissage;FALSE
+OP350;Mise en boîte et étiquetage;0.50;OP340;table_emballage;emballage;Emballage;FALSE

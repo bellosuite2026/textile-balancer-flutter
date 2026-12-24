@@ -282,6 +282,10 @@ const zoneArgb = <String, int>{
   'controle': 0xFFFED7AA,
   'stock': 0xFFE5E7EB,
   'expedition': 0xFFCCFBF1,
+  // pack chaussure
+  'piqure': 0xFFBFDBFE,
+  'finissage': 0xFFDDD6FE,
+  'emballage': 0xFFCCFBF1,
 };
 
 int categoryArgb(String category) => switch (category) {
@@ -291,6 +295,8 @@ int categoryArgb(String category) => switch (category) {
       'coupe' => 0xFFB45309,
       'repassage' => 0xFFDB2777,
       'controle' => 0xFFEA580C,
+      'montage' => 0xFF15803D,
+      'finissage' => 0xFFDB2777,
       _ => 0xFF64748B,
     };
 

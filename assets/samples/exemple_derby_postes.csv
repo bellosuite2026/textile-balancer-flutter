@@ -1,0 +1,34 @@
+Poste_ID;Nom;Type_Machine;Disponible;Max_Ouvriers;Section
+WS01;Presse de coupe (emporte-pièce) 1;presse_coupe;Oui;1;Coupe
+WS02;Presse de coupe (emporte-pièce) 2;presse_coupe;Oui;1;Coupe
+WS03;Machine à refendre;refendeuse;Oui;1;Coupe
+WS04;Machine à parer 1;pareuse;Oui;1;Coupe
+WS05;Machine à parer 2;pareuse;Oui;1;Coupe
+WS06;Marqueuse / numéroteuse;marqueuse;Oui;1;Coupe
+WS07;Machine à encoller et remborder;rembordeuse;Oui;1;Piqure
+WS08;Presse de thermocollage;presse_thermocollage;Oui;1;Piqure
+WS09;Piqueuse plate 1;piqueuse_plate;Oui;1;Piqure
+WS10;Piqueuse plate 2;piqueuse_plate;Oui;1;Piqure
+WS11;Piqueuse colonne 1;piqueuse_colonne;Oui;1;Piqure
+WS12;Piqueuse colonne 2;piqueuse_colonne;Oui;1;Piqure
+WS13;Piqueuse colonne 3;piqueuse_colonne;Oui;1;Piqure
+WS14;Piqueuse colonne 4;piqueuse_colonne;Oui;1;Piqure
+WS15;Piqueuse colonne 2 aiguilles;piqueuse_colonne_2_aiguilles;Oui;1;Piqure
+WS16;Œilleteuse;oeilleteuse;Oui;1;Piqure
+WS17;Table de préparation piqûre;table_piqure;Oui;1;Piqure
+WS18;Table de contrôle 1;table_controle;Oui;1;Finissage
+WS19;Table de contrôle 2;table_controle;Oui;1;Finissage
+WS20;Table de montage (premières);table_montage;Oui;1;Montage
+WS21;Machine à cambrer (arrière);machine_cambrer;Oui;1;Montage
+WS22;Monteuse de pointe;monteuse_pointe;Oui;1;Montage
+WS23;Monteuse flancs et talon;monteuse_flancs_talon;Oui;1;Montage
+WS24;Four de conformage;four_conformage;Oui;1;Montage
+WS25;Cardeuse;cardeuse;Oui;1;Montage
+WS26;Cabine d'encollage (pistolet colle);cabine_encollage;Oui;1;Montage
+WS27;Four de réactivation;four_activation;Oui;1;Montage
+WS28;Presse à semelle;presse_semelle;Oui;1;Montage
+WS29;Refroidisseur / déformeuse;deformeuse;Oui;1;Montage
+WS30;Brosseuse de finition 1;brosseuse;Oui;1;Finissage
+WS31;Brosseuse de finition 2;brosseuse;Oui;1;Finissage
+WS32;Table de finissage;table_finissage;Oui;1;Finissage
+WS33;Table d'emballage;table_emballage;Oui;1;Emballage

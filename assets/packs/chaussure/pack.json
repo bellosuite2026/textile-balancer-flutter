@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "id": "chaussure",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "stable",
   "names": {
-    "fr": "Chaussure – maroquinerie (aperçu)",
-    "ar": "الأحذية والجلود (معاينة)",
-    "en": "Footwear – leather goods (preview)"
+    "fr": "Chaussure – maroquinerie",
+    "ar": "الأحذية والجلود",
+    "en": "Footwear – leather goods"
   },
   "description": {
-    "fr": "Ébauche : vocabulaire seulement. Bibliothèque de machines et catalogues prévus au lot P1-b.",
-    "ar": "مسودة: المفردات فقط.",
-    "en": "Draft: vocabulary only. Machine library and catalogues planned in lot P1-b."
+    "fr": "Coupe, parage, piqûre des tiges, montage sur forme, semelage, finissage : gammes en minutes par paire, paquets de paires.",
+    "ar": "القص، الترقيق، خياطة الوجه، التركيب على القالب، تركيب النعل، التشطيب: مسارات بالدقائق لكل زوج، رزم من الأزواج.",
+    "en": "Cutting, skiving, upper closing, lasting, soling, finishing: routings in minutes per pair, bundles of pairs."
   },
   "icon": "hiking",
   "vocabulary": {
@@ -24,6 +24,11 @@
       "fr": "Gammes",
       "ar": "مسارات التصنيع",
       "en": "Routings"
+    },
+    "routing_list_subtitle": {
+      "fr": "Opérations, temps (min/paire), précédences, postes et opérateurs",
+      "ar": "العمليات، الأوقات (دقيقة/زوج)، الأسبقيات، مراكز العمل والعمال",
+      "en": "Operations, times (min/pair), precedences, workstations and operators"
     },
     "operation": {
       "fr": "Opération",
@@ -55,6 +60,16 @@
       "ar": "العمال",
       "en": "Operators"
     },
+    "machine": {
+      "fr": "Machine",
+      "ar": "آلة",
+      "en": "Machine"
+    },
+    "machine_plural": {
+      "fr": "Machines",
+      "ar": "الآلات",
+      "en": "Machines"
+    },
     "unit_of_work": {
       "fr": "Paire",
       "ar": "زوج",
@@ -65,14 +80,653 @@
       "ar": "أزواج",
       "en": "Pairs"
     },
+    "bundle": {
+      "fr": "Paquet de paires",
+      "ar": "رزمة أزواج",
+      "en": "Bundle of pairs"
+    },
+    "bundle_plural": {
+      "fr": "Paquets de paires",
+      "ar": "رزم الأزواج",
+      "en": "Bundles of pairs"
+    },
+    "standard_time": {
+      "fr": "Temps (min/paire)",
+      "ar": "الوقت (دقيقة/زوج)",
+      "en": "Time (min/pair)"
+    },
+    "standard_time_long": {
+      "fr": "Temps standard par paire (minutes)",
+      "ar": "الوقت القياسي لكل زوج (دقائق)",
+      "en": "Standard time per pair (minutes)"
+    },
+    "takt": {
+      "fr": "Takt",
+      "ar": "وقت الإيقاع (تاكت)",
+      "en": "Takt time"
+    },
+    "cycle_time": {
+      "fr": "Temps de cycle",
+      "ar": "زمن الدورة",
+      "en": "Cycle time"
+    },
+    "skill": {
+      "fr": "Compétence",
+      "ar": "مهارة",
+      "en": "Skill"
+    },
+    "skill_matrix": {
+      "fr": "Matrice de polyvalence",
+      "ar": "مصفوفة تعدد المهارات",
+      "en": "Skill matrix"
+    },
+    "section": {
+      "fr": "Atelier",
+      "ar": "قسم",
+      "en": "Department"
+    },
     "product": {
       "fr": "Modèle",
       "ar": "موديل",
       "en": "Style"
+    },
+    "efficiency": {
+      "fr": "Rendement",
+      "ar": "المردودية",
+      "en": "Efficiency"
+    },
+    "sample_product": {
+      "fr": "Exemple derby",
+      "ar": "مثال حذاء ديربي",
+      "en": "Derby example"
+    },
+    "upper": {
+      "fr": "Tige",
+      "ar": "وجه الحذاء",
+      "en": "Upper"
+    },
+    "cutting": {
+      "fr": "Coupe",
+      "ar": "القص",
+      "en": "Cutting"
+    },
+    "skiving": {
+      "fr": "Parage",
+      "ar": "الترقيق",
+      "en": "Skiving"
+    },
+    "splitting": {
+      "fr": "Refente",
+      "ar": "شطر الجلد",
+      "en": "Splitting"
+    },
+    "closing": {
+      "fr": "Piqûre",
+      "ar": "الخياطة",
+      "en": "Closing"
+    },
+    "lasting": {
+      "fr": "Montage",
+      "ar": "التركيب على القالب",
+      "en": "Lasting"
+    },
+    "finishing": {
+      "fr": "Finissage",
+      "ar": "التشطيب",
+      "en": "Finishing"
+    },
+    "packing": {
+      "fr": "Emballage",
+      "ar": "التغليف",
+      "en": "Packing"
+    },
+    "last": {
+      "fr": "Forme",
+      "ar": "القالب",
+      "en": "Last"
+    },
+    "sole": {
+      "fr": "Semelle",
+      "ar": "النعل",
+      "en": "Sole"
+    },
+    "insole": {
+      "fr": "Première de montage",
+      "ar": "النعل الداخلي",
+      "en": "Insole"
+    },
+    "size": {
+      "fr": "Pointure",
+      "ar": "المقاس",
+      "en": "Size"
     }
   },
-  "machines": [],
-  "machine_families": {},
+  "machines": [
+    {
+      "type": "presse_coupe",
+      "label": {
+        "fr": "Presse de coupe (emporte-pièce, bras pivotant)",
+        "ar": "مكبس القص (قوالب القص)",
+        "en": "Swing-arm clicking press"
+      },
+      "w": 1.3,
+      "d": 1.1,
+      "machine_type": "presse_coupe",
+      "category": "coupe",
+      "shape": "press"
+    },
+    {
+      "type": "presse_coupe_pont",
+      "label": {
+        "fr": "Presse de coupe à pont",
+        "ar": "مكبس قص بالجسر",
+        "en": "Travelling-head cutting press"
+      },
+      "w": 3.0,
+      "d": 1.6,
+      "machine_type": "presse_coupe_pont",
+      "category": "coupe",
+      "shape": "press"
+    },
+    {
+      "type": "coupe_automatique_cuir",
+      "label": {
+        "fr": "Coupe automatique cuir (CAO, lame oscillante)",
+        "ar": "آلة قص الجلد الآلية",
+        "en": "Automatic leather cutter (CAD)"
+      },
+      "w": 3.5,
+      "d": 2.2,
+      "machine_type": "coupe_automatique_cuir",
+      "category": "coupe",
+      "shape": "cutter_cad"
+    },
+    {
+      "type": "table_coupe_main",
+      "label": {
+        "fr": "Table de coupe à la main (tranchet)",
+        "ar": "طاولة القص اليدوي",
+        "en": "Hand-cutting table"
+      },
+      "w": 1.8,
+      "d": 1.0,
+      "machine_type": "table_coupe_main",
+      "category": "coupe",
+      "shape": "table"
+    },
+    {
+      "type": "refendeuse",
+      "label": {
+        "fr": "Machine à refendre",
+        "ar": "آلة شطر الجلد",
+        "en": "Splitting machine"
+      },
+      "w": 1.4,
+      "d": 0.9,
+      "machine_type": "refendeuse",
+      "category": "coupe",
+      "shape": "press"
+    },
+    {
+      "type": "pareuse",
+      "label": {
+        "fr": "Machine à parer",
+        "ar": "آلة الترقيق",
+        "en": "Skiving machine"
+      },
+      "w": 1.1,
+      "d": 0.6,
+      "machine_type": "pareuse",
+      "category": "coupe",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "marqueuse",
+      "label": {
+        "fr": "Marqueuse / numéroteuse",
+        "ar": "آلة الترقيم والتعليم",
+        "en": "Marking / numbering machine"
+      },
+      "w": 0.8,
+      "d": 0.7,
+      "machine_type": "marqueuse",
+      "category": "coupe",
+      "shape": "press"
+    },
+    {
+      "type": "poinconneuse",
+      "label": {
+        "fr": "Poinçonneuse / perforeuse",
+        "ar": "آلة التثقيب",
+        "en": "Punching / perforating machine"
+      },
+      "w": 0.9,
+      "d": 0.8,
+      "machine_type": "poinconneuse",
+      "category": "coupe",
+      "shape": "press"
+    },
+    {
+      "type": "rembordeuse",
+      "label": {
+        "fr": "Machine à encoller et remborder",
+        "ar": "آلة لصق وثني الحواف",
+        "en": "Edge folding and cementing machine"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "rembordeuse",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "presse_thermocollage",
+      "label": {
+        "fr": "Presse de thermocollage",
+        "ar": "مكبس اللصق الحراري",
+        "en": "Fusing press"
+      },
+      "w": 1.4,
+      "d": 1.0,
+      "machine_type": "presse_thermocollage",
+      "category": "piqure",
+      "shape": "fusing"
+    },
+    {
+      "type": "piqueuse_plate",
+      "label": {
+        "fr": "Piqueuse plate",
+        "ar": "آلة خياطة مسطحة",
+        "en": "Flat-bed sewing machine"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "piqueuse_plate",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "piqueuse_colonne",
+      "label": {
+        "fr": "Piqueuse colonne 1 aiguille",
+        "ar": "آلة خياطة عمودية بإبرة واحدة",
+        "en": "Post-bed sewing machine"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "piqueuse_colonne",
+      "category": "piqure",
+      "shape": "sew_post"
+    },
+    {
+      "type": "piqueuse_colonne_2_aiguilles",
+      "label": {
+        "fr": "Piqueuse colonne 2 aiguilles",
+        "ar": "آلة خياطة عمودية بإبرتين",
+        "en": "Twin-needle post-bed machine"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "piqueuse_colonne_2_aiguilles",
+      "category": "piqure",
+      "shape": "sew_post"
+    },
+    {
+      "type": "piqueuse_canon",
+      "label": {
+        "fr": "Piqueuse canon (bras cylindrique)",
+        "ar": "آلة خياطة بذراع أسطوانية",
+        "en": "Cylinder-arm sewing machine"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "piqueuse_canon",
+      "category": "piqure",
+      "shape": "sew_arm"
+    },
+    {
+      "type": "zigzag",
+      "label": {
+        "fr": "Piqueuse zigzag (assemblage bord à bord)",
+        "ar": "آلة خياطة متعرجة",
+        "en": "Zigzag machine"
+      },
+      "w": 1.2,
+      "d": 0.55,
+      "machine_type": "zigzag",
+      "category": "piqure",
+      "shape": "sew_flat"
+    },
+    {
+      "type": "oeilleteuse",
+      "label": {
+        "fr": "Œilleteuse automatique",
+        "ar": "آلة تركيب العيون المعدنية",
+        "en": "Automatic eyeleting machine"
+      },
+      "w": 0.9,
+      "d": 0.8,
+      "machine_type": "oeilleteuse",
+      "category": "auto",
+      "shape": "sew_auto"
+    },
+    {
+      "type": "retourneuse",
+      "label": {
+        "fr": "Retourneuse (maroquinerie)",
+        "ar": "آلة القلب",
+        "en": "Turning machine"
+      },
+      "w": 1.0,
+      "d": 0.8,
+      "machine_type": "retourneuse",
+      "category": "auto",
+      "shape": "press"
+    },
+    {
+      "type": "table_piqure",
+      "label": {
+        "fr": "Table de préparation piqûre",
+        "ar": "طاولة تحضير الخياطة",
+        "en": "Closing preparation table"
+      },
+      "w": 1.6,
+      "d": 0.8,
+      "machine_type": "table_piqure",
+      "category": "piqure",
+      "shape": "table"
+    },
+    {
+      "type": "strobel",
+      "label": {
+        "fr": "Machine Strobel (piqûre de la première)",
+        "ar": "آلة ستروبل",
+        "en": "Strobel stitching machine"
+      },
+      "w": 1.1,
+      "d": 0.6,
+      "machine_type": "strobel",
+      "category": "auto",
+      "shape": "sew_overlock"
+    },
+    {
+      "type": "table_montage",
+      "label": {
+        "fr": "Table de montage (pose des premières)",
+        "ar": "طاولة التركيب",
+        "en": "Lasting bench (insole tacking)"
+      },
+      "w": 1.6,
+      "d": 0.8,
+      "machine_type": "table_montage",
+      "category": "montage",
+      "shape": "table"
+    },
+    {
+      "type": "machine_cambrer",
+      "label": {
+        "fr": "Machine à cambrer / mouler l'arrière",
+        "ar": "آلة تشكيل الكعب الخلفي",
+        "en": "Back-part moulding machine"
+      },
+      "w": 1.2,
+      "d": 1.0,
+      "machine_type": "machine_cambrer",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "monteuse_pointe",
+      "label": {
+        "fr": "Monteuse de pointe",
+        "ar": "آلة تركيب المقدمة",
+        "en": "Toe-lasting machine"
+      },
+      "w": 1.5,
+      "d": 1.3,
+      "machine_type": "monteuse_pointe",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "monteuse_flancs_talon",
+      "label": {
+        "fr": "Monteuse flancs et talon",
+        "ar": "آلة تركيب الجوانب والكعب",
+        "en": "Side and heel lasting machine"
+      },
+      "w": 1.5,
+      "d": 1.3,
+      "machine_type": "monteuse_flancs_talon",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "four_conformage",
+      "label": {
+        "fr": "Four de conformage (stabilisation)",
+        "ar": "فرن التثبيت",
+        "en": "Heat-setting oven"
+      },
+      "w": 2.0,
+      "d": 1.0,
+      "machine_type": "four_conformage",
+      "category": "montage",
+      "shape": "fusing"
+    },
+    {
+      "type": "cardeuse",
+      "label": {
+        "fr": "Cardeuse / ripeuse",
+        "ar": "آلة الخدش (الكردة)",
+        "en": "Roughing machine"
+      },
+      "w": 1.2,
+      "d": 0.9,
+      "machine_type": "cardeuse",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "cabine_encollage",
+      "label": {
+        "fr": "Cabine d'encollage (pistolet colle)",
+        "ar": "كابينة اللصق (مسدس الغراء)",
+        "en": "Cementing booth (glue gun)"
+      },
+      "w": 1.5,
+      "d": 1.0,
+      "machine_type": "cabine_encollage",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "four_activation",
+      "label": {
+        "fr": "Four de réactivation",
+        "ar": "فرن إعادة التنشيط",
+        "en": "Reactivation oven"
+      },
+      "w": 2.0,
+      "d": 1.0,
+      "machine_type": "four_activation",
+      "category": "montage",
+      "shape": "fusing"
+    },
+    {
+      "type": "presse_semelle",
+      "label": {
+        "fr": "Presse à semelle",
+        "ar": "مكبس النعل",
+        "en": "Sole press"
+      },
+      "w": 1.2,
+      "d": 1.0,
+      "machine_type": "presse_semelle",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "deformeuse",
+      "label": {
+        "fr": "Refroidisseur / déformeuse",
+        "ar": "مبرد ونازع القوالب",
+        "en": "Chiller / delaster"
+      },
+      "w": 1.6,
+      "d": 1.0,
+      "machine_type": "deformeuse",
+      "category": "montage",
+      "shape": "press"
+    },
+    {
+      "type": "brosseuse",
+      "label": {
+        "fr": "Brosseuse de finition (lustrage)",
+        "ar": "آلة التلميع بالفرشاة",
+        "en": "Finishing brush / polishing machine"
+      },
+      "w": 1.4,
+      "d": 0.8,
+      "machine_type": "brosseuse",
+      "category": "finissage",
+      "shape": "press"
+    },
+    {
+      "type": "cabine_pulverisation",
+      "label": {
+        "fr": "Cabine de pulvérisation (finition)",
+        "ar": "كابينة الرش",
+        "en": "Spray finishing booth"
+      },
+      "w": 1.6,
+      "d": 1.2,
+      "machine_type": "cabine_pulverisation",
+      "category": "finissage",
+      "shape": "press"
+    },
+    {
+      "type": "table_finissage",
+      "label": {
+        "fr": "Table de finissage",
+        "ar": "طاولة التشطيب",
+        "en": "Finishing table"
+      },
+      "w": 1.6,
+      "d": 0.8,
+      "machine_type": "table_finissage",
+      "category": "finissage",
+      "shape": "table"
+    },
+    {
+      "type": "table_controle",
+      "label": {
+        "fr": "Table de contrôle",
+        "ar": "طاولة المراقبة",
+        "en": "Inspection table"
+      },
+      "w": 1.5,
+      "d": 0.8,
+      "machine_type": "table_controle",
+      "category": "controle",
+      "shape": "inspection"
+    },
+    {
+      "type": "table_emballage",
+      "label": {
+        "fr": "Table d'emballage (mise en boîte)",
+        "ar": "طاولة التغليف",
+        "en": "Boxing table"
+      },
+      "w": 1.8,
+      "d": 0.9,
+      "machine_type": "table_emballage",
+      "category": "controle",
+      "shape": "packing"
+    },
+    {
+      "type": "rack_encours",
+      "label": {
+        "fr": "Rack d'encours (paires)",
+        "ar": "رف المنتجات قيد التصنيع",
+        "en": "WIP rack (pairs)"
+      },
+      "w": 1.2,
+      "d": 0.5,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "rack"
+    },
+    {
+      "type": "chariot_formes",
+      "label": {
+        "fr": "Chariot de formes",
+        "ar": "عربة القوالب",
+        "en": "Last trolley"
+      },
+      "w": 1.2,
+      "d": 0.6,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "cart"
+    },
+    {
+      "type": "convoyeur_montage",
+      "label": {
+        "fr": "Convoyeur de montage",
+        "ar": "سير التركيب",
+        "en": "Lasting conveyor"
+      },
+      "w": 3.0,
+      "d": 1.0,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "conveyor"
+    },
+    {
+      "type": "palette_carton",
+      "label": {
+        "fr": "Palette / cartons",
+        "ar": "منصة / كراتين",
+        "en": "Pallet / cartons"
+      },
+      "w": 1.2,
+      "d": 0.8,
+      "machine_type": "",
+      "category": "logistique",
+      "shape": "pallet"
+    }
+  ],
+  "machine_families": {
+    "presse_coupe": [
+      "presse_coupe",
+      "presse_coupe_pont",
+      "coupe_automatique_cuir",
+      "table_coupe_main"
+    ],
+    "piqueuse": [
+      "piqueuse_plate",
+      "piqueuse_colonne",
+      "piqueuse_colonne_2_aiguilles",
+      "piqueuse_canon",
+      "zigzag"
+    ],
+    "four": [
+      "four_activation",
+      "four_conformage"
+    ],
+    "table": [
+      "table_piqure",
+      "table_montage",
+      "table_finissage",
+      "table_controle",
+      "table_emballage"
+    ],
+    "finition": [
+      "brosseuse",
+      "cabine_pulverisation"
+    ]
+  },
   "zones": [
     {
       "id": "coupe",
@@ -87,7 +741,7 @@
       "label": {
         "fr": "Piqûre",
         "ar": "الخياطة",
-        "en": "Stitching"
+        "en": "Closing"
       }
     },
     {
@@ -99,29 +753,63 @@
       }
     },
     {
-      "id": "finition",
+      "id": "finissage",
       "label": {
-        "fr": "Finition",
+        "fr": "Finissage",
         "ar": "التشطيب",
         "en": "Finishing"
+      }
+    },
+    {
+      "id": "emballage",
+      "label": {
+        "fr": "Emballage",
+        "ar": "التغليف",
+        "en": "Packing"
+      }
+    },
+    {
+      "id": "stock",
+      "label": {
+        "fr": "Stock / magasin",
+        "ar": "المخزن",
+        "en": "Stock"
       }
     }
   ],
   "operation_catalogue": {
-    "source": "none",
-    "articles": []
+    "source": "embedded",
+    "articles": [
+      "derby"
+    ],
+    "samples": {
+      "derby": {
+        "name": {
+          "fr": "Derby homme (exemple)",
+          "ar": "حذاء ديربي رجالي (مثال)",
+          "en": "Men's derby (example)"
+        },
+        "target_cycle": 1.2,
+        "sam": "assets/samples/exemple_derby_SAM.csv",
+        "stations": "assets/samples/exemple_derby_postes.csv",
+        "workers": "assets/samples/exemple_derby_ouvriers.csv"
+      }
+    }
   },
   "kpis": [
     "pairs_per_day",
     "cycle_time",
     "takt",
-    "efficiency"
+    "efficiency",
+    "balance_delay",
+    "stations",
+    "workers"
   ],
   "defaults": {
     "time_unit": "min",
-    "flow_mode": "unit",
-    "bundle_size": 1,
-    "expected_efficiency": 0.85
+    "flow_mode": "packets",
+    "bundle_size": 12,
+    "expected_efficiency": 0.8
   },
   "features": {
     "skill_matrix": true,

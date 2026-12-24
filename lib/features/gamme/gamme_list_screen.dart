@@ -88,8 +88,8 @@ class _GammeListScreenState extends State<GammeListScreen> {
         if (canWrite) ...[
           OutlinedButton.icon(onPressed: _import, icon: const Icon(Icons.upload_file), label: const Text('Importer')),
           OutlinedButton.icon(
-            onPressed: () async => _new(await loadChemiseExample()),
-            icon: const Icon(Icons.checkroom),
+            onPressed: () async => _new(await loadActivePackExample(packs: context.read<AppState>().packs)),
+            icon: Icon(packIcon(PackScope.of(context).active)),
             label: Text(t(context, 'sample_product')),
           ),
           FilledButton.icon(onPressed: () => _new(), icon: const Icon(Icons.add), label: const Text('Nouvelle gamme')),

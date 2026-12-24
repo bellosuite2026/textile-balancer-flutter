@@ -173,7 +173,32 @@
           }
         },
         "samples": {
-          "type": "object"
+          "type": "object",
+          "description": "exemples embarqués : id → fichiers CSV (gamme, postes, ouvriers), nom et cadence cible",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sam"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "target_cycle": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "sam": {
+                "type": "string"
+              },
+              "stations": {
+                "type": "string"
+              },
+              "workers": {
+                "type": "string"
+              }
+            }
+          }
         },
         "skills_taxonomy": {
           "type": "string"

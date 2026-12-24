@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
 
   Future<void> _example(BuildContext context) async {
     final s = context.read<AppState>();
-    final p = await loadChemiseExample();
+    final p = await loadActivePackExample(packs: context.read<AppState>().packs);
     final g = await s.saveGamme(s.newGamme(p));
     if (context.mounted) {
       await Navigator.push(context, MaterialPageRoute(builder: (_) => GammeEditorScreen(gammeId: g.id)));
@@ -38,7 +38,7 @@ class HomeScreen extends StatelessWidget {
       title: t(context, 'nav.dashboard'),
       subtitle: s.workshop?.name,
       actions: [
-        OutlinedButton.icon(onPressed: () => _example(context), icon: const Icon(Icons.checkroom), label: Text(t(context, 'sample_product'))),
+        OutlinedButton.icon(onPressed: () => _example(context), icon: Icon(packIcon(PackScope.of(context).active)), label: Text(t(context, 'sample_product'))),
         FilledButton.icon(onPressed: () => nav.go(2), icon: const Icon(Icons.calculate), label: const Text('Nouveau calcul')),
       ],
       children: [

@@ -685,6 +685,12 @@
     ],
     "samples": {
       "chemise": {
+        "name": {
+          "fr": "Chemise homme (exemple)",
+          "ar": "قميص رجالي (مثال)",
+          "en": "Men's shirt (example)"
+        },
+        "target_cycle": 1.5,
         "sam": "assets/samples/exemple_chemise_SAM.csv",
         "stations": "assets/samples/exemple_chemise_postes.csv",
         "workers": "assets/samples/exemple_chemise_ouvriers.csv"
