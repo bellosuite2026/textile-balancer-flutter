@@ -190,6 +190,9 @@ pendant P0) calées sur des temps publiés :
 
 ## Écrans branchés sur le vocabulaire
 
+P1-c : onglet Graphe de l'éditeur de gamme (titre, plus longue chaîne, liens, redondants, aide,
+recherche, zones, chaîne critique, couleurs des postes, messages de cycle et de doublon).
+
 P1-b : assistant de démarrage, écran de résultat (KPI, Yamazumi, répartition, actions), libellés
 « Paquets de N » de la DES et du jumeau, bouton « Exemple … » du pack actif (tableau de bord et
 gammes).

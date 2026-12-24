@@ -107,8 +107,19 @@ format des packs : [PACKS.md](PACKS.md).
   - Reste (reporté) : choix du pack et réglages de l'assistant **côté organisation (cloud)** — API et
     migration Supabase ; conversion des temps en secondes ; flux pièce à pièce ; temps de séchage
     sans opérateur ; relecture métier et arabe du pack chaussure.
-- [ ] **Lot P1-c — éditeur de graphe de précédences** (glisser-déposer, niveaux automatiques,
-  cycles signalés, zones de couleur).
+- [x] **Lot P1-c — éditeur de graphe de précédences (décembre 2026)** — détails :
+  [PRECEDENCES.md](PRECEDENCES.md)
+  - Onglet **Graphe** de l'éditeur de gamme : nœuds (code, libellé, SAM, famille de machine, zone),
+    disposition automatique par niveaux + barycentres (déterministe), déplacement / zoom / cadrage,
+    nœuds déplaçables (positions enregistrées avec la gamme sur l'appareil), liens créés en glissant
+    depuis la poignée, suppression, sélection multiple, annuler / rétablir, raccourcis clavier,
+    toucher sur Android / web.
+  - Liens qui créent un cycle **refusés** (chemin affiché), liens redondants signalés, plus longue
+    chaîne en SAM (chemise 9,85 min, derby 21,22 min), filtre par zone, recherche, couleurs des
+    postes du dernier calcul, export PNG.
+  - Synchronisé avec la colonne « précédents » (seule source de vérité) : le calcul utilise les liens
+    édités. Dessin maison (CustomPainter) plutôt que `vyuh_node_flow` (dépendances mobx, API 0.x).
+  - Reste : regroupements repliables, minicarte, positions synchronisées entre appareils.
 - [ ] **Lot P1-d — multi-variantes (mixed-model)** : variantes, taux de prise, RPW pondéré +
   contrôle par variante (préparation de P2).
 - [ ] **Migration `material_ui` et `fl_chart` 1.x** (à faire pendant P1 pour ne toucher les
