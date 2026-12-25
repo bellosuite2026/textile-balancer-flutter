@@ -48,6 +48,10 @@ class Operation {
   bool optional;
   String taskType;
 
+  /// Temps par variante (mixed-model) : id de variante → temps ; 0 = opération non
+  /// faite sur cette variante ; variante absente = [duration]. Vide pour une gamme mono-modèle.
+  Map<String, double> variantTimes;
+
   Operation({
     required this.id,
     this.name = '',
@@ -58,8 +62,10 @@ class Operation {
     this.section = '',
     this.optional = false,
     this.taskType = 'VA',
+    Map<String, double>? variantTimes,
   })  : predecessors = predecessors ?? [],
-        requiredSkills = requiredSkills ?? [];
+        requiredSkills = requiredSkills ?? [],
+        variantTimes = variantTimes ?? {};
 
   factory Operation.fromJson(Map<String, dynamic> j) => Operation(
         id: (j['id'] ?? '').toString(),
@@ -71,6 +77,9 @@ class Operation {
         section: (j['section'] ?? '').toString(),
         optional: _b(j['optional']),
         taskType: (j['task_type'] ?? 'VA').toString(),
+        variantTimes: {
+          for (final e in ((j['variant_times'] as Map?) ?? const {}).entries) e.key.toString(): _d(e.value),
+        },
       );
 
   Map<String, dynamic> toJson() => {
@@ -83,7 +92,11 @@ class Operation {
         'section': section,
         'optional': optional,
         'task_type': taskType,
+        if (variantTimes.isNotEmpty) 'variant_times': variantTimes,
       };
+
+  /// Temps de l'opération sur la variante [variantId] (0 = non faite).
+  double timeFor(String variantId) => variantTimes[variantId] ?? duration;
 
   Operation copy() => Operation.fromJson(toJson());
 }
@@ -177,6 +190,21 @@ class Worker {
 }
 
 /// Problème d'équilibrage (= `ProblemIn` de l'API = `payload` d'une gamme).
+/// Une variante (modèle) d'une gamme multi-variantes et sa demande sur la période
+/// (quantité ou pourcentage : seule la proportion compte pour le temps pondéré).
+class ProductVariant {
+  String id;
+  String name;
+  double demand;
+
+  ProductVariant({required this.id, this.name = '', this.demand = 1});
+
+  factory ProductVariant.fromJson(Map<String, dynamic> j) =>
+      ProductVariant(id: (j['id'] ?? '').toString(), name: (j['name'] ?? '').toString(), demand: _d(j['demand'], 1));
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'demand': demand};
+}
+
 class Problem {
   String name;
   double targetCycleTime;
@@ -192,6 +220,9 @@ class Problem {
   String sectionPolicy; // prefer | strict
   String splitMode; // share | parallel
 
+  /// Variantes (mixed-model). Vide = gamme mono-modèle (comportement inchangé).
+  List<ProductVariant> variants;
+
   Problem({
     this.name = 'ligne',
     required this.targetCycleTime,
@@ -206,7 +237,9 @@ class Problem {
     this.machineChangeTime = 0.0,
     this.sectionPolicy = 'prefer',
     this.splitMode = 'share',
-  })  : operations = operations ?? [],
+    List<ProductVariant>? variants,
+  })  : variants = variants ?? [],
+        operations = operations ?? [],
         workstations = workstations ?? [],
         workers = workers ?? [],
         forcedAssignments = forcedAssignments ?? {},
@@ -234,6 +267,9 @@ class Problem {
         machineChangeTime: _d(j['machine_change_time'], 0.0),
         sectionPolicy: (j['section_policy'] ?? 'prefer').toString(),
         splitMode: (j['split_mode'] ?? 'share').toString(),
+        variants: [
+          for (final v in (j['variants'] as List? ?? [])) ProductVariant.fromJson(Map<String, dynamic>.from(v as Map)),
+        ],
       );
 
   Map<String, dynamic> toJson() => {
@@ -250,6 +286,7 @@ class Problem {
         'machine_change_time': machineChangeTime,
         'section_policy': sectionPolicy,
         'split_mode': splitMode,
+        if (variants.isNotEmpty) 'variants': [for (final v in variants) v.toJson()],
       };
 
   /// Copie superficielle (équivalent `copy.copy` Python) avec surcharges.
@@ -273,6 +310,7 @@ class Problem {
         machineChangeTime: machineChangeTime,
         sectionPolicy: sectionPolicy ?? this.sectionPolicy,
         splitMode: splitMode,
+        variants: variants,
       );
 
   /// Copie profonde (pour l'édition).

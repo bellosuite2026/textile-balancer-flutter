@@ -2,6 +2,7 @@
 ///
 /// - `models.dart` : modèle de données = schémas de l'API.
 /// - `rpw.dart` : solveur RPW (multi-machines, partage, ouvriers) + cadence minimale.
+/// - `mixed_model.dart` : multi-variantes (MMALBP sur temps pondérés, charge par variante, séquencement).
 /// - `diagnostics.dart` : diagnostic avant calcul, validation, KPI.
 /// - `resources.dart` : partage des opérations, postes, ouvriers (méthode hongroise).
 /// - `simulation.dart` : simulation déterministe simple d'une ligne.
@@ -10,6 +11,7 @@
 library;
 
 export 'diagnostics.dart';
+export 'mixed_model.dart';
 export 'models.dart';
 export 'parsers.dart';
 export 'plan_edit.dart';
