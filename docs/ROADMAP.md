@@ -120,8 +120,24 @@ format des packs : [PACKS.md](PACKS.md).
   - Synchronisé avec la colonne « précédents » (seule source de vérité) : le calcul utilise les liens
     édités. Dessin maison (CustomPainter) plutôt que `vyuh_node_flow` (dépendances mobx, API 0.x).
   - Reste : regroupements repliables, minicarte, positions synchronisées entre appareils.
-- [ ] **Lot P1-d — multi-variantes (mixed-model)** : variantes, taux de prise, RPW pondéré +
-  contrôle par variante (préparation de P2).
+- [x] **Lot P1-d — multi-variantes (mixed-model) et séquencement (décembre 2026)** — détails :
+  [MIXED_MODEL.md](MIXED_MODEL.md)
+  - Variantes d'une gamme (code, désignation, demande de la période → part du mix) et temps de
+    chaque opération par variante (0 = non faite) ; gamme mono-modèle inchangée ; enregistré sur
+    l'appareil et dans l'export / import JSON (`variants`, `variant_times`).
+  - MMALBP-1 : RPW existant sur les temps moyens pondérés, puis charge de chaque variante sur chaque
+    poste, rendement pondéré et par variante, surcharges (renfort / débordement), lissage ;
+    MMALBP-2 simple (cadence minimale pour N postes, dichotomie).
+  - Séquencement : plus petit lot répétable + poursuite d'objectif (Goal Chasing) sur les charges de
+    poste ; simulation du débordement (10 % de la cadence) comparée à l'ordre par lots.
+  - Écrans : onglet **Variantes** de l'éditeur de gamme (aperçu « Équilibrer et contrôler ») et
+    carte **Multi-variantes** des résultats ; vocabulaire fr/ar/en.
+  - Chiffres : faisceau de porte FPA-01 (3 variantes, takt 45 s, 380,85 s pondéré) → 10 postes,
+    84,63 % pondéré, surcharges aux postes 2, 4, 5 ; renfort 239,5 s (séquence lissée) contre
+    293,5 s (lots) sur 20 faisceaux. Chemise ML/MC 60/40 → 13 postes, 81,74 %, poste 7 surchargé en ML.
+  - Reste (P2) : RPW conscient des variantes (lissage horizontal pendant l'affectation, pas après),
+    CP-SAT mixed-model côté serveur, tâches optionnelles par logique d'options (ET/OU/NON), takt par
+    variante, séquence modifiable à la main et branchée au jumeau / DES.
 - [ ] **Migration `material_ui` et `fl_chart` 1.x** (à faire pendant P1 pour ne toucher les
   écrans qu'une fois).
 - [ ] **Export PDF sur l'appareil** (fiches de poste, rapport d'équilibrage), commun à tous les packs.

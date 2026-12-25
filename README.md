@@ -27,6 +27,7 @@ Une seule base de code Flutter pour **Windows, Linux, Web et Android**.
 | **Jumeau numérique 2D / 3D** | oui | ligne animée (paquets, encours, goulot), dispositions ligne / U / libre / plan, scénarios « et si », réel vs simulé ; vue 3D (machines simples / détaillées, opératrices, caméra orbitale) |
 | **Plan d'atelier** | oui | éditeur complet (sélection multiple, gomme, mesure et cotes, chemin à pied, aimantation, calques, convoyeurs, annuler / rétablir, copier / coller, aligner, raccourcis clavier), import image / PDF calibré et DXF, vue 3D, liaison machine ↔ station |
 | **Graphe de précédences** | oui | onglet de l'éditeur de gamme : liens par glisser-déposer, cycles refusés, liens redondants, plus longue chaîne, disposition automatique, annuler / rétablir, export PNG ([docs/PRECEDENCES.md](docs/PRECEDENCES.md)) |
+| **Multi-variantes (mixed-model)** | oui | variantes et demande, temps par variante, équilibrage sur temps pondérés avec contrôle de chaque variante par poste, séquence de lancement lissée comparée aux lots ([docs/MIXED_MODEL.md](docs/MIXED_MODEL.md)) |
 | **Process Flow** | oui | graphe des précédences par niveaux, SAM / machines, stations et goulot, chemin critique, export PNG |
 | **Simulation détaillée** | non (serveur) | événements discrets : variabilité, pannes, absentéisme, réplications, intervalles de confiance |
 | **Optimiseur Pareto** | non (serveur) | compromis pièces / jour, coût minute, encours, déplacements, effectif ; appliquer une solution |
