@@ -21,6 +21,7 @@ import '../../packs/vocabulary.dart';
 import '../../ui/widgets.dart';
 import 'editors.dart';
 import 'precedence_graph_editor.dart';
+import 'variants_editor.dart';
 
 class GammeEditorScreen extends StatefulWidget {
   const GammeEditorScreen({super.key, required this.gammeId});
@@ -55,7 +56,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
     final runs = context.read<AppState>().runs.where((r) => r.gammeId == rec.id && r.balance != null).toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (runs.isNotEmpty) _stations = runs.first.balance!.operationAssignments;
-    _tabs = TabController(length: 5, vsync: this)..addListener(() => setState(() {}));
+    _tabs = TabController(length: 6, vsync: this)..addListener(() => setState(() {}));
     _name = TextEditingController(text: _p.name);
     _cycle = TextEditingController(text: fmtNum(_p.targetCycleTime, 3));
   }
@@ -94,6 +95,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
       return false;
     }
     _p.targetCycleTime = c;
+    syncWeightedDurations(_p); // gamme multi-variantes : durée = temps moyen pondéré
     _g.problem = _p.deepCopy();
     final opIds = {for (final o in _p.operations) o.id};
     _g.graphPositions = {
@@ -153,6 +155,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
   @override
   Widget build(BuildContext context) {
     final phone = isPhone(context);
+    syncWeightedDurations(_p);
     final total = _p.totalSam;
     final c = parseNum(_cycle.text) ?? _p.targetCycleTime;
     return PopScope(
@@ -215,6 +218,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
               Tab(text: '${t(context, 'station_plural')} (${_p.workstations.length})'),
               Tab(text: '${t(context, 'operator_plural')} (${_p.workers.length})'),
               Tab(text: t(context, 'gamme.diagnostic')),
+              Tab(text: '${t(context, 'mm.tab')}${_p.variants.isEmpty ? '' : ' (${_p.variants.length})'}'),
             ],
           ),
         ),
@@ -258,6 +262,7 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
               WorkstationsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
               WorkersEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
               _DiagnosticTab(problem: _p, check: _check, onVerify: _verify),
+              VariantsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly, cycle: c),
             ]),
           ),
         ]),

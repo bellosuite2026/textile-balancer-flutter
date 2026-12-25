@@ -19,6 +19,7 @@ import '../../ui/widgets.dart';
 import '../analysis/analysis_hub_screen.dart';
 import '../production/session_form.dart';
 import '../simulation/simulation_screen.dart';
+import 'mixed_model_view.dart';
 import 'yamazumi_chart.dart';
 
 class ResultScreen extends StatefulWidget {
@@ -218,6 +219,8 @@ class _ResultScreenState extends State<ResultScreen> {
                 style: const TextStyle(color: Brand.danger, fontWeight: FontWeight.w600)),
         child: YamazumiChart(result: b, problem: r.problem),
       ),
+      if (isMixedModel(r.problem))
+        SectionCard(title: t(context, 'mm.title'), child: MixedModelView(problem: r.problem, result: b)),
       SectionCard(
         title: t(context, 'result.distribution'),
         padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
