@@ -8,6 +8,7 @@
 /// - `simulation.dart` : simulation déterministe simple d'une ligne.
 /// - `production.dart` : plan figé et tableau de bord de production.
 /// - `parsers.dart` : import CSV (gamme SAM, postes, ouvriers).
+/// - `variant_balance.dart` : équilibrage « Par variante » (cadence respectée par variante).
 library;
 
 export 'diagnostics.dart';
@@ -22,4 +23,5 @@ export 'resources.dart';
 export 'rpw.dart';
 export 'simulation.dart';
 export 'twin.dart';
+export 'variant_balance.dart';
 export 'workshop.dart';

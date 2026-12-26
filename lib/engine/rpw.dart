@@ -423,3 +423,38 @@ double cycleFromObjective({
   double expectedEfficiency = 0.85,
 }) =>
     taktTime(availableMinutes: days * hoursPerDay * 60, quantity: quantity) * expectedEfficiency;
+
+/// Résultat au format `ResultOut` à partir de stations déjà formées (autre heuristique
+/// que RPW, ex. équilibrage par variante) : postes physiques, ouvriers, KPI, contrôle.
+BalanceResult balanceFromStations(Problem original, List<StationDetail> details,
+    {String solver = 'RPW', List<String> warnings = const [], double seconds = 0}) {
+  final w = <String>[...warnings];
+  final origOps = {for (final o in original.operations) o.id: o};
+  assignWorkstations(original, details, origOps, w);
+  assignWorkers(original, details, origOps, w);
+  final k = lineKpis(original, details);
+  final issues = precheck(original);
+  w.insertAll(math.min(1, w.length), [for (final i in issues) if (i.severity == 'warning') i.toString()]);
+  final opAssign = <String, int>{};
+  for (final sd in details) {
+    for (final o in sd.operations) {
+      opAssign.putIfAbsent(o, () => sd.station);
+    }
+  }
+  final violations = [...validateResult(original, details), ...precedenceViolations(original, details)];
+  final unassigned = [for (final o in original.operations) if (!opAssign.containsKey(o.id)) o.id];
+  final ok = violations.isEmpty && unassigned.isEmpty;
+  var err = '';
+  if (!ok) {
+    final msgs = [for (final v in violations) v.toString()];
+    if (unassigned.isNotEmpty) msgs.insert(0, 'Opérations non affectées : ${unassigned.join(', ')}');
+    err = 'Solution non conforme : ${msgs.join(' | ')}';
+  }
+  final r = _Raw(ok, ok ? 'FEASIBLE' : 'INFEASIBLE_CONSTRAINTS', details, k, opAssign, {
+    for (final sd in details)
+      for (final wid in sd.workerIds ?? const <String>[]) wid: 'WS${sd.station}',
+  }, w, err);
+  final out = _resultOut(original, r, seconds);
+  out.solver = solver;
+  return out;
+}

@@ -223,6 +223,14 @@ class Problem {
   /// Variantes (mixed-model). Vide = gamme mono-modèle (comportement inchangé).
   List<ProductVariant> variants;
 
+  /// Mode d'équilibrage multi-variantes : `average` (RPW sur temps pondérés puis
+  /// contrôle, « Moyenne ») ou `variant` (cadence respectée par variante, « Par
+  /// variante »). Sans effet sur une gamme mono-modèle.
+  String mixedModelMode;
+
+  /// Tolérance de charge par variante (1,0 = 100 % de la cadence ; 1,1 = poste mobile).
+  double variantTolerance;
+
   Problem({
     this.name = 'ligne',
     required this.targetCycleTime,
@@ -238,6 +246,8 @@ class Problem {
     this.sectionPolicy = 'prefer',
     this.splitMode = 'share',
     List<ProductVariant>? variants,
+    this.mixedModelMode = 'average',
+    this.variantTolerance = 1.0,
   })  : variants = variants ?? [],
         operations = operations ?? [],
         workstations = workstations ?? [],
@@ -270,6 +280,8 @@ class Problem {
         variants: [
           for (final v in (j['variants'] as List? ?? [])) ProductVariant.fromJson(Map<String, dynamic>.from(v as Map)),
         ],
+        mixedModelMode: j['mixed_model_mode'] == 'variant' ? 'variant' : 'average',
+        variantTolerance: _d(j['variant_tolerance'], 1.0) > 0 ? _d(j['variant_tolerance'], 1.0) : 1.0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -287,6 +299,8 @@ class Problem {
         'section_policy': sectionPolicy,
         'split_mode': splitMode,
         if (variants.isNotEmpty) 'variants': [for (final v in variants) v.toJson()],
+        if (variants.isNotEmpty && mixedModelMode != 'average') 'mixed_model_mode': mixedModelMode,
+        if (variants.isNotEmpty && variantTolerance != 1.0) 'variant_tolerance': variantTolerance,
       };
 
   /// Copie superficielle (équivalent `copy.copy` Python) avec surcharges.
@@ -311,6 +325,8 @@ class Problem {
         sectionPolicy: sectionPolicy ?? this.sectionPolicy,
         splitMode: splitMode,
         variants: variants,
+        mixedModelMode: mixedModelMode,
+        variantTolerance: variantTolerance,
       );
 
   /// Copie profonde (pour l'édition).

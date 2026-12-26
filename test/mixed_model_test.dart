@@ -117,6 +117,105 @@ void main() {
     });
   });
 
+  group('Équilibrage « Par variante » (P2-a)', () {
+    test('câblage FPA-01 à 45 s : 11 postes, aucune surcharge (Moyenne : 10 postes, 4 surcharges)', () {
+      final p = cablingDoor();
+      final avg = solveMixedModel(p, mode: mixedModeAverage);
+      expect(avg.balance.stationsUsed, 10);
+      expect(avg.analysis.overloads, hasLength(4));
+      final r = solveMixedModel(p, mode: mixedModeVariant);
+      final a = r.analysis;
+      expect(r.balance.success, isTrue);
+      expect(r.balance.solver, 'RPW-VAR');
+      expect(r.balance.stationsUsed, 11); // optimum : 11 (CP-SAT hors app), ⌈458/45⌉ = 11 pour PREM
+      expect(a.overloads, isEmpty);
+      expect(a.maxOverload, {'BASE': 0.0, 'CONF': 0.0, 'PREM': 0.0});
+      expect(a.weightedEfficiency, 76.94);
+      expect(a.variantEfficiency, {'BASE': 68.28, 'CONF': 82.63, 'PREM': 92.53});
+      expect(a.horizontalDeviation, 4.0959);
+      for (final m in a.loads) {
+        for (final l in m.values) {
+          expect(l, lessThanOrEqualTo(45 + 1e-9));
+        }
+      }
+      expect(precedenceViolations(weightedProblem(p), r.balance.stationDetails), isEmpty);
+      // le poste « pré-assemblage + rétroviseur » n'est plus à 67 s
+      expect(a.loads.map((m) => m['PREM']!).reduce((x, y) => x > y ? x : y), 45);
+    });
+
+    test('câblage, tolérance 110 % (CT7) : 11 postes, dépassement ≤ 4,5 s (CONF +2, PREM +3)', () {
+      final r = solveMixedModel(cablingDoor(), mode: mixedModeVariant, tolerance: 1.10);
+      expect(r.balance.stationsUsed, 11);
+      expect(r.analysis.overloads, isEmpty); // contrôle à 110 %
+      expect(r.analysis.maxOverload, {'BASE': 0.0, 'CONF': 2.0, 'PREM': 3.0});
+      // contrôlé à 100 %, les dépassements apparaissent
+      final strict = analyzeMixedModel(weightedProblem(cablingDoor()), r.balance);
+      expect(strict.overloadedStations, isNotEmpty);
+    });
+
+    test('mode et tolérance lus dans la gamme ; JSON rétrocompatible', () {
+      final p = cablingDoor()
+        ..mixedModelMode = mixedModeVariant
+        ..variantTolerance = 1.1;
+      final j = p.toJson();
+      expect(j['mixed_model_mode'], 'variant');
+      expect(j['variant_tolerance'], 1.1);
+      final back = Problem.fromJson(jsonDecode(jsonEncode(j)) as Map<String, dynamic>);
+      expect(back.mixedModelMode, 'variant');
+      expect(back.variantTolerance, 1.1);
+      expect(back.deepCopy().shallowCopy(targetCycleTime: 50).mixedModelMode, 'variant');
+      expect(solveMixedModel(back).analysis.maxOverload['PREM'], 3.0);
+      expect(solveForMode(back).solver, 'RPW-VAR');
+      // gamme par défaut : clés absentes
+      expect(cablingDoor().toJson().containsKey('mixed_model_mode'), isFalse);
+      expect(cablingDoor().toJson().containsKey('variant_tolerance'), isFalse);
+    });
+
+    test('chemise ML/MC : Par variante 13 postes sans surcharge (Moyenne : P7 ML +0,333)', () {
+      final p = chemiseVariants(full: false);
+      final r = solveMixedModel(p, mode: mixedModeVariant);
+      expect(r.balance.success, isTrue);
+      expect(r.balance.stationsUsed, 13);
+      expect(r.balance.operators, 13);
+      expect(r.analysis.weightedEfficiency, 81.74);
+      expect(r.analysis.variantEfficiency, {'ML': 84.62, 'MC': 77.44});
+      expect(r.analysis.overloads, isEmpty);
+      expect(r.analysis.maxOverload, {'ML': 0.0, 'MC': 0.0});
+      // manche ML (2,20 min) partagée sur deux postes
+      expect(r.balance.stationDetails.where((sd) => sd.operations.contains('OP080')).length, 2);
+      final t = solveMixedModel(p, mode: mixedModeVariant, tolerance: 1.1);
+      expect(t.balance.stationsUsed, 13);
+      expect(t.analysis.maxOverload['ML'], closeTo(0.15, 1e-9));
+    });
+
+    test('déterministe', () {
+      final a = solveMixedModel(cablingDoor(), mode: mixedModeVariant).balance.operationAssignments;
+      final b = solveMixedModel(cablingDoor(), mode: mixedModeVariant).balance.operationAssignments;
+      expect(a, b);
+    });
+
+    test('MMALBP-2 par variante : 11 postes → 45 s ; 10 postes → 55 s (optimum, Moyenne : ≈ 50 s avec surcharges)', () {
+      final p = cablingDoor();
+      expect(minCycleForStations(p, 11, mode: mixedModeVariant)!.cycle, closeTo(45.0, 0.1));
+      final m = minCycleForStations(p, 10, mode: mixedModeVariant)!;
+      expect(m.cycle, closeTo(55.0, 0.06));
+      expect(m.result.analysis.overloads, isEmpty);
+    });
+
+    test('opération plus longue que la cadence en mode « parallel » : poste dédoublé', () {
+      final p = Problem(targetCycleTime: 10, splitMode: 'parallel', variants: [
+        ProductVariant(id: 'A', demand: 1),
+        ProductVariant(id: 'B', demand: 1),
+      ], operations: [
+        Operation(id: 'X', duration: 15, variantTimes: {'A': 12, 'B': 18}),
+        Operation(id: 'Y', duration: 5, predecessors: ['X'], variantTimes: {'A': 5, 'B': 5}),
+      ]);
+      final r = solveMixedModel(p, mode: mixedModeVariant);
+      expect(r.balance.stationDetails.first.parallel, 2);
+      expect(r.analysis.overloads, isEmpty);
+    });
+  });
+
   group('Séquencement', () {
     test('déterministe, plus petit lot répété, lissage des quantités sans analyse', () {
       final d = {'A': 6, 'B': 4, 'C': 2};
@@ -151,6 +250,12 @@ void main() {
       expect(r.balance.operationAssignments, ref.operationAssignments);
       expect(r.analysis.variantIds, isEmpty);
       expect(r.analysis.overloads, isEmpty);
+      // mode « Par variante » demandé sur une gamme mono-modèle : RPW inchangé
+      p.mixedModelMode = mixedModeVariant;
+      final v = solveMixedModel(p);
+      expect(v.balance.operationAssignments, ref.operationAssignments);
+      expect(solveForMode(p).operationAssignments, ref.operationAssignments);
+      expect(jsonEncode(p.toJson()), before); // pas de clé de mode sans variante
     });
   });
 }

@@ -19,6 +19,7 @@ import 'dart:math' as math;
 import 'models.dart';
 import 'pyfmt.dart';
 import 'rpw.dart';
+import 'variant_balance.dart';
 
 /// Vrai si la gamme décrit plusieurs variantes.
 bool isMixedModel(Problem p) => p.variants.isNotEmpty;
@@ -169,7 +170,9 @@ MixedModelAnalysis analyzeMixedModel(Problem p, BalanceResult b, {double toleran
       }
     }
     // temps hors opérations (changement de machine) : identique pour toutes les variantes
-    final overhead = math.max(0.0, sd.totalTime * par - w);
+    // (écarts d'arrondi de totalTime à 3 décimales ignorés)
+    final rest = sd.totalTime * par - w;
+    final overhead = rest > 1e-3 ? rest : 0.0;
     stations.add(sd.station);
     loads.add({for (final v in ids) v: (m[v]! + overhead) / par});
     wl.add((w + overhead) / par);
@@ -232,23 +235,42 @@ class MixedModelResult {
   const MixedModelResult(this.balance, this.analysis);
 }
 
-/// MMALBP-1 : RPW sur les temps pondérés à la cadence [cycle] (par défaut celle de la
-/// gamme), puis contrôle de chaque variante (surcharge au-delà de cadence × [tolerance]).
-MixedModelResult solveMixedModel(Problem p, {double? cycle, double tolerance = 1.0}) {
+/// Modes d'équilibrage multi-variantes.
+const mixedModeAverage = 'average';
+const mixedModeVariant = 'variant';
+
+/// MMALBP-1 à la cadence [cycle] (par défaut celle de la gamme), puis contrôle de chaque
+/// variante (surcharge au-delà de cadence × [tolerance]).
+///
+/// - [mode] `average` (« Moyenne ») : RPW sur les temps pondérés, contrôle a posteriori.
+/// - [mode] `variant` (« Par variante ») : chaque variante tient dans cadence × tolérance
+///   sur chaque poste ([solveVariantAware]).
+///
+/// Par défaut, mode et tolérance de la gamme. Gamme mono-modèle : RPW, quel que soit le mode.
+MixedModelResult solveMixedModel(Problem p, {double? cycle, double? tolerance, String? mode}) {
   final q = weightedProblem(p);
   if (cycle != null) q.targetCycleTime = cycle;
-  final b = solveRpw(q);
-  return MixedModelResult(b, analyzeMixedModel(q, b, tolerance: tolerance));
+  final tol = tolerance ?? p.variantTolerance;
+  final m = mode ?? p.mixedModelMode;
+  final b = (m == mixedModeVariant && isMixedModel(q)) ? solveVariantAware(q, variantShares(q), tolerance: tol) : solveRpw(q);
+  return MixedModelResult(b, analyzeMixedModel(q, b, tolerance: tol));
+}
+
+/// Calcul « équilibrage » d'une gamme selon son mode (utilisé par le calcul local).
+BalanceResult solveForMode(Problem p, {int? maxStations}) {
+  if (isMixedModel(p) && p.mixedModelMode == mixedModeVariant) return solveMixedModel(p).balance;
+  return solveRpw(p, maxStations: maxStations);
 }
 
 /// MMALBP-2 simple : plus petite cadence pour laquelle RPW pondéré tient en [stations]
 /// postes (dichotomie, précision relative [precision]). `null` si impossible.
-({double cycle, MixedModelResult result})? minCycleForStations(Problem p, int stations, {double precision = 1e-3}) {
+({double cycle, MixedModelResult result})? minCycleForStations(Problem p, int stations,
+    {double precision = 1e-3, String? mode, double? tolerance}) {
   if (stations <= 0 || p.operations.isEmpty) return null;
   final q = weightedProblem(p);
   final total = q.totalSam;
   MixedModelResult? tryC(double c) {
-    final r = solveMixedModel(q, cycle: c);
+    final r = solveMixedModel(q, cycle: c, mode: mode, tolerance: tolerance);
     return r.balance.success && r.balance.stationsUsed <= stations ? r : null;
   }
 

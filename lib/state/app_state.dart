@@ -27,7 +27,7 @@ Map<String, dynamic> _runEngine(Map<String, dynamic> args) {
   if (args['kind'] == 'min_cycle') {
     return findMinCycleRpw(p, precision: (args['precision'] as num).toDouble()).toJson();
   }
-  return solveRpw(p, maxStations: p.maxStations).toJson();
+  return solveForMode(p, maxStations: p.maxStations).toJson();
 }
 
 class AppState extends ChangeNotifier {
