@@ -36,6 +36,16 @@ List<String> _sl(Object? v) {
       .toList();
 }
 
+/// `L` / `R` / `E` (accepte gauche/droite/G/D, minuscules) ; toute autre valeur → vide.
+String normalizeSide(Object? v) {
+  final s = (v ?? '').toString().trim().toUpperCase();
+  if (s.isEmpty) return '';
+  if (s == 'L' || s == 'G' || s.startsWith('GAUCHE') || s.startsWith('LEFT')) return 'L';
+  if (s == 'R' || s == 'D' || s.startsWith('DROITE') || s.startsWith('RIGHT')) return 'R';
+  if (s == 'E' || s.startsWith('EITHER') || s.startsWith('INDIFF') || s == 'X') return 'E';
+  return '';
+}
+
 /// Une opération de la gamme (SAM en minutes).
 class Operation {
   String id;
@@ -52,6 +62,10 @@ class Operation {
   /// faite sur cette variante ; variante absente = [duration]. Vide pour une gamme mono-modèle.
   Map<String, double> variantTimes;
 
+  /// Côté de la ligne bilatérale (algorithme serveur `two_sided`) : `L` (gauche), `R`
+  /// (droite), `E` (indifférent) ; vide = non renseigné (traité comme `E`). Ignoré par RPW.
+  String side;
+
   Operation({
     required this.id,
     this.name = '',
@@ -63,6 +77,7 @@ class Operation {
     this.optional = false,
     this.taskType = 'VA',
     Map<String, double>? variantTimes,
+    this.side = '',
   })  : predecessors = predecessors ?? [],
         requiredSkills = requiredSkills ?? [],
         variantTimes = variantTimes ?? {};
@@ -80,6 +95,7 @@ class Operation {
         variantTimes: {
           for (final e in ((j['variant_times'] as Map?) ?? const {}).entries) e.key.toString(): _d(e.value),
         },
+        side: normalizeSide(j['side']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -93,6 +109,7 @@ class Operation {
         'optional': optional,
         'task_type': taskType,
         if (variantTimes.isNotEmpty) 'variant_times': variantTimes,
+        if (side.isNotEmpty) 'side': side,
       };
 
   /// Temps de l'opération sur la variante [variantId] (0 = non faite).

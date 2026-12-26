@@ -1,0 +1,454 @@
+{
+ "algorithm": "u_line",
+ "result": {
+  "success": false,
+  "compliant": false,
+  "status": "INFEASIBLE_CONSTRAINTS",
+  "solver": "ULBP-1 CP-SAT",
+  "solve_time_seconds": 8.2024,
+  "target_cycle_time": 1.5,
+  "stations_used": 12,
+  "actual_cycle_time": 1.5,
+  "efficiency": 91.7,
+  "balance_delay": 8.3,
+  "smoothness_index": 0.6,
+  "operators": 12,
+  "station_details": [
+   {
+    "station": 1,
+    "total_time": 1.05,
+    "load_pct": 70.0,
+    "operations": [
+     "OP010",
+     "OP020"
+    ],
+    "workers": [
+     "Marie D."
+    ],
+    "workstation": "WS01",
+    "parallel": 1,
+    "machine_types": [
+     "table_travail"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS01"
+    ],
+    "worker_ids": [
+     "W001"
+    ],
+    "worker_time": 1.05,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 2,
+    "total_time": 1.35,
+    "load_pct": 90.0,
+    "operations": [
+     "OP030",
+     "OP120"
+    ],
+    "workers": [],
+    "workstation": "WS12",
+    "parallel": 1,
+    "machine_types": [
+     "presse_vapeur",
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS12",
+     "WS02"
+    ],
+    "worker_ids": []
+   },
+   {
+    "station": 3,
+    "total_time": 1.45,
+    "load_pct": 96.7,
+    "operations": [
+     "OP040",
+     "OP210"
+    ],
+    "workers": [],
+    "workstation": "WS03",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate",
+     "table_travail"
+    ],
+    "sections": [
+     "Expedition",
+     "Montage"
+    ],
+    "workstations": [
+     "WS03",
+     "WS14"
+    ],
+    "worker_ids": []
+   },
+   {
+    "station": 4,
+    "total_time": 1.4,
+    "load_pct": 93.3,
+    "operations": [
+     "OP050",
+     "OP060"
+    ],
+    "workers": [
+     "Ahmed B."
+    ],
+    "workstation": "WS04",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS04"
+    ],
+    "worker_ids": [
+     "W002"
+    ],
+    "worker_time": 1.333,
+    "worker_efficiency": 1.05
+   },
+   {
+    "station": 5,
+    "total_time": 1.5,
+    "load_pct": 100.0,
+    "operations": [
+     "OP070"
+    ],
+    "workers": [
+     "Nadia L."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP070": 1.5
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W011"
+    ],
+    "worker_time": 1.5,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 6,
+    "total_time": 1.35,
+    "load_pct": 90.0,
+    "operations": [
+     "OP080",
+     "OP110"
+    ],
+    "workers": [
+     "Hakim B."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP080": 0.7
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W012"
+    ],
+    "worker_time": 1.35,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 7,
+    "total_time": 1.5,
+    "load_pct": 100.0,
+    "operations": [
+     "OP080"
+    ],
+    "workers": [
+     "Youssef A."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP080": 1.5
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W020"
+    ],
+    "worker_time": 1.5,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 8,
+    "total_time": 1.4,
+    "load_pct": 93.3,
+    "operations": [
+     "OP070",
+     "OP090"
+    ],
+    "workers": [
+     "Omar T."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP070": 0.3
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W018"
+    ],
+    "worker_time": 1.4,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 9,
+    "total_time": 1.45,
+    "load_pct": 96.7,
+    "operations": [
+     "OP100",
+     "OP150"
+    ],
+    "workers": [],
+    "workstation": "WS05",
+    "parallel": 1,
+    "machine_types": [
+     "surjeteuse_5_fils",
+     "piqueuse_2_aiguilles"
+    ],
+    "sections": [
+     "Finition",
+     "Montage"
+    ],
+    "workstations": [
+     "WS05",
+     "WS08"
+    ],
+    "worker_ids": []
+   },
+   {
+    "station": 10,
+    "total_time": 1.25,
+    "load_pct": 83.3,
+    "operations": [
+     "OP130",
+     "OP140"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate",
+     "piqueuse_2_aiguilles"
+    ],
+    "sections": [
+     "Finition",
+     "Montage"
+    ],
+    "worker_ids": []
+   },
+   {
+    "station": 11,
+    "total_time": 1.35,
+    "load_pct": 90.0,
+    "operations": [
+     "OP160",
+     "OP170"
+    ],
+    "workers": [
+     "Youssef A."
+    ],
+    "workstation": "WS09",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_boutonniere",
+     "piqueuse_bouton"
+    ],
+    "sections": [
+     "Finition"
+    ],
+    "workstations": [
+     "WS09",
+     "WS10"
+    ],
+    "worker_ids": [
+     "W006"
+    ],
+    "worker_time": 1.324,
+    "worker_efficiency": 1.02
+   },
+   {
+    "station": 12,
+    "total_time": 1.45,
+    "load_pct": 96.7,
+    "operations": [
+     "OP180",
+     "OP190",
+     "OP200"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [
+     "table_controle",
+     "presse_vapeur",
+     "table_travail"
+    ],
+    "sections": [
+     "Expedition",
+     "Finition",
+     "Qualite"
+    ],
+    "worker_ids": []
+   }
+  ],
+  "operation_assignments": {
+   "OP010": 1,
+   "OP020": 1,
+   "OP030": 2,
+   "OP120": 2,
+   "OP040": 3,
+   "OP210": 3,
+   "OP050": 4,
+   "OP060": 4,
+   "OP070": 5,
+   "OP080": 6,
+   "OP110": 6,
+   "OP090": 8,
+   "OP100": 9,
+   "OP150": 9,
+   "OP130": 10,
+   "OP140": 10,
+   "OP160": 11,
+   "OP170": 11,
+   "OP180": 12,
+   "OP190": 12,
+   "OP200": 12
+  },
+  "worker_assignments": {
+   "W001": "WS1",
+   "W002": "WS4",
+   "W011": "WS5",
+   "W012": "WS6",
+   "W020": "WS7",
+   "W018": "WS8",
+   "W006": "WS11"
+  },
+  "warnings": [
+   "ULBP-1 CP-SAT : 12 postes (feasible), modèle opérations seules",
+   "⚠️ Station 5 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 6 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 7 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 8 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 10 : aucun poste disponible pour la/les machine(s) piqueuse_plate, piqueuse_2_aiguilles",
+   "⚠️ Station 12 : aucun poste disponible pour la/les machine(s) table_travail",
+   "⚠️ Station 2 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (piqure_apparente, thermocollage)",
+   "⚠️ Station 3 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (cartonnage, couture_droite, etiquetage_final, pose_poche)",
+   "⚠️ Station 9 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (ourlet, surjet_5_fils)",
+   "⚠️ Station 10 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (ourlet, piqure_apparente)",
+   "⚠️ Station 12 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (controle_mesures, controle_visuel, formage_vapeur, mise_sous_poche, pliage, repassage)",
+   "ℹ️ OP070 est partagée entre les stations 5, 8 (1.50 + 0.30 min)",
+   "ℹ️ OP080 est partagée entre les stations 6, 7 (0.70 + 1.50 min)",
+   "[OP_GT_CYCLE] OP070 (1.80 min) dépasse le cycle 1.50 min. → Dédoublement automatique sur 2 postes parallèles.",
+   "[OP_GT_CYCLE] OP080 (2.20 min) dépasse le cycle 1.50 min. → Dédoublement automatique sur 2 postes parallèles."
+  ],
+  "error_message": "Solution non conforme : [NO_WORKSTATION] Station 5 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 6 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 7 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 8 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 10 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 12 : aucun poste physique compatible disponible. | [NO_WORKER] Station 2 : ouvrier(s) qualifié(s) manquant(s). | [NO_WORKER] Station 3 : ouvrier(s) qualifié(s) manquant(s). | [NO_WORKER] Station 9 : ouvrier(s) qualifié(s) manquant(s). | [NO_WORKER] Station 10 : ouvrier(s) qualifié(s) manquant(s). | [NO_WORKER] Station 12 : ouvrier(s) qualifié(s) manquant(s).",
+  "violations": [
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 5 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 6 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 7 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 8 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 10 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 12 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 2 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 3 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 9 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 10 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 12 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   }
+  ]
+ },
+ "extra": {}
+}

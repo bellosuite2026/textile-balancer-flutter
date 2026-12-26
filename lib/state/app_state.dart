@@ -7,10 +7,12 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
 import '../core/format.dart';
+import '../data/algorithms.dart';
 import '../data/api_client.dart';
 import '../data/records.dart';
 import '../data/repository.dart';
@@ -473,6 +475,103 @@ class AppState extends ChangeNotifier {
     return rec;
   }
 
+  // ================================================================ catalogue d'algorithmes (P2-c)
+  List<AlgorithmInfo>? _algorithms;
+
+  /// Vrai quand le catalogue affiché vient du serveur pendant cette session.
+  bool algorithmsFromServer = false;
+
+  /// Catalogue : dernier reçu du serveur (cache local), sinon liste de repli intégrée.
+  List<AlgorithmInfo> get algorithms {
+    final a = _algorithms;
+    if (a != null) return a;
+    final cached = repo.setting('algorithms_cache');
+    if (cached != null) {
+      try {
+        final l = parseCatalog(jsonDecode(cached));
+        if (l.isNotEmpty) return _algorithms = l;
+      } catch (_) {}
+    }
+    return _algorithms = fallbackCatalog;
+  }
+
+  AlgorithmInfo? algorithmInfo(String name) {
+    for (final a in algorithms) {
+      if (a.name == name) return a;
+    }
+    return null;
+  }
+
+  /// Libellé d'un algorithme ou d'un solveur (repli : nom brut).
+  String algorithmLabel(String name) => algorithmInfo(name)?.label ?? solverLabels[name] ?? name;
+
+  /// Recharge le catalogue depuis le serveur (en ligne) et le garde en cache.
+  Future<void> refreshAlgorithms() async {
+    if (!cloudAvailable || !enableNetwork) return;
+    try {
+      final raw = await api.algorithms();
+      final l = parseCatalog(raw);
+      if (l.isEmpty) return;
+      _algorithms = l;
+      algorithmsFromServer = true;
+      await repo.setSetting('algorithms_cache', jsonEncode(raw));
+      notifyListeners();
+    } on ApiException catch (_) {
+      // catalogue en cache ou de repli
+    }
+  }
+
+  /// Message affiché quand un algorithme serveur est demandé hors ligne.
+  static const offlineAlgorithmMessage =
+      'Hors ligne : seuls les algorithmes de cet appareil sont disponibles (RPW et les modes multi-variantes '
+      'Moyenne / Par variante). Les autres algorithmes demandent une connexion au serveur.';
+
+  /// Calcule sans enregistrer (comparaison) : RPW sur l'appareil, le reste via `POST /v1/algorithms/run`.
+  Future<AlgorithmRun> computeAlgorithm(Problem problem, String algorithm, Map<String, dynamic> params) async {
+    if (kLocalAlgorithms.contains(algorithm)) {
+      final out = await compute(_runEngine, {'problem': problem.toJson(), 'kind': 'balance', 'precision': 0.05});
+      return AlgorithmRun(algorithm, BalanceResult.fromJson(out), {});
+    }
+    if (!cloudAvailable) throw ApiException(0, offlineAlgorithmMessage);
+    return AlgorithmRun.fromJson(await api.runAlgorithm(algorithmRunBody(problem, algorithm, params)));
+  }
+
+  /// Calcul avec un algorithme du catalogue serveur, enregistré dans l'historique local
+  /// (algorithme + paramètres) puis copié dans l'historique cloud (`RunCreate` avec
+  /// `algorithm`/`params`). RPW et CP-SAT gardent leurs chemins ([runLocal], [runCloud]).
+  Future<RunRecord> runAlgorithm(
+    Problem problem,
+    String algorithm, {
+    Map<String, dynamic> params = const {},
+    String? gammeId,
+  }) async {
+    if (algorithm == kDefaultAlgorithm) return runLocal(problem, gammeId: gammeId);
+    final run = await computeAlgorithm(problem, algorithm, params);
+    final rec = RunRecord(
+      id: uuid4(),
+      workshopId: workshop!.id,
+      gammeId: gammeId,
+      problem: problem.deepCopy(),
+      kind: 'balance',
+      solver: algorithm,
+      source: 'server',
+      status: 'done',
+      result: run.result,
+      algorithm: algorithm,
+      params: Map<String, dynamic>.from(params),
+      extra: run.extra,
+      finishedAt: DateTime.now(),
+    );
+    if (workshop!.isCloud && workshop!.canWrite) {
+      rec.pushState = 'pending';
+      await repo.enqueue(OutboxOp(id: uuid4(), type: 'push_run', payload: {'run_id': rec.id}));
+    }
+    await repo.saveRun(rec);
+    notifyListeners();
+    if (rec.pushState == 'pending') unawaited(sync());
+    return rec;
+  }
+
   /// Interroge le serveur jusqu'à la fin d'un calcul cloud.
   Stream<RunRecord> pollCloudRun(RunRecord rec, {Duration every = const Duration(seconds: 2), int maxTries = 240}) async* {
     var r = rec;
@@ -751,10 +850,13 @@ class AppState extends ChangeNotifier {
         final ws = repo.workshop(g.workshopId);
         if (ws == null || !ws.isCloud) return true;
         final row = await api.saveProblem(ws.id, g.problem, lineId: g.lineId);
-        g.cloudId = row['id']?.toString();
-        g.dirty = false;
-        await repo.saveGamme(g);
-        return true;
+        // la gamme a pu être modifiée pendant l'envoi : ne pas écraser la version locale
+        final cur = repo.gamme(g.id) ?? g;
+        final changed = !cur.updatedAt.isAtSameMomentAs(g.updatedAt);
+        cur.cloudId = row['id']?.toString() ?? cur.cloudId;
+        cur.dirty = changed;
+        await repo.saveGamme(cur);
+        return !changed; // modifiée entre-temps : renvoyée au prochain passage
       case 'push_run':
         final r = repo.run(op.payload['run_id'].toString());
         if (r == null || r.cloudId != null) return true;
@@ -762,12 +864,18 @@ class AppState extends ChangeNotifier {
         if (ws == null || !ws.isCloud) return true;
         final g = r.gammeId == null ? null : repo.gamme(r.gammeId!);
         final useId = g != null &&
+            r.algorithm == null && // la gamme enregistrée sur le serveur n'a ni variantes ni côtés
             g.cloudId != null &&
             !g.dirty &&
             r.kind == 'balance' &&
             g.problem.targetCycleTime == r.problem.targetCycleTime;
         final row = await api.createRun(ws.id,
-            problem: useId ? null : r.problem, problemId: useId ? g.cloudId : null, kind: 'balance', solver: 'rpw');
+            problem: useId ? null : r.problem,
+            problemId: useId ? g.cloudId : null,
+            kind: 'balance',
+            solver: 'rpw',
+            algorithm: r.algorithm,
+            params: r.algorithm == null ? null : r.params);
         r.cloudId = row['id'].toString();
         r.pushState = 'pushed';
         await repo.saveRun(r);

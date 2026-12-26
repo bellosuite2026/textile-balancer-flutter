@@ -9,6 +9,7 @@
 /// | EntryRecord        | production_entries (client_id)         |
 library;
 
+import 'algorithms.dart' show enrichExtra;
 import '../engine/engine.dart';
 
 DateTime _date(Object? v) => DateTime.tryParse(v?.toString() ?? '') ?? DateTime.now();
@@ -155,6 +156,17 @@ class RunRecord {
   final DateTime createdAt;
   DateTime? finishedAt;
 
+  /// Algorithme du catalogue serveur (`GET /v1/algorithms`) ; `null` = comportement
+  /// historique ([solver] : RPW local ou CP-SAT serveur).
+  String? algorithm;
+
+  /// Paramètres de [algorithm] (limite de temps, graine, mode…).
+  Map<String, dynamic> params;
+
+  /// Données propres à l'algorithme renvoyées par le serveur (`extra` : analyse
+  /// multi-variantes, séquence, positions…).
+  Map<String, dynamic> extra;
+
   RunRecord({
     required this.id,
     required this.workshopId,
@@ -171,7 +183,15 @@ class RunRecord {
     this.pushState = 'none',
     DateTime? createdAt,
     this.finishedAt,
-  }) : createdAt = createdAt ?? DateTime.now();
+    this.algorithm,
+    Map<String, dynamic>? params,
+    Map<String, dynamic>? extra,
+  })  : createdAt = createdAt ?? DateTime.now(),
+        params = params ?? {},
+        extra = extra ?? {};
+
+  /// Nom de la méthode réellement utilisée (algorithme du catalogue, sinon solveur).
+  String get method => algorithm ?? solver;
 
   /// Répartition à afficher (pour une cadence minimale : le résultat à cette cadence).
   BalanceResult? get balance => kind == 'min_cycle' ? minCycle?.result : result;
@@ -195,12 +215,16 @@ class RunRecord {
         pushState: (j['push_state'] ?? 'none').toString(),
         createdAt: _date(j['created_at']),
         finishedAt: j['finished_at'] == null ? null : _date(j['finished_at']),
+        algorithm: j['algorithm']?.toString(),
+        params: _map(j['params']),
+        extra: _map(j['extra']),
       );
 
   /// Depuis `GET /v1/orgs/{org}/runs/{id}` (avec `result`).
   factory RunRecord.fromCloud(String workshopId, Map<String, dynamic> row, Problem? problem) {
     final kind = (row['kind'] ?? 'balance').toString();
     final res = row['result'] as Map?;
+    final prm = _map(row['params']);
     return RunRecord(
       id: 'cloud-${row['id']}',
       workshopId: workshopId,
@@ -216,6 +240,9 @@ class RunRecord {
       pushState: 'pushed',
       createdAt: _date(row['created_at']),
       finishedAt: row['finished_at'] == null ? null : _date(row['finished_at']),
+      algorithm: (prm['algorithm'] ?? res?['algorithm'])?.toString(),
+      params: _map(prm['algorithm_params']),
+      extra: res == null ? {} : enrichExtra(_map(res['extra']), Map<String, dynamic>.from(res)),
     );
   }
 
@@ -235,8 +262,13 @@ class RunRecord {
         'push_state': pushState,
         'created_at': createdAt.toIso8601String(),
         'finished_at': finishedAt?.toIso8601String(),
+        if (algorithm != null) 'algorithm': algorithm,
+        if (params.isNotEmpty) 'params': params,
+        if (extra.isNotEmpty) 'extra': extra,
       };
 }
+
+Map<String, dynamic> _map(Object? v) => v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
 
 /// Session de production (même champs que `production_sessions`).
 class SessionRecord {

@@ -1,0 +1,437 @@
+[
+ {
+  "name": "rpw",
+  "label": "Poids positionnel (RPW)",
+  "description": "Helgeson & Birnie (1961). Heuristique par défaut de l'application, multi-départ, contraintes textiles complètes.",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "heuristique",
+  "params": [],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": true,
+  "requires_ortools": false,
+  "available": true
+ },
+ {
+  "name": "cp_sat",
+  "label": "CP-SAT complet",
+  "description": "Modèle exact OR-Tools avec postes, machines et ouvriers (solveur serveur historique).",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "exact (CP-SAT)",
+  "params": [
+   {
+    "name": "time_limit_seconds",
+    "type": "int",
+    "default": 10,
+    "description": "Limite de temps (s)",
+    "min": 1,
+    "max": 300
+   }
+  ],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": false,
+  "requires_ortools": true,
+  "available": true
+ },
+ {
+  "name": "lcr",
+  "label": "Plus grand candidat (LCR)",
+  "description": "Moodie & Young (1965) : à chaque poste, la plus longue opération disponible d'abord. Simple, proche des pratiques d'atelier.",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "heuristique",
+  "params": [],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": true,
+  "requires_ortools": false,
+  "available": true
+ },
+ {
+  "name": "kilbridge_wester",
+  "label": "Kilbridge & Wester",
+  "description": "Kilbridge & Wester (1961) : opérations rangées par colonne de précédence (les plus en amont d'abord), puis par durée.",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "heuristique",
+  "params": [],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": true,
+  "requires_ortools": false,
+  "available": true
+ },
+ {
+  "name": "comsoal",
+  "label": "COMSOAL",
+  "description": "Arcus (1966) : N constructions à priorités aléatoires, meilleure gardée. Graine fixe = résultat reproductible.",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "métaheuristique",
+  "params": [
+   {
+    "name": "iterations",
+    "type": "int",
+    "default": 30,
+    "description": "Nombre d'essais",
+    "min": 1,
+    "max": 2000
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   }
+  ],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": true,
+  "requires_ortools": false,
+  "available": true
+ },
+ {
+  "name": "annealing",
+  "label": "Recuit simulé",
+  "description": "Recuit simulé sur l'ordre de priorité (départ RPW, échanges de deux priorités) : jamais moins bon que RPW, souvent un poste de moins ou un meilleur lissage.",
+  "problem_type": "SALBP-1",
+  "sectors": [
+   "textile",
+   "general"
+  ],
+  "method": "métaheuristique",
+  "params": [
+   {
+    "name": "iterations",
+    "type": "int",
+    "default": 120,
+    "description": "Évaluations",
+    "min": 1,
+    "max": 5000
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   },
+   {
+    "name": "initial_temperature",
+    "type": "float",
+    "default": 30.0,
+    "description": "Température initiale",
+    "min": 0.01
+   },
+   {
+    "name": "cooling",
+    "type": "float",
+    "default": 0.96,
+    "description": "Refroidissement par itération",
+    "min": 0.5,
+    "max": 0.9999
+   }
+  ],
+  "extra_input": "",
+  "textile_constraints": true,
+  "deterministic": true,
+  "requires_ortools": false,
+  "available": true
+ },
+ {
+  "name": "salbp_cpsat",
+  "label": "SALBP exact (1, 2 ou E)",
+  "description": "CP-SAT sur précédences et temps : mode 1 = moins de postes à cadence donnée (puis meilleur lissage) ; 2 = cadence minimale pour N postes ; E = postes × cadence minimal sous la cadence cible.",
+  "problem_type": "SALBP-1 / SALBP-2 / SALBP-E",
+  "sectors": [
+   "general",
+   "electronique",
+   "cablage",
+   "automobile",
+   "textile"
+  ],
+  "method": "exact (CP-SAT)",
+  "params": [
+   {
+    "name": "mode",
+    "type": "str",
+    "default": "1",
+    "description": "Version du problème",
+    "choices": [
+     "1",
+     "2",
+     "E"
+    ]
+   },
+   {
+    "name": "stations",
+    "type": "int",
+    "description": "Nombre de postes (mode 2)",
+    "min": 1
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   },
+   {
+    "name": "workers",
+    "type": "int",
+    "default": 1,
+    "description": "Fils CP-SAT (1 = déterministe, conseillé sur l'offre gratuite)",
+    "min": 1,
+    "max": 8
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   }
+  ],
+  "extra_input": "",
+  "textile_constraints": false,
+  "deterministic": true,
+  "requires_ortools": true,
+  "available": true
+ },
+ {
+  "name": "u_line",
+  "label": "Ligne en U (ULBP)",
+  "description": "Miltenburg & Wijngaard (1994) : une opération se fait à l'aller ou au retour du U ; un opérateur peut combiner début et fin de gamme. Cellules de câblage, électronique, finition.",
+  "problem_type": "ULBP-1 / ULBP-2 / ULBP-E",
+  "sectors": [
+   "cablage",
+   "electronique",
+   "textile",
+   "general"
+  ],
+  "method": "exact (CP-SAT)",
+  "params": [
+   {
+    "name": "mode",
+    "type": "str",
+    "default": "1",
+    "description": "Version du problème",
+    "choices": [
+     "1",
+     "2",
+     "E"
+    ]
+   },
+   {
+    "name": "stations",
+    "type": "int",
+    "description": "Nombre de postes (mode 2)",
+    "min": 1
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   },
+   {
+    "name": "workers",
+    "type": "int",
+    "default": 1,
+    "description": "Fils CP-SAT (1 = déterministe, conseillé sur l'offre gratuite)",
+    "min": 1,
+    "max": 8
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   }
+  ],
+  "extra_input": "",
+  "textile_constraints": false,
+  "deterministic": true,
+  "requires_ortools": true,
+  "available": true
+ },
+ {
+  "name": "mixed_model",
+  "label": "Multi-variantes (MMALBP)",
+  "description": "Affectation commune à toutes les variantes ; mode moyenne (temps pondérés) ou par_variante (chaque variante ≤ tolérance × cadence sur chaque poste) ; moins de postes puis lissage ; MMALBP-2 avec `stations` ; analyse par variante et séquence de lancement (poursuite d'objectif).",
+  "problem_type": "MMALBP-1 / MMALBP-2",
+  "sectors": [
+   "cablage",
+   "automobile",
+   "textile",
+   "electronique"
+  ],
+  "method": "exact (CP-SAT)",
+  "params": [
+   {
+    "name": "mode",
+    "type": "str",
+    "description": "moyenne ou par_variante (défaut : mode de la gamme, sinon moyenne)",
+    "choices": [
+     "moyenne",
+     "par_variante",
+     "average",
+     "variant"
+    ]
+   },
+   {
+    "name": "tolerance",
+    "type": "float",
+    "description": "Charge max d'une variante en part de la cadence (défaut : tolérance de la gamme, sinon 1,0)",
+    "min": 0.5,
+    "max": 2.0
+   },
+   {
+    "name": "method",
+    "type": "str",
+    "default": "cp_sat",
+    "description": "cp_sat ou rpw (rpw : mode moyenne, parité application)",
+    "choices": [
+     "cp_sat",
+     "rpw"
+    ]
+   },
+   {
+    "name": "stations",
+    "type": "int",
+    "description": "MMALBP-2 : nombre de postes",
+    "min": 1
+   },
+   {
+    "name": "sequence",
+    "type": "bool",
+    "default": true,
+    "description": "Calculer la séquence de lancement"
+   },
+   {
+    "name": "variants",
+    "type": "list",
+    "description": "[{id, name, demand}] (sinon problem.variants)"
+   },
+   {
+    "name": "variant_times",
+    "type": "dict",
+    "description": "{op: {variante: temps}} (sinon operations[].variant_times)"
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   },
+   {
+    "name": "workers",
+    "type": "int",
+    "default": 1,
+    "description": "Fils CP-SAT (1 = déterministe, conseillé sur l'offre gratuite)",
+    "min": 1,
+    "max": 8
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   }
+  ],
+  "extra_input": "problem.variants + operations[].variant_times (format de l'application Flutter)",
+  "textile_constraints": false,
+  "deterministic": true,
+  "requires_ortools": true,
+  "available": true
+ },
+ {
+  "name": "two_sided",
+  "label": "Ligne bilatérale (TALBP)",
+  "description": "Bartholdi (1993), Kim et al. (2000) : postes appariés gauche/droite, côté imposé L/R ou libre E, attentes dues aux précédences entre côtés modélisées exactement ; moins de positions puis moins de postes.",
+  "problem_type": "TALBP-1",
+  "sectors": [
+   "automobile",
+   "aeronautique",
+   "cablage"
+  ],
+  "method": "exact (CP-SAT)",
+  "params": [
+   {
+    "name": "sides",
+    "type": "dict",
+    "description": "{op: L|R|E} (sinon operations[].side ; défaut E)"
+   },
+   {
+    "name": "time_limit_seconds",
+    "type": "float",
+    "default": 10.0,
+    "description": "Limite de temps (s), plafonnée par le serveur",
+    "min": 0.5,
+    "max": 300
+   },
+   {
+    "name": "workers",
+    "type": "int",
+    "default": 1,
+    "description": "Fils CP-SAT (1 = déterministe, conseillé sur l'offre gratuite)",
+    "min": 1,
+    "max": 8
+   },
+   {
+    "name": "seed",
+    "type": "int",
+    "default": 1,
+    "description": "Graine du hasard (même graine = même résultat)",
+    "min": 0
+   }
+  ],
+  "extra_input": "côté de chaque opération (L, R ou E)",
+  "textile_constraints": false,
+  "deterministic": true,
+  "requires_ortools": true,
+  "available": true
+ }
+]

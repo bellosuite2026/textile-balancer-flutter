@@ -1,0 +1,311 @@
+{
+ "request_problem": {
+  "name": "Faisceau planche bilatérale (exemple)",
+  "target_cycle_time": 6,
+  "operations": [
+   {
+    "id": "A",
+    "name": "Pose planche gauche, connecteurs portière",
+    "duration": 4,
+    "predecessors": [],
+    "side": "L"
+   },
+   {
+    "id": "B",
+    "name": "Pose planche droite, connecteurs tableau",
+    "duration": 3,
+    "predecessors": [],
+    "side": "R"
+   },
+   {
+    "id": "C",
+    "name": "Clipsage tronc principal",
+    "duration": 2,
+    "predecessors": [
+     "A"
+    ],
+    "side": "E"
+   },
+   {
+    "id": "D",
+    "name": "Routage dérivation centrale",
+    "duration": 3,
+    "predecessors": [
+     "A",
+     "B"
+    ],
+    "side": "E"
+   },
+   {
+    "id": "E",
+    "name": "Pose passe-fil droit",
+    "duration": 2,
+    "predecessors": [
+     "B"
+    ],
+    "side": "R"
+   },
+   {
+    "id": "F",
+    "name": "Rubanage branche gauche",
+    "duration": 4,
+    "predecessors": [
+     "C"
+    ],
+    "side": "L"
+   },
+   {
+    "id": "G",
+    "name": "Pose agrafes et gaines",
+    "duration": 3,
+    "predecessors": [
+     "D",
+     "E"
+    ],
+    "side": "E"
+   },
+   {
+    "id": "H",
+    "name": "Rubanage branche droite",
+    "duration": 2,
+    "predecessors": [
+     "E"
+    ],
+    "side": "R"
+   },
+   {
+    "id": "I",
+    "name": "Contrôle continuité",
+    "duration": 3,
+    "predecessors": [
+     "F",
+     "G"
+    ],
+    "side": "E"
+   },
+   {
+    "id": "J",
+    "name": "Étiquetage et dépose",
+    "duration": 2,
+    "predecessors": [
+     "H",
+     "I"
+    ],
+    "side": "E"
+   }
+  ]
+ },
+ "algorithm": "two_sided",
+ "result": {
+  "success": true,
+  "compliant": true,
+  "status": "OPTIMAL",
+  "solver": "TALBP CP-SAT",
+  "solve_time_seconds": 0.1338,
+  "target_cycle_time": 6.0,
+  "stations_used": 6,
+  "actual_cycle_time": 6.0,
+  "efficiency": 77.8,
+  "balance_delay": 22.2,
+  "smoothness_index": 4.69,
+  "operators": 6,
+  "station_details": [
+   {
+    "station": 1,
+    "total_time": 4.0,
+    "load_pct": 66.7,
+    "operations": [
+     "A"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 1,
+    "side": "L",
+    "schedule": [
+     {
+      "operation": "A",
+      "start": 0.0,
+      "end": 4.0
+     }
+    ],
+    "finish_time": 4.0,
+    "idle_inside": 0.0
+   },
+   {
+    "station": 2,
+    "total_time": 5.0,
+    "load_pct": 83.3,
+    "operations": [
+     "B",
+     "E"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 1,
+    "side": "R",
+    "schedule": [
+     {
+      "operation": "B",
+      "start": 0.0,
+      "end": 3.0
+     },
+     {
+      "operation": "E",
+      "start": 3.0,
+      "end": 5.0
+     }
+    ],
+    "finish_time": 5.0,
+    "idle_inside": 0.0
+   },
+   {
+    "station": 3,
+    "total_time": 6.0,
+    "load_pct": 100.0,
+    "operations": [
+     "C",
+     "F"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 2,
+    "side": "L",
+    "schedule": [
+     {
+      "operation": "C",
+      "start": 0.0,
+      "end": 2.0
+     },
+     {
+      "operation": "F",
+      "start": 2.0,
+      "end": 6.0
+     }
+    ],
+    "finish_time": 6.0,
+    "idle_inside": 0.0
+   },
+   {
+    "station": 4,
+    "total_time": 6.0,
+    "load_pct": 100.0,
+    "operations": [
+     "D",
+     "G"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 2,
+    "side": "R",
+    "schedule": [
+     {
+      "operation": "D",
+      "start": 0.0,
+      "end": 3.0
+     },
+     {
+      "operation": "G",
+      "start": 3.0,
+      "end": 6.0
+     }
+    ],
+    "finish_time": 6.0,
+    "idle_inside": 0.0
+   },
+   {
+    "station": 5,
+    "total_time": 5.0,
+    "load_pct": 83.3,
+    "operations": [
+     "I",
+     "J"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 3,
+    "side": "L",
+    "schedule": [
+     {
+      "operation": "I",
+      "start": 0.0,
+      "end": 3.0
+     },
+     {
+      "operation": "J",
+      "start": 3.0,
+      "end": 5.0
+     }
+    ],
+    "finish_time": 5.0,
+    "idle_inside": 0.0
+   },
+   {
+    "station": 6,
+    "total_time": 2.0,
+    "load_pct": 33.3,
+    "operations": [
+     "H"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [],
+    "sections": [],
+    "worker_ids": [],
+    "position": 3,
+    "side": "R",
+    "schedule": [
+     {
+      "operation": "H",
+      "start": 0.0,
+      "end": 2.0
+     }
+    ],
+    "finish_time": 2.0,
+    "idle_inside": 0.0
+   }
+  ],
+  "operation_assignments": {
+   "A": 1,
+   "B": 2,
+   "E": 2,
+   "C": 3,
+   "F": 3,
+   "D": 4,
+   "G": 4,
+   "I": 5,
+   "J": 5,
+   "H": 6
+  },
+  "worker_assignments": {},
+  "warnings": [
+   "TALBP CP-SAT : 3 positions, 6 postes (optimal)",
+   "Postes appariés : 3 positions × 2 côtés au plus"
+  ],
+  "error_message": "",
+  "violations": []
+ },
+ "extra": {
+  "positions": 3
+ }
+}

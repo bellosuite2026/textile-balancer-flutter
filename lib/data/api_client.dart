@@ -271,6 +271,8 @@ class ApiClient {
     int timeLimitSeconds = 20,
     double precision = 0.05,
     String? lineId,
+    String? algorithm,
+    Map<String, dynamic>? params,
   }) async =>
       (await _send('POST', '/v1/orgs/$org/runs', body: {
         'kind': kind,
@@ -279,7 +281,19 @@ class ApiClient {
         'line_id': lineId,
         'time_limit_seconds': timeLimitSeconds,
         if (kind == 'min_cycle') 'precision': precision,
+        'algorithm': ?algorithm,
+        if (algorithm != null) 'params': params ?? const <String, dynamic>{},
       }) as Map)
+          .cast<String, dynamic>();
+
+  // ------------------------------------------------------------ catalogue d'algorithmes
+  /// `GET /v1/algorithms` (liste brute, lue par `parseCatalog`).
+  Future<List<dynamic>> algorithms() async =>
+      (await _send('GET', '/v1/algorithms', timeout: const Duration(seconds: 30)) as List);
+
+  /// `POST /v1/algorithms/run` : corps construit par `algorithmRunBody`.
+  Future<Map<String, dynamic>> runAlgorithm(Map<String, dynamic> body) async =>
+      (await _send('POST', '/v1/algorithms/run', body: body, timeout: const Duration(seconds: 120)) as Map)
           .cast<String, dynamic>();
 
   Future<List<Map<String, dynamic>>> runs(String org, {int limit = 100}) async =>

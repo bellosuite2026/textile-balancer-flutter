@@ -1,0 +1,545 @@
+{
+ "algorithm": "comsoal",
+ "result": {
+  "success": false,
+  "compliant": false,
+  "status": "INFEASIBLE_CONSTRAINTS",
+  "solver": "COMSOAL",
+  "solve_time_seconds": 10.601,
+  "target_cycle_time": 1.5,
+  "stations_used": 16,
+  "actual_cycle_time": 1.5,
+  "efficiency": 68.8,
+  "balance_delay": 31.2,
+  "smoothness_index": 2.28,
+  "operators": 16,
+  "station_details": [
+   {
+    "station": 1,
+    "total_time": 1.05,
+    "load_pct": 70.0,
+    "operations": [
+     "OP010",
+     "OP020"
+    ],
+    "workers": [
+     "Marie D."
+    ],
+    "workstation": "WS01",
+    "parallel": 1,
+    "machine_types": [
+     "table_travail"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS01"
+    ],
+    "worker_ids": [
+     "W001"
+    ],
+    "worker_time": 1.05,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 2,
+    "total_time": 0.8,
+    "load_pct": 53.3,
+    "operations": [
+     "OP030"
+    ],
+    "workers": [
+     "Samir H."
+    ],
+    "workstation": "WS12",
+    "parallel": 1,
+    "machine_types": [
+     "presse_vapeur"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS12"
+    ],
+    "worker_ids": [
+     "W010"
+    ],
+    "worker_time": 0.8,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 3,
+    "total_time": 0.95,
+    "load_pct": 63.3,
+    "operations": [
+     "OP050"
+    ],
+    "workers": [
+     "Salma R."
+    ],
+    "workstation": "WS02",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS02"
+    ],
+    "worker_ids": [
+     "W013"
+    ],
+    "worker_time": 0.95,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 4,
+    "total_time": 1.2,
+    "load_pct": 80.0,
+    "operations": [
+     "OP040"
+    ],
+    "workers": [
+     "Nadia L."
+    ],
+    "workstation": "WS03",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS03"
+    ],
+    "worker_ids": [
+     "W011"
+    ],
+    "worker_time": 1.2,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 5,
+    "total_time": 1.4,
+    "load_pct": 93.3,
+    "operations": [
+     "OP060",
+     "OP070",
+     "OP110"
+    ],
+    "workers": [
+     "Omar T."
+    ],
+    "workstation": "WS04",
+    "parallel": 1,
+    "shares": {
+     "OP070": 0.3
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS04"
+    ],
+    "worker_ids": [
+     "W018"
+    ],
+    "worker_time": 1.4,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 6,
+    "total_time": 1.5,
+    "load_pct": 100.0,
+    "operations": [
+     "OP070"
+    ],
+    "workers": [],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP070": 1.5
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": []
+   },
+   {
+    "station": 7,
+    "total_time": 1.25,
+    "load_pct": 83.3,
+    "operations": [
+     "OP130",
+     "OP120"
+    ],
+    "workers": [
+     "Ahmed B."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W002"
+    ],
+    "worker_time": 1.19,
+    "worker_efficiency": 1.05
+   },
+   {
+    "station": 8,
+    "total_time": 1.35,
+    "load_pct": 90.0,
+    "operations": [
+     "OP160",
+     "OP170"
+    ],
+    "workers": [
+     "Youssef A."
+    ],
+    "workstation": "WS09",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_boutonniere",
+     "piqueuse_bouton"
+    ],
+    "sections": [
+     "Finition"
+    ],
+    "workstations": [
+     "WS09",
+     "WS10"
+    ],
+    "worker_ids": [
+     "W006"
+    ],
+    "worker_time": 1.324,
+    "worker_efficiency": 1.02
+   },
+   {
+    "station": 9,
+    "total_time": 1.5,
+    "load_pct": 100.0,
+    "operations": [
+     "OP080"
+    ],
+    "workers": [
+     "Hakim B."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP080": 1.5
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W012"
+    ],
+    "worker_time": 1.5,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 10,
+    "total_time": 0.7,
+    "load_pct": 46.7,
+    "operations": [
+     "OP080"
+    ],
+    "workers": [
+     "Youssef A."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "shares": {
+     "OP080": 0.7
+    },
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W020"
+    ],
+    "worker_time": 0.7,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 11,
+    "total_time": 1.1,
+    "load_pct": 73.3,
+    "operations": [
+     "OP090"
+    ],
+    "workers": [
+     "Karim M."
+    ],
+    "workstation": "",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_plate"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "worker_ids": [
+     "W004"
+    ],
+    "worker_time": 1.158,
+    "worker_efficiency": 0.95
+   },
+   {
+    "station": 12,
+    "total_time": 0.8,
+    "load_pct": 53.3,
+    "operations": [
+     "OP100"
+    ],
+    "workers": [
+     "Sophie L."
+    ],
+    "workstation": "WS05",
+    "parallel": 1,
+    "machine_types": [
+     "surjeteuse_5_fils"
+    ],
+    "sections": [
+     "Montage"
+    ],
+    "workstations": [
+     "WS05"
+    ],
+    "worker_ids": [
+     "W003"
+    ],
+    "worker_time": 0.8,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 13,
+    "total_time": 1.2,
+    "load_pct": 80.0,
+    "operations": [
+     "OP140",
+     "OP150"
+    ],
+    "workers": [
+     "Yassin T."
+    ],
+    "workstation": "WS08",
+    "parallel": 1,
+    "machine_types": [
+     "piqueuse_2_aiguilles"
+    ],
+    "sections": [
+     "Finition"
+    ],
+    "workstations": [
+     "WS08"
+    ],
+    "worker_ids": [
+     "W014"
+    ],
+    "worker_time": 1.2,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 14,
+    "total_time": 0.4,
+    "load_pct": 26.7,
+    "operations": [
+     "OP180"
+    ],
+    "workers": [
+     "Leila K."
+    ],
+    "workstation": "WS11",
+    "parallel": 1,
+    "machine_types": [
+     "table_controle"
+    ],
+    "sections": [
+     "Qualite"
+    ],
+    "workstations": [
+     "WS11"
+    ],
+    "worker_ids": [
+     "W007"
+    ],
+    "worker_time": 0.4,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 15,
+    "total_time": 0.7,
+    "load_pct": 46.7,
+    "operations": [
+     "OP190"
+    ],
+    "workers": [
+     "Mehdi A."
+    ],
+    "workstation": "WS13",
+    "parallel": 1,
+    "machine_types": [
+     "presse_vapeur"
+    ],
+    "sections": [
+     "Finition"
+    ],
+    "workstations": [
+     "WS13"
+    ],
+    "worker_ids": [
+     "W016"
+    ],
+    "worker_time": 0.7,
+    "worker_efficiency": 1.0
+   },
+   {
+    "station": 16,
+    "total_time": 0.6,
+    "load_pct": 40.0,
+    "operations": [
+     "OP200",
+     "OP210"
+    ],
+    "workers": [
+     "Amina R."
+    ],
+    "workstation": "WS14",
+    "parallel": 1,
+    "machine_types": [
+     "table_travail"
+    ],
+    "sections": [
+     "Expedition"
+    ],
+    "workstations": [
+     "WS14"
+    ],
+    "worker_ids": [
+     "W009"
+    ],
+    "worker_time": 0.6,
+    "worker_efficiency": 1.0
+   }
+  ],
+  "operation_assignments": {
+   "OP010": 1,
+   "OP020": 1,
+   "OP030": 2,
+   "OP050": 3,
+   "OP040": 4,
+   "OP060": 5,
+   "OP070": 5,
+   "OP110": 5,
+   "OP130": 7,
+   "OP120": 7,
+   "OP160": 8,
+   "OP170": 8,
+   "OP080": 9,
+   "OP090": 11,
+   "OP100": 12,
+   "OP140": 13,
+   "OP150": 13,
+   "OP180": 14,
+   "OP190": 15,
+   "OP200": 16,
+   "OP210": 16
+  },
+  "worker_assignments": {
+   "W001": "WS1",
+   "W010": "WS2",
+   "W013": "WS3",
+   "W011": "WS4",
+   "W018": "WS5",
+   "W002": "WS7",
+   "W006": "WS8",
+   "W012": "WS9",
+   "W020": "WS10",
+   "W004": "WS11",
+   "W003": "WS12",
+   "W014": "WS13",
+   "W007": "WS14",
+   "W016": "WS15",
+   "W009": "WS16"
+  },
+  "warnings": [
+   "Solution COMSOAL (heuristique) - non garantie optimale",
+   "COMSOAL : 20 essais aléatoires (graine 1) — arrêt sur limite de temps",
+   "[OP_GT_CYCLE] OP070 (1.80 min) dépasse le cycle 1.50 min. → Dédoublement automatique sur 2 postes parallèles.",
+   "[OP_GT_CYCLE] OP080 (2.20 min) dépasse le cycle 1.50 min. → Dédoublement automatique sur 2 postes parallèles.",
+   "⚠️ Station 6 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 7 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 9 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 10 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 11 : aucun poste disponible pour la/les machine(s) piqueuse_plate",
+   "⚠️ Station 6 : aucun ouvrier disponible ne maîtrise TOUTES les compétences requises (couture_courbe, pose_col)",
+   "ℹ️ OP070 est partagée entre les stations 5, 6 (0.30 + 1.50 min)",
+   "ℹ️ OP080 est partagée entre les stations 9, 10 (1.50 + 0.70 min)"
+  ],
+  "error_message": "Solution non conforme : [NO_WORKSTATION] Station 6 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 7 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 9 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 10 : aucun poste physique compatible disponible. | [NO_WORKSTATION] Station 11 : aucun poste physique compatible disponible. | [NO_WORKER] Station 6 : ouvrier(s) qualifié(s) manquant(s). | [MACHINE_CAPACITY] 9.60 min sur « piqueuse_plate » demandent ≥ 7 poste(s) au cycle 1.50 ; 3 disponible(s). → Ajouter 4 poste(s) piqueuse_plate ou allonger le cycle à ≥ 3.20 min.",
+  "violations": [
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 6 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 7 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 9 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 10 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKSTATION",
+    "severity": "error",
+    "message": "Station 11 : aucun poste physique compatible disponible.",
+    "suggestion": ""
+   },
+   {
+    "code": "NO_WORKER",
+    "severity": "error",
+    "message": "Station 6 : ouvrier(s) qualifié(s) manquant(s).",
+    "suggestion": ""
+   }
+  ]
+ },
+ "extra": {}
+}
