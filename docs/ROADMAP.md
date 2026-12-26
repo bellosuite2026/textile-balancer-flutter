@@ -135,9 +135,31 @@ format des packs : [PACKS.md](PACKS.md).
   - Chiffres : faisceau de porte FPA-01 (3 variantes, takt 45 s, 380,85 s pondéré) → 10 postes,
     84,63 % pondéré, surcharges aux postes 2, 4, 5 ; renfort 239,5 s (séquence lissée) contre
     293,5 s (lots) sur 20 faisceaux. Chemise ML/MC 60/40 → 13 postes, 81,74 %, poste 7 surchargé en ML.
-  - Reste (P2) : RPW conscient des variantes (lissage horizontal pendant l'affectation, pas après),
-    CP-SAT mixed-model côté serveur, tâches optionnelles par logique d'options (ET/OU/NON), takt par
-    variante, séquence modifiable à la main et branchée au jumeau / DES.
+  - Reste (P2) : ~~RPW conscient des variantes~~ (fait en P2-a), CP-SAT mixed-model côté serveur,
+    tâches optionnelles par logique d'options (ET/OU/NON), takt par variante, séquence modifiable à la
+    main et branchée au jumeau / DES.
+
+## P2 — Multi-variantes + pack câblage (plan multi-industries)
+
+- [x] **Lot P2-a — affectation par variante et import du modèle de collecte câblage (décembre 2026)**
+  — détails : [MIXED_MODEL.md](MIXED_MODEL.md), [IMPORT_GAMME_CABLAGE.md](IMPORT_GAMME_CABLAGE.md)
+  - Mode d'équilibrage **Par variante** (`mixed_model_mode: variant`, tolérance 100 % ou 110 %) : chaque
+    variante tient dans cadence × tolérance sur chaque poste ; construction RPW à cinq règles de
+    priorité + recherche locale (suppression de postes, déplacements, échanges) ; mode **Moyenne**
+    (P1-d) conservé pour comparer ; mono-modèle inchangé (chemise 13 / 1,500 / 84,60 %, derby 31 /
+    70,3 %). Calcul local selon le mode de la gamme.
+  - Chiffres : FPA-01 à 45 s → **11 postes sans surcharge** (Moyenne : 10 postes, 4 surcharges ; 11 =
+    optimum, vérifié hors application par CP-SAT) ; 110 % → 11 postes, dépassement ≤ CONF +2 s / PREM
+    +3 s ; 10 postes par variante → cadence 55 s. Chemise ML/MC → 13 postes, 81,74 %, 0 surcharge.
+  - Import **« Importer gamme câblage (.xlsx) »** (liste des gammes) : onglets Variantes, Operations,
+    takt (Synthese), contrainte « takt par variante » ; aussi CSV « matrice » ; erreurs explicites ;
+    lecteur .xlsx maison (archive + xml) car `excel` 4.0.x échoue sur les classeurs openpyxl / LibreOffice.
+  - UI : mode et tolérance dans l'onglet Variantes (comparaison des deux modes), mode rappelé dans la
+    carte Multi-variantes ; vocabulaire fr/ar/en.
+  - Reste : CP-SAT mixed-model côté serveur ; contraintes du classeur (position de planche, regroupement,
+    ressource fixe, ergonomie), onglets Postes_Ressources et Operateurs_Competences ; mode Par variante
+    pour la cadence minimale (bouton du calcul) et contrôle des postes physiques / compétences pendant
+    l'affectation ; pack câblage (vocabulaire, unité s), carrousel, takt par variante.
 - [ ] **Migration `material_ui` et `fl_chart` 1.x** (à faire pendant P1 pour ne toucher les
   écrans qu'une fois).
 - [ ] **Export PDF sur l'appareil** (fiches de poste, rapport d'équilibrage), commun à tous les packs.
