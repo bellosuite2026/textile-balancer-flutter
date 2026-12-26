@@ -1,19 +1,25 @@
 /// Nouveau calcul : 1. Gamme et cadence · 2. Diagnostic · 3. Calcul.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/config.dart';
 import '../../core/format.dart';
+import '../../data/algorithms.dart';
 import '../../data/api_client.dart';
 import '../../data/records.dart';
 import '../../engine/engine.dart';
+import '../../packs/vocabulary.dart';
 import '../../state/app_state.dart';
 import '../../ui/shell.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../results/result_screen.dart';
+import 'algorithm_panel.dart';
+import 'compare_screen.dart';
 
 class NewRunScreen extends StatefulWidget {
   const NewRunScreen({super.key});
@@ -31,7 +37,11 @@ class _NewRunScreenState extends State<NewRunScreen> {
   final _eff = TextEditingController(text: '85');
   bool _byObjective = false;
   String _kind = 'balance';
-  String _solver = 'rpw';
+  /// Méthode choisie : `rpw` (défaut, appareil), `cp_sat` (calcul serveur historique) ou
+  /// un algorithme du catalogue serveur.
+  String _solver = kDefaultAlgorithm;
+  Map<String, String> _paramValues = {};
+  bool _sidesDirty = false;
   int _timeLimit = 20;
   int _maxMachines = 3;
   final _change = TextEditingController(text: '0');
@@ -48,7 +58,17 @@ class _NewRunScreenState extends State<NewRunScreen> {
     final gs = s.gammes;
     _g = nav.gammeId != null ? s.repo.gamme(nav.gammeId!) : (gs.isNotEmpty ? gs.first : null);
     _loadGamme();
+    if (!s.algorithmsFromServer) unawaited(s.refreshAlgorithms());
   }
+
+  bool get _catalogAlgo => _solver != kDefaultAlgorithm && !kLegacyServerAlgorithms.contains(_solver);
+
+  void _pickAlgorithm(AppState s, String name) => setState(() {
+        _solver = name;
+        final info = s.algorithmInfo(name);
+        _paramValues = info == null ? {} : defaultFormValues(info);
+        if (_catalogAlgo) _kind = 'balance';
+      });
 
   void _loadGamme() {
     final p = _g?.problem;
@@ -105,11 +125,24 @@ class _NewRunScreenState extends State<NewRunScreen> {
     });
     final s = context.read<AppState>();
     try {
-      final RunRecord r = _solver == 'rpw'
-          ? await s.runLocal(p, kind: _kind, gammeId: _g!.id)
-          : await s.runCloud(p, kind: _kind, solver: _solver, timeLimit: _timeLimit, gammeId: _g!.id);
+      final RunRecord r;
+      if (_solver == kDefaultAlgorithm) {
+        r = await s.runLocal(p, kind: _kind, gammeId: _g!.id);
+      } else if (kLegacyServerAlgorithms.contains(_solver)) {
+        r = await s.runCloud(p, kind: _kind, solver: _solver, timeLimit: _timeLimit, gammeId: _g!.id);
+      } else {
+        final info = s.algorithmInfo(_solver);
+        final params = info == null ? <String, dynamic>{} : coerceParams(info, _paramValues);
+        if (_sidesDirty && s.workshop?.canWrite == true) {
+          await s.saveGamme(_g!); // côtés de la ligne bilatérale gardés avec la gamme
+          _sidesDirty = false;
+        }
+        r = await s.runAlgorithm(p, _solver, params: params, gammeId: _g!.id);
+      }
       if (mounted) await Navigator.push(context, MaterialPageRoute(builder: (_) => ResultScreen(runId: r.id)));
     } on ApiException catch (e) {
+      setState(() => _error = e.message);
+    } on FormatException catch (e) {
       setState(() => _error = e.message);
     } catch (e) {
       setState(() => _error = 'Calcul impossible : $e');
@@ -234,12 +267,16 @@ class _NewRunScreenState extends State<NewRunScreen> {
                       DropdownMenuItem(value: 'balance', child: Text('Équilibrer à la cadence cible')),
                       DropdownMenuItem(value: 'min_cycle', child: Text('Trouver la cadence minimale')),
                     ],
-                    onChanged: (v) => setState(() => _kind = v!),
+                    onChanged: (v) => setState(() {
+                      _kind = v!;
+                      if (_kind != 'balance' && _catalogAlgo) _solver = kDefaultAlgorithm;
+                    }),
                   ),
                 ),
                 SizedBox(
-                  width: 340,
+                  width: 380,
                   child: DropdownButtonFormField<String>(
+                    key: ValueKey('algo_picker:$_kind'),
                     isExpanded: true,
                     initialValue: _solver,
                     decoration: const InputDecoration(labelText: 'Méthode'),
@@ -251,8 +288,21 @@ class _NewRunScreenState extends State<NewRunScreen> {
                         child: Text('CP-SAT – optimisation (serveur)${canCloud ? '' : ' — indisponible'}',
                             style: TextStyle(color: canCloud ? null : Brand.muted)),
                       ),
+                      for (final a in s.algorithms)
+                        if (a.name != kDefaultAlgorithm && !kLegacyServerAlgorithms.contains(a.name))
+                          DropdownMenuItem(
+                            value: a.name,
+                            enabled: (a.isLocal || canCloud) && a.available && _kind == 'balance',
+                            child: Text(
+                              '${a.label}${a.isLocal ? '' : t(context, 'algo.server_suffix')}'
+                              '${(a.isLocal || canCloud) && a.available ? '' : t(context, 'algo.unavailable')}',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: (a.isLocal || canCloud) && a.available && _kind == 'balance' ? null : Brand.muted),
+                            ),
+                          ),
                     ],
-                    onChanged: (v) => setState(() => _solver = v!),
+                    onChanged: (v) => _pickAlgorithm(s, v!),
                   ),
                 ),
                 if (_solver == 'cp_sat')
@@ -267,6 +317,30 @@ class _NewRunScreenState extends State<NewRunScreen> {
                     ),
                   ),
               ]),
+              if (s.algorithmInfo(_solver) != null) ...[
+                const SizedBox(height: 10),
+                AlgorithmDetails(info: s.algorithmInfo(_solver)!),
+              ],
+              if (_catalogAlgo && s.algorithmInfo(_solver) != null) ...[
+                const SizedBox(height: 12),
+                Text(t(context, 'algo.params'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 6),
+                AlgorithmParamsForm(
+                  info: s.algorithmInfo(_solver)!,
+                  values: _paramValues,
+                  onChanged: (v) => setState(() => _paramValues = v),
+                ),
+              ],
+              if (_solver == 'two_sided' && _g != null) ...[
+                const SizedBox(height: 12),
+                Text(t(context, 'algo.sides'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                SidesEditor(
+                  problem: _g!.problem,
+                  readOnly: !canWrite,
+                  onChanged: () => setState(() => _sidesDirty = true),
+                ),
+              ],
               if (!canCloud) ...[
                 const SizedBox(height: 10),
                 Notice(
@@ -274,6 +348,8 @@ class _NewRunScreenState extends State<NewRunScreen> {
                       ? 'Mode local : CP-SAT (solution optimale) nécessite un compte en ligne. RPW fonctionne sans Internet.'
                       : 'Hors ligne : CP-SAT est indisponible jusqu\'au retour du réseau. RPW fonctionne sur cet appareil.',
                 ),
+                const SizedBox(height: 6),
+                Notice(t(context, 'algo.offline')),
               ],
               const SizedBox(height: 8),
               ExpansionTile(
@@ -323,9 +399,16 @@ class _NewRunScreenState extends State<NewRunScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: FilledButton.icon(
+              Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
+                OutlinedButton.icon(
+                  key: const Key('compare'),
+                  onPressed: _busy || _kind != 'balance'
+                      ? null
+                      : () => Navigator.push(context, MaterialPageRoute(builder: (_) => CompareScreen(problem: p))),
+                  icon: const Icon(Icons.compare_arrows),
+                  label: Text(t(context, 'algo.compare')),
+                ),
+                FilledButton.icon(
                   key: const Key('launch'),
                   onPressed: _busy || !canWrite || (_solver != 'rpw' && !canCloud) ? null : _launch,
                   icon: _busy
@@ -333,7 +416,7 @@ class _NewRunScreenState extends State<NewRunScreen> {
                       : const Icon(Icons.play_arrow),
                   label: Text(_busy ? 'Calcul en cours…' : 'Lancer le calcul'),
                 ),
-              ),
+              ]),
             ]),
           ),
       ],

@@ -160,6 +160,20 @@ format des packs : [PACKS.md](PACKS.md).
     ressource fixe, ergonomie), onglets Postes_Ressources et Operateurs_Competences ; mode Par variante
     pour la cadence minimale (bouton du calcul) et contrôle des postes physiques / compétences pendant
     l'affectation ; pack câblage (vocabulaire, unité s), carrousel, takt par variante.
+- [x] **Lot P2-b — catalogue d'algorithmes serveur** (dépôt serveur, `docs/ALGORITHMES.md`).
+- [x] **Lot P2-c — algorithmes du serveur dans l'application (décembre 2026)** — détails :
+  [ALGORITHMES.md](ALGORITHMES.md)
+  - Choix de la méthode dans « Nouveau calcul » : RPW (défaut, appareil) et CP-SAT inchangés, puis LCR,
+    Kilbridge & Wester, COMSOAL, recuit simulé, SALBP exact 1/2/E, ligne en U, multi-variantes,
+    ligne bilatérale ; description fr/ar/en, secteurs, paramètres générés depuis le schéma du serveur ;
+    catalogue en cache + liste de repli ; hors ligne : RPW et modes multi-variantes locaux seulement.
+  - Résultats : algorithme, statut, temps ; ligne en U (schéma aller / retour) ; bilatéral (positions,
+    côtés) ; multi-variantes avec l'analyse et la séquence du serveur. Comparaison de 2 à 4 algorithmes.
+  - Côté G/D/indifférent par opération (colonne affichée seulement pour la ligne bilatérale).
+  - Historique : `algorithm` + `params` enregistrés sur l'appareil et dans l'historique cloud
+    (`POST /v1/orgs/{org}/runs`, champ JSON existant, sans migration).
+  - Reste : cadence minimale avec les algorithmes du catalogue, côtés importés depuis Excel, ordre
+    aller / retour renvoyé par le serveur, comparaison avec paramètres choisis.
 - [ ] **Migration `material_ui` et `fl_chart` 1.x** (à faire pendant P1 pour ne toucher les
   écrans qu'une fois).
 - [ ] **Export PDF sur l'appareil** (fiches de poste, rapport d'équilibrage), commun à tous les packs.

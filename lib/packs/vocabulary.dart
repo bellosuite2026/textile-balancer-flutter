@@ -54,6 +54,78 @@ const kCoreStrings = <String, Map<String, String>>{
     'ar': 'يحتوي المسار على حلقة: {ops}. احذف أحد الروابط الحمراء.',
     'en': 'The routing contains a cycle: {ops}. Delete one of the red links.',
   },
+  // Catalogue d'algorithmes serveur (P2-c)
+  'algo.method': {'fr': 'Méthode', 'ar': 'الطريقة', 'en': 'Method'},
+  'algo.on_device': {'fr': 'sur cet appareil', 'ar': 'على هذا الجهاز', 'en': 'on this device'},
+  'algo.on_server': {'fr': 'serveur', 'ar': 'الخادم', 'en': 'server'},
+  'algo.server_suffix': {'fr': ' (serveur)', 'ar': ' (الخادم)', 'en': ' (server)'},
+  'algo.unavailable': {'fr': ' — indisponible', 'ar': ' — غير متاح', 'en': ' — unavailable'},
+  'algo.params': {'fr': 'Paramètres', 'ar': 'المعلمات', 'en': 'Parameters'},
+  'algo.no_params': {'fr': 'Aucun paramètre.', 'ar': 'لا توجد معلمات.', 'en': 'No parameters.'},
+  'algo.default_choice': {'fr': 'défaut du serveur', 'ar': 'افتراضي الخادم', 'en': 'server default'},
+  'algo.sides': {'fr': 'Côté de chaque opération', 'ar': 'جانب كل عملية', 'en': 'Side of each operation'},
+  'algo.sides_hint': {
+    'fr':
+        'G = gauche, D = droite, G/D ou — = indifférent. Gauche : {l} · droite : {r} · indifférent : {e}. Enregistré avec la gamme.',
+    'ar': 'G = يسار، D = يمين، G/D أو — = غير محدد. يسار: {l} · يمين: {r} · غير محدد: {e}. يُحفظ مع المسار.',
+    'en': 'G = left, D = right, G/D or — = either. Left: {l} · right: {r} · either: {e}. Saved with the routing.',
+  },
+  'algo.offline': {
+    'fr':
+        'Hors ligne : seuls RPW et les modes multi-variantes de l\'appareil sont disponibles. Les autres algorithmes demandent le serveur.',
+    'ar': 'غير متصل: تتوفر فقط RPW وأوضاع المتغيرات على الجهاز. الخوارزميات الأخرى تتطلب الخادم.',
+    'en': 'Offline: only RPW and the on-device mixed-model modes are available. Other algorithms need the server.',
+  },
+  'algo.balance_only': {
+    'fr': 'Les algorithmes du catalogue équilibrent à la cadence cible (objectif « Équilibrer »).',
+    'ar': 'خوارزميات الكتالوج توازن عند الإيقاع المستهدف فقط.',
+    'en': 'Catalogue algorithms balance at the target cycle only.',
+  },
+  'algo.compare': {'fr': 'Comparer des algorithmes', 'ar': 'مقارنة الخوارزميات', 'en': 'Compare algorithms'},
+  'algo.compare_hint': {
+    'fr':
+        'Choisissez 2 à 4 algorithmes : ils sont calculés sur la même gamme et la même cadence (rien n\'est enregistré).',
+    'ar': 'اختر من 2 إلى 4 خوارزميات: تُحسب على نفس المسار ونفس الإيقاع (دون حفظ).',
+    'en': 'Pick 2 to 4 algorithms: they run on the same routing and cycle (nothing is saved).',
+  },
+  'algo.run_compare': {'fr': 'Lancer la comparaison', 'ar': 'بدء المقارنة', 'en': 'Run comparison'},
+  'algo.col_algo': {'fr': 'Algorithme', 'ar': 'الخوارزمية', 'en': 'Algorithm'},
+  'algo.col_stations': {'fr': 'Postes', 'ar': 'المراكز', 'en': 'Stations'},
+  'algo.col_cycle': {'fr': 'Cycle réel', 'ar': 'الدورة الفعلية', 'en': 'Actual cycle'},
+  'algo.col_eff': {'fr': 'Rendement', 'ar': 'المردود', 'en': 'Efficiency'},
+  'algo.col_smooth': {'fr': 'Lissage', 'ar': 'التوازن', 'en': 'Smoothness'},
+  'algo.col_time': {'fr': 'Temps (s)', 'ar': 'الوقت (ث)', 'en': 'Time (s)'},
+  'algo.col_status': {'fr': 'Statut', 'ar': 'الحالة', 'en': 'Status'},
+  'algo.best': {'fr': 'Meilleur : {a}', 'ar': 'الأفضل: {a}', 'en': 'Best: {a}'},
+  'algo.used': {'fr': 'Algorithme', 'ar': 'الخوارزمية', 'en': 'Algorithm'},
+  'algo.status_line': {'fr': '{s} · calcul {t} s', 'ar': '{s} · الحساب {t} ث', 'en': '{s} · solved in {t} s'},
+  'algo.u_title': {'fr': 'Ligne en U : ordre de passage', 'ar': 'خط U: ترتيب المرور', 'en': 'U-line: flow order'},
+  'algo.u_out': {'fr': 'Aller →', 'ar': 'ذهاب ←', 'en': 'Outbound →'},
+  'algo.u_back': {'fr': '← Retour', 'ar': '→ إياب', 'en': '← Return'},
+  'algo.u_hint': {
+    'fr':
+        'Chaque poste est placé sur les deux branches du U : ses opérations du haut se font à l\'aller, celles du bas au retour (ordre reconstitué à partir des précédences).',
+    'ar': 'كل مركز على فرعي U: عملياته في الأعلى تُنجز في الذهاب وفي الأسفل في الإياب (ترتيب مستنتج من الأسبقيات).',
+    'en':
+        'Each station sits on both legs of the U: top operations on the way out, bottom ones on the way back (order rebuilt from precedences).',
+  },
+  'algo.ts_title': {
+    'fr': 'Ligne bilatérale : positions et côtés',
+    'ar': 'خط ثنائي الجانب: المواقع والجوانب',
+    'en': 'Two-sided line: positions and sides',
+  },
+  'algo.col_position': {'fr': 'Position', 'ar': 'الموقع', 'en': 'Position'},
+  'algo.col_side': {'fr': 'Côté', 'ar': 'الجانب', 'en': 'Side'},
+  'algo.col_finish': {'fr': 'Fin', 'ar': 'النهاية', 'en': 'Finish'},
+  'algo.col_wait': {'fr': 'Attente', 'ar': 'الانتظار', 'en': 'Idle inside'},
+  'algo.left': {'fr': 'Gauche', 'ar': 'يسار', 'en': 'Left'},
+  'algo.right': {'fr': 'Droite', 'ar': 'يمين', 'en': 'Right'},
+  'algo.positions': {'fr': '{n} positions', 'ar': '{n} مواقع', 'en': '{n} positions'},
+  'algo.server_mm': {
+    'fr': 'Analyse et séquence calculées par le serveur.',
+    'ar': 'التحليل والتسلسل محسوبان على الخادم.',
+    'en': 'Analysis and sequence computed by the server.',
+  },
   // Multi-variantes / mixed-model (P1-d)
   'mm.tab': {'fr': 'Variantes', 'ar': 'المتغيرات', 'en': 'Variants'},
   'mm.title': {'fr': 'Multi-variantes', 'ar': 'متعدد المتغيرات', 'en': 'Mixed-model'},

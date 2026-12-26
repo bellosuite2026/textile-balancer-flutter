@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/format.dart';
+import '../../data/algorithms.dart';
 import '../../data/api_client.dart';
 import '../../data/exporters.dart';
 import '../../data/file_io.dart';
@@ -19,6 +20,7 @@ import '../../ui/widgets.dart';
 import '../analysis/analysis_hub_screen.dart';
 import '../production/session_form.dart';
 import '../simulation/simulation_screen.dart';
+import 'algorithm_view.dart';
 import 'mixed_model_view.dart';
 import 'yamazumi_chart.dart';
 
@@ -122,7 +124,7 @@ class _ResultScreenState extends State<ResultScreen> {
     }
     final b = r.balance;
     final pending = r.status == 'queued' || r.status == 'running';
-    final title = '${r.problem.name} · ${solverLabels[r.solver] ?? r.solver}';
+    final title = '${r.problem.name} · ${r.algorithm == null ? (solverLabels[r.solver] ?? r.solver) : s.algorithmLabel(r.algorithm!)}';
     return Scaffold(
       appBar: AppBar(
         title: Text(title, overflow: TextOverflow.ellipsis),
@@ -219,8 +221,37 @@ class _ResultScreenState extends State<ResultScreen> {
                 style: const TextStyle(color: Brand.danger, fontWeight: FontWeight.w600)),
         child: YamazumiChart(result: b, problem: r.problem),
       ),
+      if (r.algorithm != null)
+        SectionCard(
+          title: t(context, 'algo.used'),
+          child: AlgorithmRunSummary(label: s.algorithmLabel(r.algorithm!), result: b, params: r.params, extra: r.extra),
+        ),
+      if (r.algorithm == 'u_line')
+        SectionCard(title: t(context, 'algo.u_title'), child: ULineView(order: uLineOrder(r.problem, b))),
+      if (r.algorithm == 'two_sided' && twoSidedLayout(r.extra).isNotEmpty)
+        SectionCard(
+          title: t(context, 'algo.ts_title'),
+          padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
+          child: TwoSidedView(layout: twoSidedLayout(r.extra), result: b),
+        ),
       if (isMixedModel(r.problem))
-        SectionCard(title: t(context, 'mm.title'), child: MixedModelView(problem: r.problem, result: b)),
+        SectionCard(
+          title: t(context, 'mm.title'),
+          child: r.algorithm == 'mixed_model'
+              ? MixedModelView(
+                  problem: r.problem,
+                  result: b,
+                  analysis: mixedAnalysisFromJson(r.extra),
+                  sequencing: sequencingFromJson(r.extra),
+                  mode: switch (r.extra['mode']) {
+                    'par_variante' || 'variant' => mixedModeVariant,
+                    'moyenne' || 'average' => 'average',
+                    _ => null,
+                  },
+                  tolerance: (r.extra['tolerance'] as num?)?.toDouble(),
+                )
+              : MixedModelView(problem: r.problem, result: b),
+        ),
       SectionCard(
         title: t(context, 'result.distribution'),
         padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),

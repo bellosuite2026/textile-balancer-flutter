@@ -24,23 +24,36 @@ const variantPalette = [
 ];
 
 class MixedModelView extends StatelessWidget {
-  const MixedModelView({super.key, required this.problem, required this.result});
+  const MixedModelView(
+      {super.key, required this.problem, required this.result, this.analysis, this.sequencing, this.mode, this.tolerance});
   final Problem problem;
   final BalanceResult result;
 
+  /// Analyse et séquence calculées par le serveur (algorithme `mixed_model`, `extra`) ;
+  /// absentes = calcul sur l'appareil comme avant.
+  final MixedModelAnalysis? analysis;
+  final SequencingComparison? sequencing;
+
+  /// Mode et tolérance réellement utilisés par le serveur (sinon ceux de la gamme).
+  final String? mode;
+  final double? tolerance;
+
   @override
   Widget build(BuildContext context) {
-    final a = analyzeMixedModel(problem, result, tolerance: problem.variantTolerance);
-    final mps = minimumPartSet(periodDemand(problem));
-    final cmp = compareSequencing(a, mps);
+    final tol = tolerance ?? problem.variantTolerance;
+    final a = analysis ?? analyzeMixedModel(problem, result, tolerance: tol);
+    final mps = sequencing?.demand ?? minimumPartSet(periodDemand(problem));
+    final cmp = sequencing ?? compareSequencing(a, mps);
+    final m = mode ?? problem.mixedModelMode;
     final u = timeUnitLabel(context);
     Color col(String v) => variantPalette[a.variantIds.indexOf(v) % variantPalette.length];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(
         tf(context, 'mm.mode_line', {
-          'm': t(context, problem.mixedModelMode == mixedModeVariant ? 'mm.mode_variant' : 'mm.mode_average'),
-          't': fmtPct(problem.variantTolerance * 100, 0),
-        }),
+          'm': t(context, m == mixedModeVariant ? 'mm.mode_variant' : 'mm.mode_average'),
+          't': fmtPct(tol * 100, 0),
+        }) +
+            (analysis != null ? ' · ${t(context, 'algo.server_mm')}' : ''),
         style: const TextStyle(color: Brand.muted, fontSize: 12.5),
       ),
       const SizedBox(height: 6),

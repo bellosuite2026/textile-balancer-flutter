@@ -99,10 +99,15 @@ class _WideTable extends StatelessWidget {
 // ===========================================================================
 
 class OperationsEditor extends StatefulWidget {
-  const OperationsEditor({super.key, required this.problem, required this.onChanged, this.readOnly = false});
+  const OperationsEditor(
+      {super.key, required this.problem, required this.onChanged, this.readOnly = false, this.showSide = false});
   final Problem problem;
   final VoidCallback onChanged;
   final bool readOnly;
+
+  /// Colonne « Côté » (L/R/E) pour l'algorithme serveur de ligne bilatérale ; affichée
+  /// seulement quand on la demande (aucun changement pour une gamme habituelle).
+  final bool showSide;
 
   @override
   State<OperationsEditor> createState() => _OperationsEditorState();
@@ -258,7 +263,7 @@ class _OperationsEditorState extends State<OperationsEditor> {
         ),
       ]);
     }
-    const cols = [
+    final cols = [
       ('Op_ID', 86.0),
       ('Désignation', null),
       ('SAM (min)', 80.0),
@@ -266,6 +271,7 @@ class _OperationsEditorState extends State<OperationsEditor> {
       ('Machine', 150.0),
       ('Compétences', 170.0),
       ('Section', 110.0),
+      if (widget.showSide) ('Côté', 76.0),
       ('Opt.', 40.0),
       ('', 40.0),
     ];
@@ -273,7 +279,7 @@ class _OperationsEditorState extends State<OperationsEditor> {
       toolbar,
       Expanded(
         child: _WideTable(
-          minWidth: 1080,
+          minWidth: widget.showSide ? 1160 : 1080,
           child: Column(children: [
             _header([for (final c in cols) (c.$1, c.$2)]),
             Expanded(
@@ -341,6 +347,20 @@ class _OperationsEditorState extends State<OperationsEditor> {
                         widget.onChanged();
                       }),
                       const SizedBox(width: 6),
+                      if (widget.showSide) ...[
+                        SizedBox(
+                          width: 76,
+                          child: SideDropdown(
+                            value: o.side,
+                            enabled: !ro,
+                            onChanged: (v) {
+                              o.side = v;
+                              _changed();
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
                       SizedBox(
                         width: 40,
                         child: Checkbox(
@@ -808,4 +828,33 @@ class _WorkersEditorState extends State<WorkersEditor> {
       ),
     );
   }
+}
+
+/// Choix du côté d'une opération sur une ligne bilatérale : G (gauche), D (droite), indifférent.
+class SideDropdown extends StatelessWidget {
+  const SideDropdown({super.key, required this.value, required this.onChanged, this.enabled = true});
+  final String value;
+  final ValueChanged<String> onChanged;
+  final bool enabled;
+
+  static const labels = {'': '—', 'L': 'G', 'R': 'D', 'E': 'G/D'};
+
+  @override
+  Widget build(BuildContext context) => DropdownButton<String>(
+        value: labels.containsKey(value) ? value : '',
+        isDense: true,
+        isExpanded: true,
+        underline: const SizedBox.shrink(),
+        items: [
+          for (final e in labels.entries)
+            DropdownMenuItem(
+              value: e.key,
+              child: Tooltip(
+                message: const {'': 'non renseigné (indifférent)', 'L': 'gauche', 'R': 'droite', 'E': 'indifférent'}[e.key]!,
+                child: Text(e.value),
+              ),
+            ),
+        ],
+        onChanged: enabled ? (v) => onChanged(v ?? '') : null,
+      );
 }

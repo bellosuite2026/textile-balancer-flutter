@@ -79,7 +79,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           DataCell(Text(fmtDate(r.createdAt))),
                           DataCell(Text(r.problem.name)),
                           DataCell(Text(r.kind == 'min_cycle' ? 'Cadence min.' : 'Cadence ${fmtNum(r.problem.targetCycleTime, 3)}')),
-                          DataCell(Text(solverLabels[r.solver] ?? r.solver)),
+                          DataCell(Text(r.algorithm == null
+                              ? (solverLabels[r.solver] ?? r.solver)
+                              : context.read<AppState>().algorithmLabel(r.algorithm!))),
                           DataCell(StatusBadge.forRun(status: r.status, result: r.balance, found: r.minCycle?.found ?? true)),
                           DataCell(Text(r.balance == null ? '—' : '${r.balance!.stationsUsed}')),
                           DataCell(Text(r.balance == null ? '—' : fmtNum(r.balance!.actualCycleTime, 3))),
@@ -120,7 +122,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               cells: [
                                 DataCell(Text(fmtDate(DateTime.tryParse(r['created_at']?.toString() ?? '')))),
                                 DataCell(Text(r['kind'] == 'min_cycle' ? 'Cadence min.' : 'Équilibrage')),
-                                DataCell(Text(solverLabels[r['solver']] ?? '${r['solver']}')),
+                                DataCell(Text((r['params'] is Map && (r['params'] as Map)['algorithm'] != null)
+                                    ? s.algorithmLabel('${(r['params'] as Map)['algorithm']}')
+                                    : (solverLabels[r['solver']] ?? '${r['solver']}'))),
                                 DataCell(Text(_cloudStatus(r))),
                                 DataCell(Text('${r['stations_used'] ?? '—'}')),
                                 DataCell(Text(r['efficiency'] == null ? '—' : fmtPct(r['efficiency'] as num))),

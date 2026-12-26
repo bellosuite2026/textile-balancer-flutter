@@ -256,7 +256,11 @@ class _GammeEditorScreenState extends State<GammeEditorScreen> with SingleTicker
                 // le graphe se déplace au doigt : pas de balayage entre onglets sur cet onglet
                 physics: _tabs.index == 1 ? const NeverScrollableScrollPhysics() : null,
                 children: [
-              OperationsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
+              OperationsEditor(
+                  problem: _p,
+                  onChanged: _changed,
+                  readOnly: _readOnly,
+                  showSide: _p.operations.any((o) => o.side.isNotEmpty)),
               PrecedenceGraphEditor(
                   problem: _p, positions: _pos, onChanged: _changed, readOnly: _readOnly, stations: _stations),
               WorkstationsEditor(problem: _p, onChanged: _changed, readOnly: _readOnly),
