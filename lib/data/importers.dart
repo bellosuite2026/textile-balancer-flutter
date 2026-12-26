@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:excel/excel.dart';
 
 import '../engine/engine.dart';
+import 'xlsx_reader.dart';
 
 String _decodeText(Uint8List bytes) {
   try {
@@ -21,6 +22,15 @@ List<List<String>> xlsxRows(Uint8List bytes) {
   final book = Excel.decodeBytes(bytes);
   if (book.tables.isEmpty) return [];
   final sheet = book.tables[book.getDefaultSheet() ?? book.tables.keys.first] ?? book.tables.values.first;
+  return _sheetRows(sheet);
+}
+
+/// Toutes les feuilles d'un classeur .xlsx, dans l'ordre (cellules en texte ; une
+/// formule sans valeur calculée est rendue par « = » + formule). Lecteur maison
+/// (xlsx_reader.dart) : robuste aux classeurs openpyxl / LibreOffice.
+Map<String, List<List<String>>> xlsxSheets(Uint8List bytes) => readXlsxSheets(bytes);
+
+List<List<String>> _sheetRows(Sheet sheet) {
   final rows = <List<String>>[];
   for (final r in sheet.rows) {
     final cells = <String>[];
@@ -37,6 +47,8 @@ List<List<String>> xlsxRows(Uint8List bytes) {
         s = v.value ? 'TRUE' : 'FALSE';
       } else if (v is TextCellValue) {
         s = v.value.toString();
+      } else if (v is FormulaCellValue) {
+        s = '=${v.formula}';
       } else {
         s = v.toString();
       }
@@ -90,4 +102,24 @@ Problem? importProblemJson(Uint8List bytes) {
   if (d is Map && d['operations'] is List) return Problem.fromJson(d.cast<String, dynamic>());
   if (d is Map && d['problem'] is Map) return Problem.fromJson((d['problem'] as Map).cast<String, dynamic>());
   return null;
+}
+
+/// Gamme multi-variantes depuis le modèle de collecte câblage (.xlsx) ou le modèle CSV
+/// « matrice » (docs/IMPORT_GAMME_CABLAGE.md). [timeUnit] : unité de l'atelier.
+RoutingImport importCablingRouting(String name, Uint8List bytes, {String timeUnit = 's'}) {
+  final ext = name.toLowerCase().split('.').last;
+  final base = name.replaceAll(RegExp(r'\.\w+$'), '');
+  if (ext == 'xlsx') {
+    final Map<String, List<List<String>>> sheets;
+    try {
+      sheets = xlsxSheets(bytes);
+    } catch (e) {
+      throw RoutingImportException('Classeur .xlsx illisible ($e).');
+    }
+    return parseCablingWorkbook(sheets, timeUnit: timeUnit, name: base);
+  }
+  if (ext == 'csv' || ext == 'txt') {
+    return parseRoutingMatrixCsv(parseCsvText(_decodeText(bytes)), timeUnit: timeUnit, name: base);
+  }
+  throw const RoutingImportException('Format attendu : .xlsx (modèle de collecte câblage) ou .csv (modèle matrice).');
 }

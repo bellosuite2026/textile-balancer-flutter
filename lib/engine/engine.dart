@@ -9,6 +9,7 @@
 /// - `production.dart` : plan figé et tableau de bord de production.
 /// - `parsers.dart` : import CSV (gamme SAM, postes, ouvriers).
 /// - `variant_balance.dart` : équilibrage « Par variante » (cadence respectée par variante).
+/// - `routing_import.dart` : import du modèle de collecte câblage (gamme multi-variantes).
 library;
 
 export 'diagnostics.dart';
@@ -20,6 +21,7 @@ export 'precedence_edit.dart';
 export 'production.dart';
 export 'pyfmt.dart';
 export 'resources.dart';
+export 'routing_import.dart';
 export 'rpw.dart';
 export 'simulation.dart';
 export 'twin.dart';

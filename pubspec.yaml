@@ -27,6 +27,10 @@ dependencies:
   file_picker: ^8.1.6
   csv: ^6.0.0
   excel: ^4.0.6
+  # Lecture brute des classeurs .xlsx (toutes feuilles, valeurs de formules en cache) :
+  # déjà tirés par `excel`, déclarés pour lib/data/xlsx_reader.dart
+  archive: ^3.6.1
+  xml: ^6.5.0
   pdf: ^3.11.1
   web: ^1.1.0
   path_provider: ^2.1.5
