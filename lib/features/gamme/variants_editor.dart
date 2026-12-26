@@ -28,6 +28,76 @@ class VariantsEditor extends StatefulWidget {
 class _VariantsEditorState extends State<VariantsEditor> {
   MixedModelResult? _preview;
 
+  /// Comparaison des deux modes sur l'aperçu : (postes, surcharges) Moyenne puis Par variante.
+  ((int, int), (int, int))? _compare;
+
+  void _run() {
+    final tol = _p.variantTolerance;
+    final avg = solveMixedModel(_p, cycle: widget.cycle, mode: mixedModeAverage, tolerance: tol);
+    final per = solveMixedModel(_p, cycle: widget.cycle, mode: mixedModeVariant, tolerance: tol);
+    setState(() {
+      _preview = _p.mixedModelMode == mixedModeVariant ? per : avg;
+      _compare = (
+        (avg.balance.stationsUsed, avg.analysis.overloadedStations.length),
+        (per.balance.stationsUsed, per.analysis.overloadedStations.length),
+      );
+    });
+  }
+
+  void _setMode({String? mode, double? tolerance}) {
+    if (mode != null) _p.mixedModelMode = mode;
+    if (tolerance != null) _p.variantTolerance = tolerance;
+    setState(() {
+      _preview = null;
+      _compare = null;
+    });
+    widget.onChanged();
+  }
+
+  Widget _modeControls(BuildContext context) {
+    final ro = widget.readOnly;
+    final tol = (_p.variantTolerance - 1.1).abs() < 1e-9 ? 1.1 : 1.0;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Text(t(context, 'mm.mode'), style: const TextStyle(fontWeight: FontWeight.w600)),
+        SegmentedButton<String>(
+          key: const ValueKey('mm-mode'),
+          segments: [
+            ButtonSegment(value: mixedModeAverage, label: Text(t(context, 'mm.mode_average'))),
+            ButtonSegment(value: mixedModeVariant, label: Text(t(context, 'mm.mode_variant'))),
+          ],
+          selected: {_p.mixedModelMode},
+          onSelectionChanged: ro ? null : (s) => _setMode(mode: s.first),
+        ),
+        Text(t(context, 'mm.tolerance'), style: const TextStyle(fontWeight: FontWeight.w600)),
+        SegmentedButton<double>(
+          key: const ValueKey('mm-tolerance'),
+          segments: const [
+            ButtonSegment(value: 1.0, label: Text('100 %')),
+            ButtonSegment(value: 1.1, label: Text('110 %')),
+          ],
+          selected: {tol},
+          onSelectionChanged: ro ? null : (s) => _setMode(tolerance: s.first),
+        ),
+      ]),
+      const SizedBox(height: 6),
+      Text(t(context, 'mm.mode_hint'), style: const TextStyle(color: Brand.muted, fontSize: 12.5)),
+      if (_compare != null) ...[
+        const SizedBox(height: 6),
+        Text(
+          tf(context, 'mm.compare', {
+            'a': _compare!.$1.$1,
+            'ao': _compare!.$1.$2,
+            'v': _compare!.$2.$1,
+            'vo': _compare!.$2.$2,
+          }),
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ],
+      const SizedBox(height: 8),
+    ]);
+  }
+
   /// Génération des champs : change quand la structure change (ajout/suppression),
   /// pour que les champs à valeur initiale soient reconstruits.
   int _gen = 0;
@@ -38,6 +108,7 @@ class _VariantsEditorState extends State<VariantsEditor> {
     syncWeightedDurations(_p);
     setState(() {
       _preview = null;
+      _compare = null;
       if (structure) _gen++;
     });
     widget.onChanged();
@@ -198,13 +269,14 @@ class _VariantsEditorState extends State<VariantsEditor> {
         SectionCard(
           title: t(context, 'mm.title'),
           trailing: FilledButton.icon(
-            onPressed: () => setState(() => _preview = solveMixedModel(_p, cycle: widget.cycle)),
+            onPressed: _run,
             icon: const Icon(Icons.play_arrow),
             label: Text(t(context, 'mm.analyse')),
           ),
-          child: _preview == null
-              ? const SizedBox.shrink()
-              : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _modeControls(context),
+            if (_preview != null)
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   if (!_preview!.balance.success && _preview!.balance.errorMessage.isNotEmpty)
                     Notice(_preview!.balance.errorMessage, kind: 'warn'),
                   Text(
@@ -215,6 +287,7 @@ class _VariantsEditorState extends State<VariantsEditor> {
                   const SizedBox(height: 8),
                   MixedModelView(problem: weightedProblem(_p), result: _preview!.balance),
                 ]),
+          ]),
         ),
       ],
     ]);

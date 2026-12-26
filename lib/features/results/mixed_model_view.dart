@@ -30,12 +30,20 @@ class MixedModelView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final a = analyzeMixedModel(problem, result);
+    final a = analyzeMixedModel(problem, result, tolerance: problem.variantTolerance);
     final mps = minimumPartSet(periodDemand(problem));
     final cmp = compareSequencing(a, mps);
     final u = timeUnitLabel(context);
     Color col(String v) => variantPalette[a.variantIds.indexOf(v) % variantPalette.length];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(
+        tf(context, 'mm.mode_line', {
+          'm': t(context, problem.mixedModelMode == mixedModeVariant ? 'mm.mode_variant' : 'mm.mode_average'),
+          't': fmtPct(problem.variantTolerance * 100, 0),
+        }),
+        style: const TextStyle(color: Brand.muted, fontSize: 12.5),
+      ),
+      const SizedBox(height: 6),
       KpiGrid(children: [
         KpiCard(label: t(context, 'mm.weighted_eff'), value: fmtPct(a.weightedEfficiency)),
         for (final v in a.variantIds)

@@ -57,9 +57,14 @@ void main() {
       expect(find.textContaining('Poste 2 : V2'), findsOneWidget); // B seul sur un poste : 3,0 > 2
 
       // suppression des variantes : retour mono-modèle
+      // retour en haut de l'onglet (la carte d'aperçu est longue)
+      await tester.fling(find.byType(ListView), const Offset(0, 5000), 5000);
+      await tester.pumpAndSettle();
       final del = find.byTooltip('Supprimer');
       await tester.ensureVisible(del.first);
       await tester.tap(del.first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byTooltip('Supprimer').first);
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Supprimer').first);
       await tester.pumpAndSettle();
@@ -68,6 +73,42 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('mode « Moyenne » / « Par variante » et tolérance (câblage FPA-01)', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final p = cablingDoor();
+    var changes = 0;
+    await tester.pumpWidget(MaterialApp(
+      theme: buildTheme(),
+      home: Scaffold(body: VariantsEditor(problem: p, onChanged: () => changes++, cycle: 45)),
+    ));
+    await tester.pumpAndSettle();
+    final perVariant = find.text('Par variante');
+    await tester.dragUntilVisible(perVariant, find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(perVariant);
+    await tester.pumpAndSettle();
+    expect(p.mixedModelMode, mixedModeVariant);
+    expect(changes, 1);
+    final run = find.text('Équilibrer et contrôler');
+    await tester.ensureVisible(run);
+    await tester.tap(run);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Moyenne : 10 postes, 3 surcharge(s) · Par variante : 11 postes, 0 surcharge(s)'), findsOneWidget);
+    expect(find.text('Aucune variante ne dépasse la cadence.'), findsOneWidget);
+    expect(find.textContaining('Mode : Par variante'), findsOneWidget);
+    // tolérance 110 % : l'aperçu est effacé, le choix est enregistré dans la gamme
+    final t110 = find.text('110 %');
+    await tester.ensureVisible(t110);
+    await tester.tap(t110);
+    await tester.pumpAndSettle();
+    expect(p.variantTolerance, 1.1);
+    expect(p.toJson()['variant_tolerance'], 1.1);
+    expect(find.byType(MixedModelView), findsNothing);
+  });
 
   testWidgets('écran Résultat : carte multi-variantes (câblage FPA-01)', (tester) async {
     tester.view.physicalSize = const Size(1440, 900);

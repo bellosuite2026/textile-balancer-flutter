@@ -62,6 +62,23 @@ class _GammeListScreenState extends State<GammeListScreen> {
     }
   }
 
+  /// Modèle de collecte câblage (.xlsx) ou CSV « matrice » → gamme multi-variantes.
+  Future<void> _importCabling() async {
+    final f = await pickFile(extensions: ['xlsx', 'csv']);
+    if (f == null || !mounted) return;
+    final unit = PackScope.of(context).loaded ? PackScope.of(context).active.defaults.timeUnit : 'min';
+    try {
+      final r = importCablingRouting(f.name, f.bytes, timeUnit: unit);
+      await _new(r.problem);
+      if (mounted) {
+        showSnack(context,
+            '${tf(context, 'import.cabling_done', {'n': r.problem.operations.length, 'v': r.problem.variants.length})} ${r.warnings.join(' ')}');
+      }
+    } catch (e) {
+      if (mounted) showSnack(context, tf(context, 'import.failed', {'e': e}), error: true);
+    }
+  }
+
   Future<void> _openCloud(String id) async {
     setState(() => _busy = true);
     try {
@@ -87,6 +104,11 @@ class _GammeListScreenState extends State<GammeListScreen> {
       actions: [
         if (canWrite) ...[
           OutlinedButton.icon(onPressed: _import, icon: const Icon(Icons.upload_file), label: const Text('Importer')),
+          OutlinedButton.icon(
+            onPressed: _importCabling,
+            icon: const Icon(Icons.cable),
+            label: Text(t(context, 'import.cabling')),
+          ),
           OutlinedButton.icon(
             onPressed: () async => _new(await loadActivePackExample(packs: context.read<AppState>().packs)),
             icon: Icon(packIcon(PackScope.of(context).active)),

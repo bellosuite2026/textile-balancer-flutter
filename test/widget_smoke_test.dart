@@ -32,6 +32,8 @@ void main() {
       await nav(tester, 'Gammes');
       await tester.pumpAndSettle();
       expect(find.text('Nouvelle gamme'), findsOneWidget);
+      expect(find.text('Importer gamme câblage (.xlsx)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
       // Nouveau calcul sans gamme
       await nav(tester, size.width < 600 ? 'Calcul' : 'Nouveau calcul');
       await tester.pumpAndSettle();
